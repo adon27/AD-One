@@ -27,12 +27,16 @@ $password = [Convert]::ToBase64String($bytes).Replace('+', '-').Replace('/', '_'
 # Pass the password through environment variables so it never appears on a command line or in output.
 $env:ADONE_KS_PASS = $password
 try {
-    & keytool -genkeypair -v `
+    # keytool reports progress on stderr; Windows PowerShell would treat that as a terminating error.
+    $ErrorActionPreference = 'Continue'
+    & keytool -genkeypair `
         -keystore $store -storetype PKCS12 `
         -alias adone -keyalg RSA -keysize 4096 -validity 10000 `
         -storepass:env ADONE_KS_PASS -keypass:env ADONE_KS_PASS `
-        -dname 'CN=AD ONE, O=AD ONE, C=IN' 2>&1 | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "keytool failed with exit code $LASTEXITCODE" }
+        -dname 'CN=AD ONE, O=AD ONE, C=IN' 2>$null | Out-Null
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($code -ne 0 -or -not (Test-Path $store)) { throw "keytool failed with exit code $code" }
 } finally {
     Remove-Item Env:\ADONE_KS_PASS -ErrorAction SilentlyContinue
 }
