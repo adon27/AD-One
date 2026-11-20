@@ -77,7 +77,7 @@ fun FormDialog(
 ) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            modifier = Modifier.fillMaxWidth().padding(16.dp).imePadding().testTag("form_dialog"),
+            modifier = Modifier.fillMaxWidth().padding(16.dp).imePadding().tagsAsIds().testTag("form_dialog"),
             shape = MaterialTheme.shapes.large,
             color = AdColors.Surface1,
             border = androidx.compose.foundation.BorderStroke(1.dp, AdColors.Outline),
@@ -207,6 +207,7 @@ fun DateInput(label: String, epochDay: Long?, onChange: (Long?) -> Unit, error: 
                 }, modifier = Modifier.testTag("picker_ok")) { Text("OK") }
             },
             dismissButton = { TextButton(onClick = { open = false }) { Text("Cancel") } },
+            modifier = Modifier.tagsAsIds(),
         ) { DatePicker(state = state) }
     }
 }
@@ -228,6 +229,7 @@ fun TimeInput(label: String, minuteOfDay: Int?, onChange: (Int?) -> Unit, error:
         val state = rememberTimePickerState(initialHour = initial / 60, initialMinute = initial % 60)
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { open = false },
+            modifier = Modifier.tagsAsIds(),
             containerColor = AdColors.Surface2,
             confirmButton = {
                 TextButton(onClick = { onChange(state.hour * 60 + state.minute); open = false }, modifier = Modifier.testTag("picker_ok")) { Text("OK") }
@@ -251,7 +253,7 @@ fun <T> DropdownInput(
     var open by remember { mutableStateOf(false) }
     Box {
         PickerField(label = label, text = selected?.let(optionLabel) ?: "", error = error, onClick = { open = true }, onClear = null)
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = AdColors.Surface2) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = AdColors.Surface2, modifier = Modifier.tagsAsIds()) {
             options.forEach { opt ->
                 DropdownMenuItem(
                     text = { Text(optionLabel(opt)) },

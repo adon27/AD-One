@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -213,7 +214,7 @@ fun ListRow(
                     IconButton(onClick = { menu = true }, modifier = Modifier.semantics { contentDescription = "More options for $title" }) {
                         Icon(Icons.Filled.MoreVert, contentDescription = null, tint = AdColors.TextDim)
                     }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = AdColors.Surface2) {
+                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = AdColors.Surface2, modifier = Modifier.tagsAsIds()) {
                         if (onEdit != null) DropdownMenuItem(text = { Text("Edit") }, onClick = { menu = false; onEdit() })
                         extraMenu.forEach { (label, action) ->
                             DropdownMenuItem(text = { Text(label) }, onClick = { menu = false; action() })
@@ -239,6 +240,7 @@ fun ConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.tagsAsIds(),
         containerColor = AdColors.Surface2,
         title = { Text(title) },
         text = { Text(text) },
@@ -318,3 +320,10 @@ fun CenterMessage(text: String) {
         Text(text, color = AdColors.TextDim, textAlign = TextAlign.Center, modifier = Modifier.padding(32.dp))
     }
 }
+
+/**
+ * Dialogs and popup menus live in their own window, so the "test tags as resource ids" switch set on
+ * the activity root does not reach them. Apply this to the root of anything shown in a separate window.
+ */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+fun Modifier.tagsAsIds(): Modifier = this.semantics { testTagsAsResourceId = true }
