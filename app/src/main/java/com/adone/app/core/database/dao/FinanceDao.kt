@@ -121,6 +121,10 @@ interface TransactionDao {
 
     @Query("UPDATE transactions SET categoryId = NULL, updatedAt = :now WHERE deleted = 0 AND categoryId = :categoryId")
     suspend fun clearCategory(categoryId: String, now: Long)
+
+    /** Live transactions posted by another module (e.g. "travel"), so that module can show what is still in Finance. */
+    @Query("SELECT * FROM transactions WHERE deleted = 0 AND sourceModule = :sourceModule")
+    fun observeBySourceModule(sourceModule: String): Flow<List<Transaction>>
 }
 
 @Dao
