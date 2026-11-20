@@ -1,0 +1,168 @@
+package com.adone.app.feature.settings
+
+import android.content.Intent
+import android.net.Uri
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.adone.app.core.backup.SnapshotFormatException
+import com.adone.app.core.datastore.Settings
+import com.adone.app.core.di.AppContainer
+import com.adone.app.core.security.AuthRequiredException
+import com.adone.app.core.security.NotAnAdOneFileException
+import com.adone.app.core.security.PassphraseCrypto
+import com.adone.app.core.security.WrongPassphraseException
+import com.adone.app.core.sync.SyncOutcome
+import com.adone.app.core.ui.stateInVm
+import com.adone.app.core.util.Validate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** Pure validation for the settings forms (unit tested). */
+object SettingsRules {
+    fun passphraseError(passphrase: String, confirm: String?): String? = when {
+        passphrase.length < PassphraseCrypto.MIN_PASSPHRASE_LENGTH ->
+            "Use at least ${PassphraseCrypto.MIN_PASSPHRASE_LENGTH} characters"
+        passphrase.length > 128 -> "Use at most 128 characters"
+        confirm != null && confirm != passphrase -> "The two passphrases do not match"
+        else -> null
+    }
+
+    fun currencyError(symbol: String): String? = when {
+        symbol.isBlank() -> "Enter a currency symbol"
+        symbol.trim().length > 4 -> "Use at most 4 characters"
+        else -> null
+    }
+
+    fun syncUrlError(url: String, allowHttp: Boolean): String? =
+        if (url.isBlank()) "Enter the server address" else Validate.url(url, httpsOnly = !allowHttp)
+}
+
+class SettingsViewModel(private val c: AppContainer) : ViewModel() {
+    val settings: StateFlow<Settings?> = c.settings.settings.let { flow ->
+        MutableStateFlow<Settings?>(null).also { out -> viewModelScope.launch { flow.collect { out.value = it } } }
+    }
+
+    private val _busy = MutableStateFlow(false)
+    val busy: StateFlow<Boolean> = _busy
+
+    /** One-shot user messages shown as snackbars. */
+    private val _message = MutableStateFlow<String?>(null)
+    val message: StateFlow<String?> = _message
+    fun consumeMessage() { _message.value = null }
+    fun notify(text: String) { _message.value = text }
+
+    val vaultUnlocked: StateFlow<Boolean> = c.vaultSession.unlocked.stateInVm(viewModelScope, false)
+
+    private fun task(block: suspend () -> String) {
+        if (_busy.value) return
+        _busy.value = true
+        viewModelScope.launch {
+            _message.value = try {
+                block()
+            } catch (e: WrongPassphraseException) {
+                "Wrong passphrase, or the file is damaged."
+            } catch (e: NotAnAdOneFileException) {
+                "That file is not an AD ONE backup."
+            } catch (e: SnapshotFormatException) {
+                e.message ?: "The backup cannot be read."
+            } catch (e: AuthRequiredException) {
+                "Unlock the vault again and retry."
+            } catch (e: SecurityException) {
+                "AD ONE no longer has access to that location."
+            } catch (e: java.io.IOException) {
+                "File error: ${e.message ?: "could not read or write"}"
+            } catch (e: IllegalArgumentException) {
+                e.message ?: "Invalid input."
+            } finally {
+                _busy.value = false
+            }
+        }
+    }
+
+    fun setCurrency(symbol: String) = viewModelScope.launch { c.settings.setCurrencySymbol(symbol) }
+    fun setAppLock(enabled: Boolean) = viewModelScope.launch { c.settings.setAppLock(enabled) }
+    fun setLockTimeout(seconds: Int) = viewModelScope.launch { c.settings.setLockTimeout(seconds) }
+    fun setBriefing(enabled: Boolean, minute: Int) = viewModelScope.launch {
+        c.settings.setBriefing(enabled, minute)
+        c.workScheduler.scheduleBriefing(enabled, minute)
+    }
+
+    fun backup(uri: Uri, passphrase: String) = task {
+        val vault = c.vaultSession.bridgeOrNull()
+        c.backupManager.backupTo(uri, passphrase.toCharArray(), vault)
+        if (vault != null) "Backup saved, including the vault." else "Backup saved. The vault was locked, so vault items are not in this backup."
+    }
+
+    fun restore(uri: Uri, passphrase: String) = task {
+        val result = c.backupManager.restoreFrom(uri, passphrase.toCharArray(), c.vaultSession.bridgeOrNull())
+        buildString {
+            append("Restored ${result.rowsApplied} records.")
+            if (result.vaultRowsSkipped > 0) {
+                append(" ${result.vaultRowsSkipped} vault items were skipped because the vault is locked: unlock it and restore again to bring them in.")
+            }
+        }
+    }
+
+    fun exportCsv(uri: Uri) = task {
+        val n = c.backupManager.exportCsvZip(uri)
+        "Exported $n tables as CSV. This file is not encrypted."
+    }
+
+    fun eraseAll() = task {
+        withContext(Dispatchers.IO) { c.snapshotCodec.wipeAll() }
+        c.vaultSession.lock()
+        "All data on this device was erased."
+    }
+
+    /** Keeps read/write access to a folder across restarts. */
+    private fun persistFolder(uri: Uri) {
+        c.appContext.contentResolver.takePersistableUriPermission(
+            uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+        )
+    }
+
+    fun enableAutoBackup(folder: Uri, passphrase: String) = task {
+        persistFolder(folder)
+        c.settings.setAutoBackup(true, folder.toString(), c.prefsCrypto.encryptString(passphrase))
+        c.workScheduler.scheduleAutoBackup(true)
+        "Automatic daily backup is on. The vault is not included in automatic backups."
+    }
+
+    fun disableAutoBackup() = viewModelScope.launch {
+        c.settings.setAutoBackup(false, "", "")
+        c.workScheduler.scheduleAutoBackup(false)
+    }
+
+    fun saveSync(type: String, url: String, user: String, password: String?, folder: Uri?, passphrase: String?) = task {
+        val current = c.settings.current()
+        if (folder != null) persistFolder(folder)
+        c.settings.setSyncConfig(
+            enabled = true, type = type, url = url, user = user,
+            // null means "keep the stored secret" so the user does not have to retype it on every edit.
+            passwordEnc = if (password == null) current.syncPasswordEnc else c.prefsCrypto.encryptString(password),
+            folderUri = folder?.toString() ?: current.syncFolderUri,
+            passphraseEnc = if (passphrase == null) current.syncPassphraseEnc else c.prefsCrypto.encryptString(passphrase),
+        )
+        c.workScheduler.scheduleSync(true)
+        "Sync settings saved."
+    }
+
+    fun disableSync() = viewModelScope.launch {
+        val s = c.settings.current()
+        c.settings.setSyncConfig(false, s.syncType, s.syncUrl, s.syncUser, "", s.syncFolderUri, "")
+        c.workScheduler.scheduleSync(false)
+        _message.value = "Sync is off. Stored sync secrets were removed from this device."
+    }
+
+    fun syncNow() = task {
+        when (val outcome = c.syncEngine.sync(c.vaultSession.bridgeOrNull())) {
+            is SyncOutcome.Success -> "Sync complete. ${outcome.rowsPulled} changes received." +
+                if (outcome.vaultRowsSkipped > 0) " Vault items were not merged because the vault is locked." else ""
+            is SyncOutcome.Failure -> outcome.message
+            SyncOutcome.NotConfigured -> "Set up sync first."
+        }
+    }
+}
