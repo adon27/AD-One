@@ -1,0 +1,92 @@
+package com.adone.app.core.ui
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalanceWallet
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.DirectionsCar
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.Flight
+import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.adone.app.core.di.AppContainer
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.stateIn
+
+/**
+ * Top-level navigation routes. Each feature owns every route that starts with its prefix
+ * (for example "finance", "finance/account/{id}") and registers them in its own NavGraphBuilder extension.
+ * The same strings are used as `sourceModule` for reminders and as `module` in search hits.
+ */
+object Routes {
+    const val HOME = "home"
+    const val DASHBOARD = "dashboard"
+    const val SEARCH = "search"
+    const val SETTINGS = "settings"
+
+    const val FINANCE = "finance"
+    const val HEALTH = "health"
+    const val HABITS = "habits"
+    const val CALENDAR = "calendar"
+    const val KNOWLEDGE = "knowledge"
+    const val JOURNAL = "journal"
+    const val VAULT = "vault"
+    const val RELATIONSHIPS = "relationships"
+    const val VEHICLE = "vehicle"
+    const val SHOPPING = "shopping"
+    const val TRAVEL = "travel"
+    const val ASSISTANT = "assistant"
+    const val SAFETY = "safety"
+    const val WELLBEING = "wellbeing"
+}
+
+data class ModuleInfo(val route: String, val title: String, val tagline: String, val icon: ImageVector)
+
+/** The 14 feature modules shown in the module grid (the Dashboard itself is the 15th). */
+val MODULES: List<ModuleInfo> = listOf(
+    ModuleInfo(Routes.FINANCE, "Finance", "Accounts, spending, budgets", Icons.Filled.AccountBalanceWallet),
+    ModuleInfo(Routes.HEALTH, "Health & Fitness", "Weight, water, sleep, workouts", Icons.Filled.FitnessCenter),
+    ModuleInfo(Routes.HABITS, "Habits", "Daily routines and streaks", Icons.Filled.Repeat),
+    ModuleInfo(Routes.CALENDAR, "Calendar & Tasks", "Events and to-dos", Icons.Filled.CalendarMonth),
+    ModuleInfo(Routes.KNOWLEDGE, "Knowledge", "Notes, learning, flashcards", Icons.Filled.School),
+    ModuleInfo(Routes.JOURNAL, "Journal", "Daily entries and mood", Icons.Filled.EditNote),
+    ModuleInfo(Routes.VAULT, "Vault", "Encrypted secrets", Icons.Filled.Lock),
+    ModuleInfo(Routes.RELATIONSHIPS, "Relationships", "People, birthdays, contact log", Icons.Filled.People),
+    ModuleInfo(Routes.VEHICLE, "Vehicles", "Fuel, service, documents", Icons.Filled.DirectionsCar),
+    ModuleInfo(Routes.SHOPPING, "Shopping & Home", "Lists, inventory, chores", Icons.Filled.ShoppingCart),
+    ModuleInfo(Routes.TRAVEL, "Travel", "Trips, itinerary, packing", Icons.Filled.Flight),
+    ModuleInfo(Routes.ASSISTANT, "Assistant", "Reminders and quick capture", Icons.Filled.AutoAwesome),
+    ModuleInfo(Routes.SAFETY, "Safety", "SOS, contacts, check-ins", Icons.Filled.HealthAndSafety),
+    ModuleInfo(Routes.WELLBEING, "Digital Wellbeing", "Screen time and focus", Icons.Filled.PhoneAndroid),
+)
+
+/** Creates a ViewModel whose dependencies come from the [AppContainer]. */
+@Composable
+inline fun <reified VM : ViewModel> adViewModel(key: String? = null, crossinline create: (AppContainer) -> VM): VM {
+    val container = LocalAppContainer.current
+    return viewModel(key = key, factory = viewModelFactory { initializer { create(container) } })
+}
+
+/** Standard way to expose a Flow from a ViewModel. */
+fun <T> Flow<T>.stateInVm(scope: CoroutineScope, initial: T): StateFlow<T> =
+    stateIn(scope, SharingStarted.WhileSubscribed(5_000), initial)
+
+@Composable
+fun <T> StateFlow<T>.collectState(): androidx.compose.runtime.State<T> = collectAsStateWithLifecycle()
