@@ -41,4 +41,8 @@ interface VaultItemDao {
 
     @Query("SELECT COUNT(*) FROM vault_items WHERE deleted = 0")
     fun observeCount(): Flow<Int>
+
+    /** Tombstones every item (used by "Reset vault" after the Keystore key was invalidated). */
+    @Query("UPDATE vault_items SET deleted = 1, updatedAt = :now WHERE deleted = 0")
+    suspend fun softDeleteAll(now: Long)
 }
