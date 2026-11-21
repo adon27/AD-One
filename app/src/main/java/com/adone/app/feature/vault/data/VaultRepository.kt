@@ -1,10 +1,14 @@
 package com.adone.app.feature.vault.data
 
+import android.content.ContentResolver
+import android.net.Uri
+import android.provider.DocumentsContract
 import com.adone.app.core.database.dao.VaultItemDao
 import com.adone.app.core.database.entity.VaultItem
 import com.adone.app.core.di.AppContainer
 import com.adone.app.core.security.CryptoManager
 import com.adone.app.core.security.VaultSession
+import com.adone.app.feature.vault.domain.ImportItem
 import com.adone.app.feature.vault.domain.VaultPayload
 import com.adone.app.feature.vault.domain.VaultPayloadCodec
 import kotlinx.coroutines.Dispatchers
@@ -15,13 +19,16 @@ import kotlinx.coroutines.withContext
 /**
  * Vault storage. Rows hold only the category in plaintext; everything else is one encrypted JSON payload.
  * Encrypt / decrypt may throw `AuthRequiredException` or `KeyInvalidatedException` — callers must handle both.
+ *
+ * Import and export files are read into / written from memory only; nothing is copied into app storage.
  */
 class VaultRepository(
     private val dao: VaultItemDao,
     private val session: VaultSession,
     private val crypto: CryptoManager,
+    private val resolver: ContentResolver,
 ) {
-    constructor(c: AppContainer) : this(c.db.vaultItemDao(), c.vaultSession, c.vaultCrypto)
+    constructor(c: AppContainer) : this(c.db.vaultItemDao(), c.vaultSession, c.vaultCrypto, c.appContext.contentResolver)
 
     val unlocked: StateFlow<Boolean> get() = session.unlocked
 
@@ -52,6 +59,19 @@ class VaultRepository(
         dao.save(item)
     }
 
+    /** Encrypts every item first and writes them in one go, so a failure leaves nothing half-imported. */
+    suspend fun importAll(items: List<ImportItem>) {
+        if (items.isEmpty()) return
+        val now = System.currentTimeMillis()
+        val rows = withContext(Dispatchers.Default) {
+            items.mapIndexed { i, item ->
+                // Later rows get an earlier creation time so the list keeps the order of the file.
+                VaultItem(category = item.category, cipher = session.encrypt(VaultPayloadCodec.encode(item.category, item.payload)), createdAt = now - i, updatedAt = now)
+            }
+        }
+        dao.upsertAll(rows)
+    }
+
     suspend fun delete(id: String) = dao.softDelete(id)
 
     /** Removes the unreadable local rows (no tombstones: other devices keep their copies) and destroys the Keystore key; a fresh key is created on the next save. */
@@ -59,5 +79,48 @@ class VaultRepository(
         dao.hardDeleteAllLocal()
         withContext(Dispatchers.Default) { crypto.deleteKey() }
         session.lock()
+    }
+
+    // ── files (memory only) ──
+
+    /** Reads a picked file as text. Null when it cannot be read, is larger than [maxBytes] or is not text. */
+    suspend fun readText(uri: Uri, maxBytes: Int = 20 * 1024 * 1024): String? = withContext(Dispatchers.IO) {
+        try {
+            val bytes = resolver.openInputStream(uri)?.use { input ->
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(32 * 1024)
+                while (true) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    if (out.size() + n > maxBytes) return@withContext null
+                    out.write(buf, 0, n)
+                }
+                out.toByteArray()
+            } ?: return@withContext null
+            if (bytes.any { it == 0.toByte() }) null else String(bytes, Charsets.UTF_8)
+        } catch (e: Exception) {
+            null
+        } catch (e: OutOfMemoryError) {
+            null
+        }
+    }
+
+    suspend fun writeText(uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
+        try {
+            resolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } != null
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    /** Removes the empty document the system created when an export is cancelled afterwards. Best effort. */
+    suspend fun discardDocument(uri: Uri) {
+        withContext(Dispatchers.IO) {
+            try {
+                DocumentsContract.deleteDocument(resolver, uri)
+            } catch (e: Exception) {
+                false
+            }
+        }
     }
 }

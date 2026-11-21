@@ -17,7 +17,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class VaultDomainTest {
-    private val login = VaultPayload(title = "Mail", username = "me@example.com", password = "p@ss \"quoted\" \\ ünï", url = "https://mail.example.com", notes = "line1\nline2")
+    private val login = VaultPayload(title = "Mail", username = "me@example.com", password = "p@ss \"quoted\" \\ ünï", urls = listOf("https://mail.example.com"), notes = "line1\nline2")
 
     // ── payload codec ──
 
@@ -213,7 +213,9 @@ class VaultDomainTest {
         assertEquals(PasswordStrength.NONE, PasswordGenerator.strength(""))
         assertEquals(PasswordStrength.VERY_WEAK, PasswordGenerator.strength("1234"))
         assertEquals(PasswordStrength.VERY_WEAK, PasswordGenerator.strength("aaaaaaaaaaaaaaaaaaaa"))
-        assertEquals(PasswordStrength.FAIR, PasswordGenerator.strength("Password1"))
+        // A common word plus a digit is one of the first things guessed, whatever its length and character mix.
+        assertEquals(PasswordStrength.VERY_WEAK, PasswordGenerator.strength("Password1"))
+        assertEquals(PasswordStrength.FAIR, PasswordGenerator.strength("kT9vq2Lx"))
         assertEquals(PasswordStrength.VERY_STRONG, PasswordGenerator.strength(PasswordGenerator.generate(PasswordOptions(length = 24))))
         assertTrue(PasswordGenerator.entropyBits("abcdefgh") < PasswordGenerator.entropyBits("abcdefgh1A!"))
         assertEquals(0.0, PasswordGenerator.entropyBits(""), 0.0)
