@@ -197,6 +197,7 @@ class DatabaseInstrumentedTest {
         assertFalse(snapshot.toString().contains("top-secret"))
         codec.import(snapshot, SnapshotCodec.Mode.MERGE, strict)
         codec.import(snapshot, SnapshotCodec.Mode.REPLACE, strict)
+        Unit
     }
 
     @Test fun unreadableVaultRowsAreLeftOutInsteadOfCrashingTheBackup() = runBlocking {

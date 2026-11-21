@@ -114,5 +114,7 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.room.testing)
+    // room-testing reads the exported schema with kotlinx.serialization; pin a runtime that matches its generated serializers.
+    androidTestImplementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     androidTestImplementation(libs.coroutines.test)
 }
