@@ -293,4 +293,9 @@ class QuickAddParserTest {
         assertEquals("every month", QuickAddParser.repeatLabel("MONTHLY"))
         assertEquals("every year", QuickAddParser.repeatLabel("YEARLY"))
     }
+
+    @Test fun yesterdayIsRejectedAndNeverBecomesPartOfTheTitle() {
+        val result = parse("yesterday 5pm past thing")
+        assertTrue("got $result", result is QuickAddResult.Invalid)
+    }
 }

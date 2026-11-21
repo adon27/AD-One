@@ -136,11 +136,22 @@ fun SafetyScreen(onBack: () -> Unit) {
     // Whatever the user answers to the permission request, the SOS continues (without a location if denied).
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { vm.prepareSos() }
 
+    // Set when an SOS message had to be prepared without a location; shown on return from the SMS app.
+    var noLocationNoticePending by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.lifecycle.compose.LifecycleResumeEffect(noLocationNoticePending) {
+        if (noLocationNoticePending) {
+            vm.showNotice("Your SOS message has NO location in it: location was unavailable or not permitted.")
+            noLocationNoticePending = false
+        }
+        onPauseOrDispose { }
+    }
+
     val sosRequest = vm.sosRequest
     LaunchedEffect(sosRequest) {
         if (sosRequest != null) {
             if (openSmsComposer(context, sosRequest)) {
-                if (!sosRequest.hasLocation) vm.showNotice("Location unavailable — the message was prepared without it")
+                // The SMS app now covers AD ONE: remember the warning and show it when the user comes back.
+                if (!sosRequest.hasLocation) noLocationNoticePending = true
             } else {
                 vm.showNotice("No SMS app found on this device. Call your contacts instead.")
             }

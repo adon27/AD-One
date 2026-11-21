@@ -172,7 +172,10 @@ fun VaultScreen(onBack: () -> Unit) {
                 !state.deviceSecure -> MessagePanel(
                     padding, Icons.Filled.Warning, "Screen lock required",
                     "The vault encrypts your items with a key that only works after you unlock your phone. " +
-                        "Set a PIN, pattern or password in Android settings (Security → Screen lock), then come back.",
+                        "Set a PIN, pattern or password in Android settings (Security → Screen lock), then come back.\n\n" +
+                        "Important: removing or resetting the screen lock destroys that key. Items saved in the vault " +
+                        "before the screen lock was removed cannot be opened again, except from an encrypted backup " +
+                        "made while the vault was unlocked.",
                 )
                 state.keyInvalidated -> MessagePanel(
                     padding, Icons.Filled.Warning, "Vault key no longer valid",

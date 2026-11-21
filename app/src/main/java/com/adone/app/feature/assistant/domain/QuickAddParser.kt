@@ -216,6 +216,8 @@ object QuickAddParser {
             when (w) {
                 "today" -> { t.use(i); return DateSpec.Offset(0) }
                 "tomorrow", "tmrw", "tmr" -> { t.use(i); return DateSpec.Offset(1) }
+                // Recognised so that it is rejected as a past date instead of leaking into the title.
+                "yesterday" -> { t.use(i); return DateSpec.Offset(-1) }
             }
             val weekday = WEEKDAYS[w] ?: WEEKDAYS_SHORT[w]?.takeIf { prev == "on" || prev == "next" || prev == "this" }
             if (weekday != null) {
