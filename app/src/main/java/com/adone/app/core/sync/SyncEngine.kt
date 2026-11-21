@@ -82,7 +82,7 @@ class SyncEngine(
                     var vaultSkipped = 0
                     repeat(3) {
                         val remote = transport.pull()
-                        var carriedVault: Any? = null
+                        val carried = HashMap<String, Any>()
                         if (remote != null) {
                             val snapshot = JSONObject(String(PassphraseCrypto.decrypt(remote.bytes, passphrase), Charsets.UTF_8))
                             val result = codec.import(snapshot, SnapshotCodec.Mode.MERGE, vault)
@@ -90,11 +90,11 @@ class SyncEngine(
                             vaultSkipped = result.vaultRowsSkipped
                             // Vault locked: we can neither merge nor re-export vault rows, so carry the
                             // remote ones through untouched instead of dropping them from the snapshot.
-                            if (vault == null) carriedVault = snapshot.getJSONObject("tables").opt(SnapshotCodec.VAULT_TABLE)
+                            if (vault == null) for (t in SnapshotCodec.ENCRYPTED_TABLES) snapshot.getJSONObject("tables").opt(t)?.let { carried[t] = it }
                         }
                         val out = codec.export(settings.deviceId(), vault)
-                        if (carriedVault != null) {
-                            out.getJSONObject("tables").put(SnapshotCodec.VAULT_TABLE, carriedVault)
+                        if (carried.isNotEmpty()) {
+                            for ((t, rows) in carried) out.getJSONObject("tables").put(t, rows)
                             out.put("vaultIncluded", true)
                         }
                         val bytes = PassphraseCrypto.encrypt(out.toString().toByteArray(Charsets.UTF_8), passphrase)

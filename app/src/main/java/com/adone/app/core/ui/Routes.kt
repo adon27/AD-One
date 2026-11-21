@@ -2,6 +2,16 @@ package com.adone.app.core.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
+import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Password
+import androidx.compose.material.icons.filled.PictureAsPdf
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.ReceiptLong
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.DirectionsCar
@@ -56,6 +66,19 @@ object Routes {
     const val ASSISTANT = "assistant"
     const val SAFETY = "safety"
     const val WELLBEING = "wellbeing"
+
+    // Phase 2 tools
+    const val TOOLS = "tools"
+    const val UPI = "upi"
+    const val RECEIPTS = "receipts"
+    const val AUTHENTICATOR = "authenticator"
+    const val WALLET = "wallet"
+    const val SCANNER = "scanner"
+    const val PDF_TOOLS = "pdftools"
+    const val IMAGE_TOOLS = "imagetools"
+    const val RECORDER = "recorder"
+    const val WEATHER = "weather"
+    const val PLACES = "places"
 }
 
 data class ModuleInfo(val route: String, val title: String, val tagline: String, val icon: ImageVector)
@@ -78,6 +101,21 @@ val MODULES: List<ModuleInfo> = listOf(
     ModuleInfo(Routes.WELLBEING, "Digital Wellbeing", "Screen time and focus", Icons.Filled.PhoneAndroid),
 )
 
+/** A tool on the Tools tab. [group] is the section heading it appears under. */
+data class ToolInfo(val route: String, val title: String, val tagline: String, val icon: ImageVector, val group: String)
+
+val TOOLS: List<ToolInfo> = listOf(
+    ToolInfo(Routes.UPI, "Scan & Pay (UPI)", "Scan a QR, pay in your UPI app, log it", Icons.Filled.QrCodeScanner, "Money"),
+    ToolInfo(Routes.RECEIPTS, "Receipts", "Scan a bill, keep a digital copy", Icons.Filled.ReceiptLong, "Money"),
+    ToolInfo(Routes.AUTHENTICATOR, "Authenticator", "Two-factor codes, import and export", Icons.Filled.Password, "Security"),
+    ToolInfo(Routes.WALLET, "ID Wallet", "Encrypted copies of your IDs and cards", Icons.Filled.Badge, "Security"),
+    ToolInfo(Routes.SCANNER, "Document Scanner", "Scan paper into clean PDFs", Icons.Filled.DocumentScanner, "Documents"),
+    ToolInfo(Routes.PDF_TOOLS, "PDF Tools", "Merge, split, compress, convert", Icons.Filled.PictureAsPdf, "Documents"),
+    ToolInfo(Routes.IMAGE_TOOLS, "Image Tools", "Resize, compress, convert, crop", Icons.Filled.Image, "Documents"),
+    ToolInfo(Routes.RECORDER, "Voice Recorder", "High-quality stereo recording", Icons.Filled.Mic, "Everyday"),
+    ToolInfo(Routes.WEATHER, "Weather", "Forecast for any place", Icons.Filled.WbSunny, "Everyday"),
+    ToolInfo(Routes.PLACES, "Places & Navigation", "Saved places, open in your maps app", Icons.Filled.Place, "Everyday"),
+)
 /** Creates a ViewModel whose dependencies come from the [AppContainer]. */
 @Composable
 inline fun <reified VM : ViewModel> adViewModel(key: String? = null, crossinline create: (AppContainer) -> VM): VM {

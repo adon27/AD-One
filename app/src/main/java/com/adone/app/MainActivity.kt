@@ -135,7 +135,7 @@ class MainActivity : FragmentActivity() {
                 when {
                     r == Routes.DASHBOARD -> { homeTab = 0; nav.popBackStack(Routes.HOME, inclusive = false) }
                     r == Routes.SETTINGS -> { homeTab = 3; nav.popBackStack(Routes.HOME, inclusive = false) }
-                    MODULES.any { it.route == r } -> nav.navigate(r) { launchSingleTop = true }
+                    MODULES.any { it.route == r } || com.adone.app.core.ui.TOOLS.any { it.route == r } -> nav.navigate(r) { launchSingleTop = true }
                 }
             }
             AppNavHost(nav, homeTab) { homeTab = it }

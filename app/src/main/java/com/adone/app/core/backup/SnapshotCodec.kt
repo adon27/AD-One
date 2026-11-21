@@ -56,6 +56,12 @@ class SnapshotCodec(private val db: AppDatabase) {
     companion object {
         const val FORMAT = 1
         const val VAULT_TABLE = "vault_items"
+
+        /**
+         * Tables whose `cipher` column is encrypted with the device-bound vault key (vault items,
+         * authenticator accounts, ID wallet cards). They are exported only while the vault is unlocked.
+         */
+        val ENCRYPTED_TABLES: Set<String> = setOf(VAULT_TABLE, "totp_accounts", "wallet_cards")
         private const val VAULT_COLUMN = "cipher"
     }
 
@@ -79,12 +85,12 @@ class SnapshotCodec(private val db: AppDatabase) {
         val sdb = db.openHelper.readableDatabase
         val tables = JSONObject()
         for (table in AppDatabase.TABLES) {
-            if (table == VAULT_TABLE && vault == null) continue
+            if (table in ENCRYPTED_TABLES && vault == null) continue
             val rows = JSONArray()
             sdb.query("SELECT * FROM `$table`").use { c ->
                 while (c.moveToNext()) {
                     val row = rowToJson(c)
-                    if (table == VAULT_TABLE) {
+                    if (table in ENCRYPTED_TABLES) {
                         if (row.optInt("deleted") != 0 || row.optString(VAULT_COLUMN).isEmpty()) {
                             // Tombstones carry no secret: never decrypt or export deleted content.
                             row.put(VAULT_COLUMN, "")
@@ -163,7 +169,7 @@ class SnapshotCodec(private val db: AppDatabase) {
             val sdb = db.openHelper.writableDatabase
             for (table in AppDatabase.TABLES) {
                 val rows = tables.optJSONArray(table) ?: continue
-                val isVault = table == VAULT_TABLE
+                val isVault = table in ENCRYPTED_TABLES
                 if (isVault && vault == null) {
                     vaultSkipped += rows.length()
                     continue

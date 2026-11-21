@@ -27,4 +27,5 @@ class AppContainer(context: Context, database: AppDatabase? = null) {
     val backupManager = BackupManager(appContext, snapshotCodec, settings, reminderCenter)
     val syncEngine = SyncEngine(appContext, snapshotCodec, settings, prefsCrypto, reminderCenter)
     val workScheduler = WorkScheduler(appContext)
+    val fileStore = com.adone.app.core.files.FileStore(appContext)
 }

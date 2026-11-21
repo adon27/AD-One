@@ -181,6 +181,12 @@ data class TaskItem(
     /** 0 = low, 1 = normal, 2 = high */
     val priority: Int = 1,
     val project: String = "",
+    /** Added in schema v3: parent task id for a sub-task, or null */
+    val parentId: String? = null,
+    /** Added in schema v3: section inside the project, "" for none */
+    @androidx.room.ColumnInfo(defaultValue = "") val section: String = "",
+    /** Added in schema v3: Recurrence.* - completing a repeating task schedules the next one */
+    @androidx.room.ColumnInfo(defaultValue = "NONE") val recurrence: String = Recurrence.NONE,
     val done: Boolean = false,
     val completedAt: Long? = null,
     val createdAt: Long = nowMillis(),
@@ -198,6 +204,8 @@ data class Note(
     /** Comma separated */
     val tags: String = "",
     val pinned: Boolean = false,
+    /** Added in schema v3 */
+    @androidx.room.ColumnInfo(defaultValue = "0") val archived: Boolean = false,
     val createdAt: Long = nowMillis(),
     val updatedAt: Long = nowMillis(),
     val deleted: Boolean = false,

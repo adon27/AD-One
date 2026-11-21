@@ -45,6 +45,15 @@ import com.adone.app.core.database.entity.*
         SafetyCheckin::class,
         FocusSession::class,
         AppLimit::class,
+        UpiPayment::class,
+        Receipt::class,
+        ReceiptItem::class,
+        TotpAccount::class,
+        WalletCard::class,
+        DocumentFile::class,
+        Recording::class,
+        SavedPlace::class,
+        WeatherLocation::class,
     ],
     version = AppDatabase.VERSION,
     exportSchema = true,
@@ -86,10 +95,19 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun safetyCheckinDao(): SafetyCheckinDao
     abstract fun focusSessionDao(): FocusSessionDao
     abstract fun appLimitDao(): AppLimitDao
+    abstract fun upiPaymentDao(): UpiPaymentDao
+    abstract fun receiptDao(): ReceiptDao
+    abstract fun receiptItemDao(): ReceiptItemDao
+    abstract fun totpAccountDao(): TotpAccountDao
+    abstract fun walletCardDao(): WalletCardDao
+    abstract fun documentFileDao(): DocumentFileDao
+    abstract fun recordingDao(): RecordingDao
+    abstract fun savedPlaceDao(): SavedPlaceDao
+    abstract fun weatherLocationDao(): WeatherLocationDao
     abstract fun summaryDao(): SummaryDao
 
     companion object {
-        const val VERSION = 2
+        const val VERSION = 3
         const val NAME = "adone.db"
 
         /** Every user-data table. Drives generic backup, export, sync and tombstone purge. */
@@ -130,6 +148,15 @@ abstract class AppDatabase : RoomDatabase() {
             "safety_checkins",
             "focus_sessions",
             "app_limits",
+            "upi_payments",
+            "receipts",
+            "receipt_items",
+            "totp_accounts",
+            "wallet_cards",
+            "documents",
+            "recordings",
+            "saved_places",
+            "weather_locations",
         )
 
         fun build(context: Context): AppDatabase =

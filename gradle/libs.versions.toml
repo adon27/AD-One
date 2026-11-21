@@ -38,6 +38,14 @@ work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work"
 datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 documentfile = { module = "androidx.documentfile:documentfile", version = "1.1.0" }
 fragment = { module = "androidx.fragment:fragment-ktx", version = "1.8.9" }
+camera-core = { module = "androidx.camera:camera-core", version = "1.7.0" }
+camera-camera2 = { module = "androidx.camera:camera-camera2", version = "1.7.0" }
+camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version = "1.7.0" }
+camera-view = { module = "androidx.camera:camera-view", version = "1.7.0" }
+mlkit-text = { module = "com.google.mlkit:text-recognition", version = "16.0.1" }
+zxing-core = { module = "com.google.zxing:core", version = "3.5.4" }
+pdfbox-android = { module = "com.tom-roush:pdfbox-android", version = "2.0.27.0" }
+exifinterface = { module = "androidx.exifinterface:exifinterface", version = "1.4.2" }
 biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }

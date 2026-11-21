@@ -100,7 +100,7 @@ class BackupManager(
         var count = 0
         ZipOutputStream(out.buffered()).use { zip ->
             for (table in AppDatabase.TABLES) {
-                if (table == SnapshotCodec.VAULT_TABLE) continue
+                if (table in SnapshotCodec.ENCRYPTED_TABLES) continue
                 zip.putNextEntry(ZipEntry("$table.csv"))
                 val sb = StringBuilder()
                 codec.tableToCsv(table, sb)

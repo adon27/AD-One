@@ -106,6 +106,16 @@ dependencies {
     implementation(libs.fragment)
     implementation(libs.coroutines.android)
 
+    // Phase 2: camera, QR codes, on-device text recognition (no cloud), PDF and image tooling
+    implementation(libs.camera.core)
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    implementation(libs.mlkit.text)
+    implementation(libs.zxing.core)
+    implementation(libs.pdfbox.android)
+    implementation(libs.exifinterface)
+
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testImplementation("org.json:json:20240303")

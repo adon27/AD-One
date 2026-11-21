@@ -51,6 +51,34 @@ class MigrationTest {
         migrated.close()
     }
 
+    @Test fun migrate2To3KeepsDataAndAddsPhase2Tables() {
+        helper.createDatabase(dbName, 2).apply {
+            execSQL("INSERT INTO tasks (id,title,notes,priority,project,done,createdAt,updatedAt,deleted) VALUES ('t1','Keep task','',1,'Home',0,1,2,0)")
+            execSQL("INSERT INTO notes (id,title,content,tags,pinned,createdAt,updatedAt,deleted) VALUES ('n1','Keep note','body','',0,1,2,0)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(dbName, 3, true, Migrations.MIGRATION_2_3)
+        db.query("SELECT title, parentId, section, recurrence FROM tasks WHERE id = 't1'").use { c ->
+            assertTrue(c.moveToFirst())
+            assertEquals("Keep task", c.getString(0)); assertTrue(c.isNull(1)); assertEquals("", c.getString(2)); assertEquals("NONE", c.getString(3))
+        }
+        db.query("SELECT archived FROM notes WHERE id = 'n1'").use { c -> assertTrue(c.moveToFirst()); assertEquals(0, c.getInt(0)) }
+        for (table in listOf("upi_payments", "receipts", "receipt_items", "totp_accounts", "wallet_cards", "documents", "recordings", "saved_places", "weather_locations")) {
+            db.query("SELECT COUNT(*) FROM `$table`").use { c -> assertTrue(c.moveToFirst()); assertEquals(0, c.getInt(0)) }
+        }
+        db.close()
+    }
+
+    @Test fun migrateAllTheWayFrom1To3() {
+        helper.createDatabase(dbName, 1).apply {
+            execSQL("INSERT INTO notes (id,title,content,tags,pinned,createdAt,updatedAt,deleted) VALUES ('n1','From v1','body','',0,1,2,0)")
+            close()
+        }
+        val db = helper.runMigrationsAndValidate(dbName, 3, true, *Migrations.ALL)
+        db.query("SELECT title, archived FROM notes WHERE id = 'n1'").use { c -> assertTrue(c.moveToFirst()); assertEquals("From v1", c.getString(0)) }
+        db.close()
+    }
+
     @Test fun appOpensAVersion1DatabaseThroughTheRealBuilder() = runBlocking {
         helper.createDatabase(dbName, 1).apply {
             execSQL(

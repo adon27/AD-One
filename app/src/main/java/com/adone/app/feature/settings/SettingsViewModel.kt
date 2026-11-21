@@ -128,7 +128,7 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         c.settings.setSyncResult(0, "")
         c.settings.setAutoBackup(false, "", "")
         c.settings.setBackupResult(0, "")
-        withContext(Dispatchers.IO) { c.snapshotCodec.wipeAll() }
+        withContext(Dispatchers.IO) { c.snapshotCodec.wipeAll(); c.fileStore.wipeAll() }
         c.vaultSession.lock()
         runCatching { c.vaultCrypto.deleteKey() }
         runCatching { c.prefsCrypto.deleteKey() }
