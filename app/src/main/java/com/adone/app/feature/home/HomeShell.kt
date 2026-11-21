@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Construction
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -47,6 +48,7 @@ private data class Tab(val label: String, val icon: androidx.compose.ui.graphics
 private val TABS = listOf(
     Tab("Dashboard", Icons.Filled.Home),
     Tab("Modules", Icons.Filled.Apps),
+    Tab("Tools", Icons.Filled.Construction),
     Tab("Search", Icons.Filled.Search),
     Tab("Settings", Icons.Filled.Settings),
 )
@@ -85,9 +87,10 @@ fun HomeShell(nav: NavHostController, tab: Int, onTab: (Int) -> Unit) {
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding())) {
             when (tab) {
-                0 -> DashboardScreen(nav)
+                0 -> DashboardScreen(nav, onOpenTools = { onTab(2) })
                 1 -> ModulesScreen(nav)
-                2 -> SearchScreen(nav)
+                2 -> ToolsScreen(nav)
+                3 -> SearchScreen(nav)
                 else -> SettingsScreen(nav)
             }
         }

@@ -18,6 +18,28 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.adone.app.core.live.LiveActivity
+import com.adone.app.core.ui.TOOLS
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,10 +63,15 @@ import com.adone.app.core.ui.money
 import com.adone.app.core.util.Dates
 
 @Composable
-fun DashboardScreen(nav: NavHostController) {
+fun DashboardScreen(nav: NavHostController, onOpenTools: () -> Unit = {}) {
     val vm = adViewModel { DashboardViewModel(it) }
     val state by vm.state.collectState()
+    val running by vm.running.collectState()
     LifecycleResumeEffect(Unit) { vm.refreshDay(); onPauseOrDispose { } }
+    // One clock for the whole dashboard: ticks every second only while something is running, otherwise every 30 s.
+    val now by produceState(System.currentTimeMillis(), running.isNotEmpty()) {
+        while (true) { value = System.currentTimeMillis(); delay(if (running.isNotEmpty()) 1_000 else 30_000) }
+    }
     fun open(route: String) = nav.navigate(route) { launchSingleTop = true }
 
     ScreenScaffold(title = "AD ONE") { padding ->
@@ -55,11 +82,39 @@ fun DashboardScreen(nav: NavHostController) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item {
-                Text(Dates.formatDay(state.today), style = MaterialTheme.typography.headlineSmall)
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Column(Modifier.weight(1f)) {
+                        Text(DashboardText.greeting(Dates.minuteOfDayOf(now)), color = AdColors.BlueSoft, style = MaterialTheme.typography.titleMedium)
+                        Text(Dates.formatDay(state.today), style = MaterialTheme.typography.headlineSmall)
+                    }
+                    Text(Dates.formatTimeOf(now), style = MaterialTheme.typography.headlineSmall, color = AdColors.Text, modifier = Modifier.testTag("dash_clock"))
+                }
                 Text(
-                    if (state.isEmpty) "Nothing recorded yet" else "Here is where things stand",
+                    DashboardText.headline(state.dueTasks.size, state.overdueTasks, state.events.size, state.habitsScheduled - state.habitsDone, running.size),
                     color = AdColors.TextDim, style = MaterialTheme.typography.bodyMedium,
                 )
+            }
+
+            if (running.isNotEmpty()) {
+                item { SectionHeader("Running now") }
+                items(running.size, key = { "run_" + running[it].route + running[it].title }) { i ->
+                    RunningCard(running[i], now) { open(running[i].route) }
+                }
+            }
+
+            item {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    DashboardText.quickTools.forEach { route ->
+                        val tool = TOOLS.firstOrNull { it.route == route } ?: return@forEach
+                        AssistChip(
+                            onClick = { open(tool.route) },
+                            label = { Text(tool.title.substringBefore(" (")) },
+                            leadingIcon = { Icon(tool.icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = AdColors.Blue) },
+                            modifier = Modifier.testTag("quick_${tool.route}"),
+                        )
+                    }
+                    AssistChip(onClick = onOpenTools, label = { Text("All tools") }, modifier = Modifier.testTag("quick_all_tools"))
+                }
             }
 
             if (state.isEmpty) {
@@ -172,5 +227,30 @@ private fun Line(label: String, text: String) {
     Row(Modifier.padding(vertical = 4.dp)) {
         Text(label, color = AdColors.BlueSoft, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(132.dp), maxLines = 2)
         Text(text, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** A card for something in progress: pulsing dot, live countdown or elapsed time, progress bar when it has an end. */
+@Composable
+private fun RunningCard(item: LiveActivity, now: Long, onClick: () -> Unit) {
+    val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
+        initialValue = 1f, targetValue = 0.25f, animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulseAlpha",
+    )
+    val time = DashboardText.runningTime(item, now)
+    AdCard(onClick = onClick, modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = "${item.title}, ${item.detail}, $time" }.testTag("running_${item.route}")) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(10.dp).clip(CircleShape).alpha(if (item.paused) 1f else pulse).background(if (item.paused) AdColors.Warn else AdColors.Blue))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(item.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (item.detail.isNotBlank()) Text(item.detail, style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+            Text(time, style = MaterialTheme.typography.titleLarge, color = AdColors.Blue)
+        }
+        val progress = DashboardText.runningProgress(item, now)
+        if (progress != null) {
+            Spacer(Modifier.height(10.dp))
+            LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(4.dp), color = AdColors.Blue, trackColor = AdColors.Surface2)
+        }
     }
 }

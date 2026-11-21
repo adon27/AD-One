@@ -8,6 +8,8 @@ import com.adone.app.core.database.entity.Reminder
 import com.adone.app.core.database.entity.TaskItem
 import com.adone.app.core.database.entity.TxType
 import com.adone.app.core.di.AppContainer
+import com.adone.app.core.live.LiveActivities
+import com.adone.app.core.live.LiveActivity
 import com.adone.app.core.reminders.Recur
 import com.adone.app.core.ui.stateInVm
 import com.adone.app.core.util.Dates
@@ -121,6 +123,25 @@ class DashboardViewModel(private val c: AppContainer) : ViewModel() {
     }
 
     private fun s(n: Int) = if (n == 1) "" else "s"
+
+    /**
+     * Everything that is in progress right now: an active focus session and safety check-in (derived from
+     * their database rows, so they survive process death) plus anything published in memory (voice recording).
+     */
+    val running: StateFlow<List<LiveActivity>> = combine(
+        c.db.focusSessionDao().observeAll(), c.db.safetyCheckinDao().observeActive(), LiveActivities.items,
+    ) { sessions, checkins, live ->
+        val now = System.currentTimeMillis()
+        buildList {
+            sessions.firstOrNull { !it.completed && it.actualMinutes == 0 && it.startedAt + it.plannedMinutes * 60_000L > now }?.let {
+                add(LiveActivity("wellbeing", "Focus session", it.label.ifBlank { "${it.plannedMinutes} min" }, startedAt = it.startedAt, endsAt = it.startedAt + it.plannedMinutes * 60_000L))
+            }
+            checkins.firstOrNull { it.deadlineAt > now }?.let {
+                add(LiveActivity("safety", "Safety check-in", it.label, startedAt = it.startedAt, endsAt = it.deadlineAt))
+            }
+            addAll(live.values)
+        }
+    }.stateInVm(viewModelScope, emptyList())
 
     val state: StateFlow<DashboardState> = day.flatMapLatest { today ->
         combine(todayPart(today), moneyPart(today), alertsPart(today), c.settings.settings) { t, m, alerts, settings ->
