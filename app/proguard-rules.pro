@@ -17,3 +17,13 @@
 -keep class org.bouncycastle.** { *; }
 -dontwarn org.bouncycastle.**
 -dontwarn javax.naming.**
+
+# ML Kit text recognition: its components are discovered and instantiated by reflection
+# (ComponentRegistrar classes with a no-arg constructor). Without these rules R8 strips the constructors
+# and recognition silently returns nothing in release builds (defect P2-01).
+-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }
+-keep class com.google.firebase.components.** { *; }
+-keep class com.google.mlkit.** { *; }
+-keep class com.google.android.gms.internal.mlkit_** { *; }
+-keep class com.google.android.libraries.** { *; }
+-dontwarn com.google.mlkit.**
