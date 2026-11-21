@@ -11,6 +11,8 @@ import com.adone.app.core.util.Validate
 import com.adone.app.feature.calendar.data.CalendarRepository
 import com.adone.app.feature.calendar.domain.CalendarLogic
 import com.adone.app.feature.calendar.domain.TaskRules
+import com.adone.app.feature.calendar.domain.TaskQuickAdd
+import java.time.LocalDateTime
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -128,20 +130,60 @@ class CalendarViewModel(private val repo: CalendarRepository) : ViewModel() {
         dueTime = TaskRules.validateDueTime(dueDate, dueMinute),
     )
 
-    /** Returns the validation result; saves only when valid. */
-    fun saveTask(existing: TaskItem?, title: String, notes: String, dueDate: Long?, dueMinute: Int?, priority: Int, project: String): TaskFormErrors {
+    /**
+     * Returns the validation result; saves only when valid. A sub-task ([parent] given, or an existing
+     * sub-task) always takes its parent's project and section and never repeats on its own.
+     */
+    fun saveTask(
+        existing: TaskItem?, parent: TaskItem?, title: String, notes: String, dueDate: Long?, dueMinute: Int?,
+        priority: Int, project: String, section: String, recurrence: String,
+    ): TaskFormErrors {
         val errors = validateTask(title, dueDate, dueMinute)
         if (!errors.ok) return errors
-        val task = (existing ?: TaskItem(title = title.trim())).copy(
+        val isSub = parent != null || existing?.parentId != null
+        val cleanProject = project.trim().replace(Regex("\\s+"), " ").take(TaskQuickAdd.MAX_PROJECT)
+        val task = (existing ?: TaskItem(title = title.trim(), parentId = parent?.id)).copy(
             title = title.trim(), notes = notes.trim().take(2000), dueDate = dueDate, dueMinute = dueMinute,
-            priority = priority.coerceIn(TaskRules.PRIORITY_LOW, TaskRules.PRIORITY_HIGH), project = project.trim().take(60),
+            priority = priority.coerceIn(TaskRules.PRIORITY_LOW, TaskRules.PRIORITY_HIGH),
+            project = parent?.project ?: cleanProject,
+            // A section only exists inside a project.
+            section = parent?.section ?: if (cleanProject.isEmpty()) "" else section.trim().replace(Regex("\\s+"), " ").take(60),
+            recurrence = if (!isSub && recurrence in Recurrence.all) recurrence else Recurrence.NONE,
         )
-        viewModelScope.launch { repo.saveTask(task) }
+        viewModelScope.launch { repo.saveTaskWithChildren(task) }
         return errors
     }
 
-    fun setTaskDone(task: TaskItem, done: Boolean) = viewModelScope.launch { repo.setTaskDone(task.id, done) }
+    /**
+     * Adds a task from one line of text ("Buy milk tomorrow 6pm p1 #Home every week").
+     * [defaultProject] is the project being viewed, used when the text names none.
+     * Returns an error message, or null when the task was added.
+     */
+    fun quickAdd(text: String, defaultProject: String): String? {
+        val parsed = TaskQuickAdd.parse(text, LocalDateTime.now())
+        if (!parsed.valid) return if (text.isBlank()) "Type what needs doing" else "Add a title: only dates, priority or project were found"
+        val task = TaskItem(
+            title = parsed.title, dueDate = parsed.dueDate, dueMinute = parsed.dueMinute,
+            priority = parsed.priority ?: TaskRules.PRIORITY_NORMAL, project = parsed.project ?: defaultProject,
+            recurrence = parsed.recurrence,
+        )
+        viewModelScope.launch { repo.saveTask(task) }
+        return null
+    }
+
+    fun setTaskDone(task: TaskItem, done: Boolean, withSubtasks: Boolean = false) =
+        viewModelScope.launch { repo.setTaskDone(task.id, done, withSubtasks) }
+
     fun deleteTask(id: String) = viewModelScope.launch { repo.deleteTask(id) }
+    fun clearCompleted() = viewModelScope.launch { repo.clearCompleted() }
+
+    /** Returns an error for the project field, or null when the move was accepted. "" moves to the Inbox. */
+    fun moveToProject(task: TaskItem, project: String): String? {
+        val name = project.trim().replace(Regex("\\s+"), " ")
+        Validate.maxLength(name, TaskQuickAdd.MAX_PROJECT, "Project")?.let { return it }
+        if (name != task.project) viewModelScope.launch { repo.moveToProject(task.id, name) }
+        return null
+    }
 
     companion object { const val AGENDA_DAYS = 14L }
 }

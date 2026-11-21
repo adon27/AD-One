@@ -16,6 +16,9 @@ import com.adone.app.feature.knowledge.domain.LearningRules
 import com.adone.app.feature.knowledge.domain.QueueCard
 import com.adone.app.feature.knowledge.domain.Sm2
 import com.adone.app.feature.knowledge.domain.Tags
+import com.adone.app.feature.knowledge.domain.TagOps
+import com.adone.app.feature.knowledge.domain.NoteFiles
+import com.adone.app.feature.knowledge.data.NoteFileIo
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -35,10 +38,6 @@ data class KnowledgeUiState(
         val byId = cards.associateBy { it.id }
         return Sm2.reviewQueue(cards.map { QueueCard(it.id, it.deck, it.dueDate, it.updatedAt) }, deck, today).mapNotNull { byId[it.id] }
     }
-}
-
-data class NoteFormErrors(val title: String? = null, val content: String? = null) {
-    val ok get() = title == null && content == null
 }
 
 data class LearningFormErrors(
@@ -73,19 +72,52 @@ class KnowledgeViewModel(private val repo: KnowledgeRepository) : ViewModel() {
 
     // ── Notes ──
 
-    fun saveNote(existing: Note?, title: String, content: String, tags: String): NoteFormErrors {
-        val errors = NoteFormErrors(
-            title = Validate.name(title, "Title", max = 100),
-            content = Validate.maxLength(content.trim(), 20_000, "Content"),
-        )
-        if (!errors.ok) return errors
-        val note = (existing ?: Note(title = title.trim())).copy(title = title.trim(), content = content.trim(), tags = Tags.normalise(tags))
-        viewModelScope.launch { repo.saveNote(note) }
-        return errors
-    }
+    // Notes are written in the full-screen editor (NoteEditorViewModel); the list only manages them.
+
+    private val _message = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
+    /** One-line result of an import or tag operation, shown as a snackbar. */
+    val message: StateFlow<String?> = _message
+    fun messageShown() { _message.value = null }
 
     fun setPinned(id: String, pinned: Boolean) = viewModelScope.launch { repo.setPinned(id, pinned) }
+    fun setArchived(id: String, archived: Boolean) = viewModelScope.launch { repo.setArchived(id, archived) }
     fun deleteNote(id: String) = viewModelScope.launch { repo.deleteNote(id) }
+
+    /** Returns an error for the name field, or null when the rename was accepted. */
+    fun renameTag(old: String, new: String): String? {
+        TagOps.validate(new)?.let { return it }
+        val target = Tags.parse(new).first()
+        if (target != old) viewModelScope.launch {
+            val n = repo.renameTag(old, target)
+            _message.value = "Renamed #$old to #$target on $n ${if (n == 1) "note" else "notes"}."
+        }
+        return null
+    }
+
+    fun deleteTag(tag: String) = viewModelScope.launch {
+        val n = repo.deleteTag(tag)
+        _message.value = "Removed #$tag from $n ${if (n == 1) "note" else "notes"}."
+    }
+
+    /** Imports a .md / .txt file picked by the user as a new note. */
+    fun importNote(resolver: android.content.ContentResolver, uri: android.net.Uri) = viewModelScope.launch {
+        when (val result = NoteFileIo.read(resolver, uri)) {
+            is NoteFileIo.ReadResult.Failed -> _message.value = result.reason
+            is NoteFileIo.ReadResult.Ok -> {
+                if (!NoteFiles.isImportable(result.file.fileName)) {
+                    _message.value = "Only .md and .txt files can be imported."
+                    return@launch
+                }
+                val imported = NoteFiles.fromFile(result.file.fileName, result.file.text)
+                if (imported.content.isBlank() && imported.title.isBlank()) {
+                    _message.value = "The file is empty."
+                    return@launch
+                }
+                repo.saveNote(Note(title = imported.title, content = imported.content))
+                _message.value = "Imported \"${imported.title}\"" + if (imported.truncated) " (cut to ${NoteFiles.MAX_CONTENT} characters)." else "."
+            }
+        }
+    }
 
     // ── Learning ──
 
