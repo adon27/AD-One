@@ -83,4 +83,16 @@ interface TaskDao {
 
     @Query("SELECT * FROM tasks WHERE deleted = 0 AND dueDate BETWEEN :from AND :to ORDER BY dueDate ASC")
     fun observeDueBetween(from: Long, to: Long): Flow<List<TaskItem>>
+
+    // ── Added for the phase-2 tasks upgrade (sub-tasks, projects, clear completed) ──
+
+    /** Sub-tasks of [parentId], oldest first. */
+    @Query("SELECT * FROM tasks WHERE deleted = 0 AND parentId = :parentId ORDER BY createdAt ASC")
+    suspend fun getChildren(parentId: String): List<TaskItem>
+
+    @Query("UPDATE tasks SET deleted = 1, updatedAt = :now WHERE parentId = :parentId AND deleted = 0")
+    suspend fun softDeleteByParent(parentId: String, now: Long)
+
+    @Query("SELECT * FROM tasks WHERE deleted = 0 AND done = 1")
+    suspend fun getCompleted(): List<TaskItem>
 }

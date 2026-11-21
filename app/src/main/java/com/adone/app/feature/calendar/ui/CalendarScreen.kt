@@ -75,7 +75,9 @@ import com.adone.app.core.ui.collectState
 import com.adone.app.core.util.Dates
 import com.adone.app.feature.calendar.data.CalendarRepository
 import com.adone.app.feature.calendar.domain.CalendarLogic
-import com.adone.app.feature.calendar.domain.TaskFilter
+import com.adone.app.feature.calendar.domain.TaskSort
+import com.adone.app.feature.calendar.domain.TaskView
+import com.adone.app.feature.calendar.domain.TaskViews
 import com.adone.app.feature.calendar.domain.TaskRules
 import java.time.YearMonth
 
@@ -94,13 +96,28 @@ fun CalendarScreen(onBack: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(TAB_AGENDA) }
     var monthKey by rememberSaveable { mutableStateOf(Dates.monthKey(Dates.today())) }
     var selectedDay by rememberSaveable { mutableStateOf(Dates.today()) }
-    var filterName by rememberSaveable { mutableStateOf(TaskFilter.OPEN.name) }
+    var taskViewKey by rememberSaveable { mutableStateOf(TaskView.Today.key) }
+    var taskSort by rememberSaveable { mutableStateOf(TaskSort.DUE.name) }
+    var quickText by rememberSaveable { mutableStateOf("") }
     var newEventDay by rememberSaveable { mutableStateOf<Long?>(null) }
     var editEventId by rememberSaveable { mutableStateOf<String?>(null) }
     var deleteEventId by rememberSaveable { mutableStateOf<String?>(null) }
     var newTask by rememberSaveable { mutableStateOf(false) }
     var editTaskId by rememberSaveable { mutableStateOf<String?>(null) }
     var deleteTaskId by rememberSaveable { mutableStateOf<String?>(null) }
+    var subTaskParentId by rememberSaveable { mutableStateOf<String?>(null) }
+    var moveTaskId by rememberSaveable { mutableStateOf<String?>(null) }
+    var completeParentId by rememberSaveable { mutableStateOf<String?>(null) }
+    var confirmClearCompleted by rememberSaveable { mutableStateOf(false) }
+
+    val projects = remember(state.tasks) { TaskViews.projects(state.tasks) }
+    val taskView = TaskView.fromKey(taskViewKey, projects)
+
+    /** Ticking a parent that still has open sub-tasks asks what to do with them first. */
+    fun requestToggle(task: TaskItem, done: Boolean) {
+        if (done && task.parentId == null && state.tasks.any { it.parentId == task.id && !it.done }) completeParentId = task.id
+        else vm.setTaskDone(task, done)
+    }
 
     LaunchedEffect(monthKey) { vm.showMonth(monthKey) }
 
@@ -124,7 +141,7 @@ fun CalendarScreen(onBack: () -> Unit) {
                 TAB_AGENDA -> AgendaTab(
                     state,
                     onEditEvent = { editEventId = it }, onDeleteEvent = { deleteEventId = it },
-                    onToggleTask = { t, done -> vm.setTaskDone(t, done) },
+                    onToggleTask = { t, done -> requestToggle(t, done) },
                     onEditTask = { editTaskId = it }, onDeleteTask = { deleteTaskId = it },
                 )
                 TAB_MONTH -> MonthTab(
@@ -133,14 +150,18 @@ fun CalendarScreen(onBack: () -> Unit) {
                     onSelectDay = { selectedDay = it },
                     onAddEvent = { newEventDay = selectedDay },
                     onEditEvent = { editEventId = it }, onDeleteEvent = { deleteEventId = it },
-                    onToggleTask = { t, done -> vm.setTaskDone(t, done) },
+                    onToggleTask = { t, done -> requestToggle(t, done) },
                     onEditTask = { editTaskId = it }, onDeleteTask = { deleteTaskId = it },
                 )
                 else -> TasksTab(
-                    state, TaskFilter.entries.firstOrNull { it.name == filterName } ?: TaskFilter.OPEN,
-                    onFilter = { filterName = it.name },
-                    onToggleTask = { t, done -> vm.setTaskDone(t, done) },
+                    state = state, projects = projects, view = taskView, onView = { taskViewKey = it.key },
+                    sort = TaskSort.entries.firstOrNull { it.name == taskSort } ?: TaskSort.DUE, onSort = { taskSort = it.name },
+                    quickText = quickText, onQuickText = { quickText = it },
+                    onQuickAdd = { vm.quickAdd(quickText, (taskView as? TaskView.Project)?.name ?: "").also { error -> if (error == null) quickText = "" } },
+                    onToggleTask = { t, done -> requestToggle(t, done) },
                     onEditTask = { editTaskId = it }, onDeleteTask = { deleteTaskId = it },
+                    onAddSubTask = { subTaskParentId = it }, onMoveTask = { moveTaskId = it },
+                    onClearCompleted = { confirmClearCompleted = true },
                 )
             }
         }
@@ -157,14 +178,44 @@ fun CalendarScreen(onBack: () -> Unit) {
             onDismiss = { deleteEventId = null },
         )
     }
-    if (newTask) TaskForm(null, vm, onClose = { newTask = false })
-    state.tasks.firstOrNull { it.id == editTaskId }?.let { task -> TaskForm(task, vm, onClose = { editTaskId = null }) }
+    if (newTask) TaskForm(null, null, (taskView as? TaskView.Project)?.name ?: "", state.tasks, projects, vm, onClose = { newTask = false })
+    state.tasks.firstOrNull { it.id == editTaskId }?.let { task ->
+        TaskForm(task, state.tasks.firstOrNull { it.id == task.parentId }, task.project, state.tasks, projects, vm, onClose = { editTaskId = null })
+    }
+    state.tasks.firstOrNull { it.id == subTaskParentId }?.let { parent ->
+        TaskForm(null, parent, parent.project, state.tasks, projects, vm, onClose = { subTaskParentId = null })
+    }
+    state.tasks.firstOrNull { it.id == moveTaskId }?.let { task -> MoveTaskDialog(task, projects, vm, onClose = { moveTaskId = null }) }
     state.tasks.firstOrNull { it.id == deleteTaskId }?.let { task ->
+        val subs = state.tasks.count { it.parentId == task.id }
         ConfirmDialog(
             title = "Delete task?",
-            text = "\"${task.title}\" will be deleted.",
+            text = "\"${task.title}\" will be deleted" + when (subs) {
+                0 -> "."
+                1 -> ", together with its sub-task."
+                else -> ", together with its $subs sub-tasks."
+            },
             onConfirm = { vm.deleteTask(task.id); deleteTaskId = null },
             onDismiss = { deleteTaskId = null },
+        )
+    }
+    state.tasks.firstOrNull { it.id == completeParentId }?.let { task ->
+        val open = state.tasks.count { it.parentId == task.id && !it.done }
+        CompleteParentDialog(
+            task.title, open,
+            onAll = { vm.setTaskDone(task, true, withSubtasks = true); completeParentId = null },
+            onOnlyThis = { vm.setTaskDone(task, true); completeParentId = null },
+            onDismiss = { completeParentId = null },
+        )
+    }
+    if (confirmClearCompleted) {
+        val done = state.tasks.count { it.done }
+        ConfirmDialog(
+            title = "Clear completed tasks?",
+            text = "$done completed ${if (done == 1) "task" else "tasks"} will be deleted. Open tasks are not touched.",
+            confirmLabel = "Clear",
+            onConfirm = { vm.clearCompleted(); confirmClearCompleted = false },
+            onDismiss = { confirmClearCompleted = false },
         )
     }
 }
@@ -232,34 +283,7 @@ private fun EventRow(o: EventOccurrence, day: Long, onEdit: () -> Unit, onDelete
     )
 }
 
-@Composable
-private fun TaskRow(task: TaskItem, today: Long, onToggle: (Boolean) -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
-    val due = task.dueDate
-    val parts = buildList {
-        when {
-            task.done -> add("Done" + (task.completedAt?.let { " ${Dates.relative(Dates.epochDayOf(it), today).lowercase()}" } ?: ""))
-            due == null -> add("No due date")
-            TaskRules.isOverdue(task, today) -> add("Overdue · was due ${Dates.relative(due, today).lowercase()}")
-            else -> add("Due ${Dates.relative(due, today).lowercase()}" + (task.dueMinute?.let { ", ${Dates.formatTime(it)}" } ?: ""))
-        }
-        if (task.priority != TaskRules.PRIORITY_NORMAL) add("${TaskRules.priorityLabel(task.priority)} priority")
-        if (task.project.isNotBlank()) add(task.project)
-    }
-    ListRow(
-        title = task.title,
-        subtitle = parts.joinToString(" · "),
-        leading = {
-            Checkbox(
-                checked = task.done,
-                onCheckedChange = onToggle,
-                modifier = Modifier.testTag("task_check_${task.title}").semantics {
-                    contentDescription = if (task.done) "Mark ${task.title} as not done" else "Mark ${task.title} as done"
-                },
-            )
-        },
-        onClick = onEdit, onEdit = onEdit, onDelete = onDelete,
-    )
-}
+// TaskRow, the Tasks tab and the task dialogs live in TasksUi.kt.
 
 // ───────────────────────── Month ─────────────────────────
 
@@ -379,38 +403,6 @@ private fun RowScope.DayCell(day: Long?, isToday: Boolean, isSelected: Boolean, 
     }
 }
 
-// ───────────────────────── Tasks ─────────────────────────
-
-@Composable
-private fun TasksTab(
-    state: CalendarUiState, filter: TaskFilter, onFilter: (TaskFilter) -> Unit,
-    onToggleTask: (TaskItem, Boolean) -> Unit, onEditTask: (String) -> Unit, onDeleteTask: (String) -> Unit,
-) {
-    val visible = remember(state.tasks, filter, state.today) { TaskRules.filter(state.tasks, filter, state.today) }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp)) {
-        item(key = "filters") {
-            ChipRow(TaskFilter.entries, filter, onFilter, label = { f ->
-                "${f.label} (${state.tasks.count { TaskRules.matches(it, f, state.today) }})"
-            })
-        }
-        if (visible.isEmpty()) {
-            item(key = "empty") {
-                val (title, hint) = when {
-                    state.tasks.isEmpty() -> "No tasks yet" to "Add a task to keep track of what needs doing."
-                    filter == TaskFilter.OPEN -> "All done" to "There are no open tasks."
-                    filter == TaskFilter.TODAY -> "Nothing due today" to "Tasks with today's due date appear here."
-                    filter == TaskFilter.OVERDUE -> "Nothing overdue" to "Open tasks past their due date appear here."
-                    else -> "No completed tasks" to "Tick a task to mark it done."
-                }
-                EmptyState(Icons.Filled.CheckCircle, title, hint)
-            }
-        }
-        items(visible, key = { it.id }) { task ->
-            TaskRow(task, state.today, onToggle = { onToggleTask(task, it) }, onEdit = { onEditTask(task.id) }, onDelete = { onDeleteTask(task.id) })
-        }
-    }
-}
-
 // ───────────────────────── Forms ─────────────────────────
 
 @Composable
@@ -470,29 +462,3 @@ private fun EventForm(existing: CalendarEvent?, day: Long, today: Long, vm: Cale
     }
 }
 
-@Composable
-private fun TaskForm(existing: TaskItem?, vm: CalendarViewModel, onClose: () -> Unit) {
-    var title by rememberSaveable { mutableStateOf(existing?.title ?: "") }
-    var notes by rememberSaveable { mutableStateOf(existing?.notes ?: "") }
-    var dueDate by rememberSaveable { mutableStateOf(existing?.dueDate) }
-    var dueMinute by rememberSaveable { mutableStateOf(existing?.dueMinute) }
-    var priority by rememberSaveable { mutableStateOf(existing?.priority ?: TaskRules.PRIORITY_NORMAL) }
-    var project by rememberSaveable { mutableStateOf(existing?.project ?: "") }
-    var errors by remember { mutableStateOf(TaskFormErrors()) }
-
-    FormDialog(
-        title = if (existing == null) "New task" else "Edit task",
-        onDismiss = onClose,
-        onSave = {
-            errors = vm.saveTask(existing, title, notes, dueDate, dueMinute, priority, project)
-            if (errors.ok) onClose()
-        },
-    ) {
-        TextInput(title, { title = it }, "Title", error = errors.title, maxLength = 120)
-        TextInput(notes, { notes = it }, "Notes", singleLine = false, maxLength = 2000)
-        DateInput("Due date", dueDate, { dueDate = it }, allowClear = true)
-        TimeInput("Due time (sets a reminder)", dueMinute, { dueMinute = it }, error = errors.dueTime, allowClear = true)
-        DropdownInput("Priority", TaskRules.priorities, priority, { priority = it }, optionLabel = { TaskRules.priorityLabel(it) })
-        TextInput(project, { project = it }, "Project", maxLength = 60)
-    }
-}

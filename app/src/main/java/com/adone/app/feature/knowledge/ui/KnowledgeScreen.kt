@@ -58,7 +58,8 @@ import com.adone.app.core.ui.collectState
 import com.adone.app.feature.knowledge.data.KnowledgeRepository
 import com.adone.app.feature.knowledge.domain.KnowledgeText
 import com.adone.app.feature.knowledge.domain.LearningRules
-import com.adone.app.feature.knowledge.domain.Tags
+import com.adone.app.feature.knowledge.domain.NoteSort
+import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.launch
 
 private val TABS = listOf("Notes", "Learning", "Flashcards")
@@ -66,7 +67,7 @@ internal val knowledgeListPadding = PaddingValues(start = 16.dp, end = 16.dp, to
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun KnowledgeScreen(onBack: () -> Unit) {
+fun KnowledgeScreen(onBack: () -> Unit, onOpenNote: (String?) -> Unit) {
     val vm = adViewModel { KnowledgeViewModel(KnowledgeRepository(it)) }
     val state by vm.state.collectState()
     val context = LocalContext.current
@@ -74,12 +75,15 @@ fun KnowledgeScreen(onBack: () -> Unit) {
     val snackbar = remember { SnackbarHostState() }
 
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    // Notes
-    var showNoteCreate by rememberSaveable { mutableStateOf(false) }
-    var editingNoteId by rememberSaveable { mutableStateOf<String?>(null) }
-    var deletingNoteId by rememberSaveable { mutableStateOf<String?>(null) }
+    // Notes (the editor is a separate route; only the list's view settings live here)
     var noteQuery by rememberSaveable { mutableStateOf("") }
     var noteTag by rememberSaveable { mutableStateOf("") }
+    var noteArchived by rememberSaveable { mutableStateOf(false) }
+    var noteSort by rememberSaveable { mutableStateOf(NoteSort.UPDATED.name) }
+    val notesMessage by vm.message.collectState()
+    LaunchedEffect(notesMessage) {
+        notesMessage?.let { snackbar.showSnackbar(it); vm.messageShown() }
+    }
     // Learning
     var showLearningCreate by rememberSaveable { mutableStateOf(false) }
     var editingLearningId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -102,7 +106,7 @@ fun KnowledgeScreen(onBack: () -> Unit) {
         snackbar = snackbar,
         fab = {
             when (tab) {
-                0 -> AddFab("New note") { showNoteCreate = true }
+                0 -> AddFab("New note") { onOpenNote(null) }
                 1 -> AddFab("New item") { showLearningCreate = true }
                 else -> AddFab("New card") { showCardCreate = true }
             }
@@ -117,9 +121,12 @@ fun KnowledgeScreen(onBack: () -> Unit) {
             when {
                 state.loading -> CenterMessage("Loading…")
                 tab == 0 -> NotesTab(
-                    state, noteQuery, { noteQuery = it }, noteTag, { noteTag = it },
-                    onEdit = { editingNoteId = it }, onDelete = { deletingNoteId = it },
-                    onPin = { id, pinned -> vm.setPinned(id, pinned) },
+                    state, vm,
+                    NotesViewState(
+                        noteQuery, { noteQuery = it }, noteTag, { noteTag = it }, noteArchived, { noteArchived = it },
+                        NoteSort.entries.firstOrNull { it.name == noteSort } ?: NoteSort.UPDATED, { noteSort = it.name },
+                    ),
+                    onOpen = { onOpenNote(it) },
                 )
                 tab == 1 -> LearningTab(
                     state, onEdit = { editingLearningId = it }, onDelete = { deletingLearningId = it },
@@ -133,15 +140,6 @@ fun KnowledgeScreen(onBack: () -> Unit) {
                 )
             }
         }
-    }
-
-    if (showNoteCreate) NoteForm(null, vm, onClose = { showNoteCreate = false })
-    state.notes.firstOrNull { it.id == editingNoteId }?.let { n -> NoteForm(n, vm, onClose = { editingNoteId = null }) }
-    state.notes.firstOrNull { it.id == deletingNoteId }?.let { n ->
-        ConfirmDialog(
-            title = "Delete note?", text = "\"${n.title}\" will be deleted.",
-            onConfirm = { vm.deleteNote(n.id); deletingNoteId = null }, onDismiss = { deletingNoteId = null },
-        )
     }
 
     if (showLearningCreate) LearningForm(null, vm, onClose = { showLearningCreate = false })
@@ -164,74 +162,7 @@ private fun openLink(context: Context, url: String): Boolean = try {
     false
 }
 
-// ───────────────────────── Notes ─────────────────────────
-
-private const val ALL_TAGS = ""
-
-@Composable
-private fun NotesTab(
-    state: KnowledgeUiState,
-    query: String, onQuery: (String) -> Unit,
-    tag: String, onTag: (String) -> Unit,
-    onEdit: (String) -> Unit, onDelete: (String) -> Unit, onPin: (String, Boolean) -> Unit,
-) {
-    if (state.notes.isEmpty()) {
-        EmptyState(Icons.Filled.StickyNote2, "No notes yet", "Capture an idea, a summary or anything worth remembering.")
-        return
-    }
-    // A tag that no longer exists (its last note was deleted) falls back to "All".
-    val activeTag = if (tag in state.allTags) tag else ALL_TAGS
-    val filtered = remember(state.notes, query, activeTag) {
-        state.notes.filter {
-            (activeTag == ALL_TAGS || Tags.has(it.tags, activeTag)) && KnowledgeText.matches(query, it.title, it.content, it.tags)
-        }
-    }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = knowledgeListPadding) {
-        item(key = "search") { TextInput(query, onQuery, "Search notes", maxLength = 100) }
-        if (state.allTags.isNotEmpty()) {
-            item(key = "tags") {
-                ChipRow(listOf(ALL_TAGS) + state.allTags, activeTag, onTag, label = { if (it == ALL_TAGS) "All" else "#$it" })
-            }
-        }
-        if (filtered.isEmpty()) {
-            item(key = "no_match") {
-                Text("No notes match your search or tag.", color = AdColors.TextDim, modifier = Modifier.padding(vertical = 24.dp))
-            }
-        }
-        items(filtered, key = { it.id }) { n ->
-            val tags = Tags.parse(n.tags).joinToString(" ") { "#$it" }
-            val preview = n.content.lineSequence().firstOrNull { it.isNotBlank() }?.trim().orEmpty()
-            ListRow(
-                title = n.title,
-                subtitle = listOf(if (n.pinned) "Pinned" else "", tags, preview).filter { it.isNotBlank() }.joinToString(" · "),
-                leading = if (n.pinned) ({ Icon(Icons.Filled.PushPin, contentDescription = null, tint = AdColors.Blue) }) else null,
-                onClick = { onEdit(n.id) }, onEdit = { onEdit(n.id) }, onDelete = { onDelete(n.id) },
-                extraMenu = listOf((if (n.pinned) "Unpin" else "Pin") to { onPin(n.id, !n.pinned) }),
-            )
-        }
-    }
-}
-
-@Composable
-private fun NoteForm(existing: Note?, vm: KnowledgeViewModel, onClose: () -> Unit) {
-    var title by rememberSaveable { mutableStateOf(existing?.title ?: "") }
-    var content by rememberSaveable { mutableStateOf(existing?.content ?: "") }
-    var tags by rememberSaveable { mutableStateOf(existing?.tags ?: "") }
-    var errors by remember { mutableStateOf(NoteFormErrors()) }
-
-    FormDialog(
-        title = if (existing == null) "New note" else "Edit note",
-        onDismiss = onClose,
-        onSave = {
-            errors = vm.saveNote(existing, title, content, tags)
-            if (errors.ok) onClose()
-        },
-    ) {
-        TextInput(title, { title = it }, "Title", error = errors.title, maxLength = 100)
-        TextInput(content, { content = it }, "Content", error = errors.content, singleLine = false, minLines = 5, maxLength = 20_000)
-        TextInput(tags, { tags = it }, "Tags (comma separated)", maxLength = 300, placeholder = "kotlin, ideas")
-    }
-}
+// The Notes tab lives in NotesUi.kt; the note editor is its own full-screen route (NoteEditorScreen.kt).
 
 // ───────────────────────── Learning ─────────────────────────
 

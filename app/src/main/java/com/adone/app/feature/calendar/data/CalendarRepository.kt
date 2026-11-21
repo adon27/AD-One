@@ -6,12 +6,15 @@ import com.adone.app.core.database.entity.CalendarEvent
 import com.adone.app.core.database.entity.Recurrence
 import com.adone.app.core.database.entity.Repeat
 import com.adone.app.core.database.entity.TaskItem
+import com.adone.app.core.database.entity.newId
 import com.adone.app.core.di.AppContainer
 import com.adone.app.core.reminders.ReminderCenter
 import com.adone.app.core.ui.Routes
 import com.adone.app.core.util.Dates
 import com.adone.app.feature.calendar.domain.CalendarLogic
+import com.adone.app.feature.calendar.domain.TaskRecurrence
 import com.adone.app.feature.calendar.domain.TaskRules
+import com.adone.app.feature.calendar.domain.TaskRecurrence.label
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
@@ -56,15 +59,69 @@ class CalendarRepository(
         syncTaskReminder(task)
     }
 
-    suspend fun setTaskDone(id: String, done: Boolean) {
-        val task = tasks.get(id) ?: return
-        if (task.done == done) return
-        saveTask(TaskRules.toggled(task, done, System.currentTimeMillis()))
+    /**
+     * Saves an edited task. Sub-tasks always live in their parent's project and section, so a change of
+     * either on the parent is carried over to them.
+     */
+    suspend fun saveTaskWithChildren(task: TaskItem) {
+        saveTask(task)
+        if (task.parentId == null) {
+            tasks.getChildren(task.id).filter { it.project != task.project || it.section != task.section }
+                .forEach { saveTask(it.copy(project = task.project, section = task.section)) }
+        }
     }
 
+    /**
+     * Ticks or unticks a task.
+     *
+     * Completing a repeating task keeps the completed one as history (no longer repeating) and creates the
+     * next occurrence from its due date, with the same reminder time and a fresh, open copy of its sub-tasks.
+     * [withSubtasks] also completes the open sub-tasks of the task being ticked.
+     */
+    suspend fun setTaskDone(id: String, done: Boolean, withSubtasks: Boolean = false) {
+        val task = tasks.get(id) ?: return
+        if (task.done == done) return
+        val now = System.currentTimeMillis()
+        if (!done) {
+            saveTask(TaskRules.toggled(task, false, now))
+            return
+        }
+        val children = if (task.parentId == null) tasks.getChildren(task.id) else emptyList()
+        val next = if (task.parentId == null) TaskRecurrence.nextOccurrence(task, Dates.today(), newId(), now) else null
+        if (next != null) {
+            saveTask(next)
+            children.forEach { child ->
+                saveTask(child.copy(id = newId(), parentId = next.id, done = false, completedAt = null, createdAt = now))
+            }
+        }
+        if (withSubtasks) children.filter { !it.done }.forEach { saveTask(TaskRules.toggled(it, true, now)) }
+        saveTask(TaskRules.toggled(task, true, now).copy(recurrence = if (next != null) Recurrence.NONE else task.recurrence))
+    }
+
+    /** Deletes a task; its sub-tasks go with it and every reminder involved is cleared. */
     suspend fun deleteTask(id: String) {
+        val children = tasks.getChildren(id)
+        if (children.isNotEmpty()) {
+            tasks.softDeleteByParent(id, System.currentTimeMillis())
+            children.forEach { reminders.clearFor(Routes.CALENDAR, taskSourceId(it.id)) }
+        }
         tasks.softDelete(id)
         reminders.clearFor(Routes.CALENDAR, taskSourceId(id))
+    }
+
+    /** Soft-deletes every completed task (and the sub-tasks of completed parents). Returns how many were cleared. */
+    suspend fun clearCompleted(): Int {
+        val done = tasks.getCompleted()
+        done.forEach { deleteTask(it.id) }
+        return done.size
+    }
+
+    /** Moves a task, and its sub-tasks, to another project ("" = Inbox). The section does not carry over. */
+    suspend fun moveToProject(id: String, project: String) {
+        val task = tasks.get(id) ?: return
+        // A sub-task moved on its own becomes a normal task in the new project.
+        saveTask(task.copy(project = project, section = "", parentId = if (task.parentId != null && project != task.project) null else task.parentId))
+        tasks.getChildren(id).forEach { saveTask(it.copy(project = project, section = "")) }
     }
 
     private suspend fun syncTaskReminder(task: TaskItem) {
@@ -73,9 +130,12 @@ class CalendarRepository(
         if (!TaskRules.wantsReminder(task) || day == null || minute == null) {
             reminders.clearFor(Routes.CALENDAR, taskSourceId(task.id))
         } else {
+            val parts = listOfNotNull(
+                "Task due", task.project.takeIf { it.isNotBlank() },
+                label(task.recurrence).takeIf { task.recurrence != Recurrence.NONE },
+            )
             reminders.setFor(
-                Routes.CALENDAR, taskSourceId(task.id), title = task.title,
-                note = if (task.project.isBlank()) "Task due" else "Task due · ${task.project}",
+                Routes.CALENDAR, taskSourceId(task.id), title = task.title, note = parts.joinToString(" · "),
                 triggerAt = Dates.toMillis(day, minute),
             )
         }
