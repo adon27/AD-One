@@ -55,3 +55,40 @@ Honest list of what is not fixed, not built, or not verified in this release. ID
 - Multi-step deletes inside feature repositories are not wrapped in a single database transaction; a crash in between could leave
   children of a deleted parent visible until the next cleanup. (Backup restore and sync merges are transactional.)
 - Finance loads the month's transactions and aggregates in Kotlin (PERF-05); adequate for personal volumes.
+
+## Added in 1.2.0 (phase 2 tools)
+
+Not possible by design
+- **No tap-to-pay / NFC card payments** (Samsung Pay / Google Pay style). That needs agreements with card networks and banks.
+  Payments go through UPI hand-off: AD ONE opens your UPI app and never sees your PIN or bank details.
+- **No Dolby Digital recording.** Dolby encoders are licensed. The recorder offers lossless WAV (48 kHz stereo) and high-bitrate AAC.
+- **ID Wallet cards are reference copies only**, not official digital IDs, and cannot be used over NFC.
+- **No built-in maps or routing.** Places hands off to the maps app on the phone.
+
+Not built yet
+- **Passkeys and Android autofill** for the password manager.
+- **Files are not in backup or sync.** Scanned documents, PDFs, processed images, receipt photos, ID wallet pictures and
+  recordings are private files; the encrypted backup and sync cover database records only. Restoring on another phone brings
+  back the records (and wallet card details) but not those files.
+- Steam and counter-based (HOTP) authenticator codes; encrypted exports from other authenticator / password apps
+  (export unencrypted from the other app, import, then delete the file).
+- Scanned PDFs have no hidden text layer; recognised text is stored beside the file for search and copy.
+
+Needs checking on a real phone (emulator cannot prove these)
+- QR scanning, receipt text recognition quality, document edge detection on real photos, voice recording quality,
+  the UPI app hand-off and what UPI apps report back, the maps hand-off, fingerprint/face unlock.
+- **Receipt parsing** was developed against typed text samples, not real camera output: expect to correct fields on the review screen.
+- **Merchant UPI QR codes**: AD ONE replaces the QR's own reference with a fresh one and drops its signature; some UPI apps may
+  refuse such dynamic merchant QRs.
+- **Importers** (Bitwarden, Aegis, 2FAS, browser CSV, Google Authenticator export) were tested on hand-made samples, not on real export files.
+- **Memory**: straightening a 12-megapixel scan page peaks around 100 MB; low-memory phones may struggle with many pages.
+
+Other
+- **Text recognition is the one machine-learning component** (on-device, no cloud). The original brief excluded AI; this was added
+  at the owner's request for receipt and document reading. Everything built on it is plain rules.
+- **Weather needs the internet** and sends the searched place name or coordinates rounded to about 1 km to Open-Meteo. Nothing else leaves the phone.
+- **App size** grew from 5 MB to about 44 MB because of the text-recognition and PDF libraries. Only 64-bit phones are supported (all Android 14+ phones are).
+- PDFs containing JPEG-2000 images are not decoded for those images.
+- Opening a system file picker locks the vault, authenticator and wallet; import/export ask you to unlock again afterwards.
+- A photo taken for the ID wallet exists briefly as an unencrypted temporary file before it is encrypted and deleted.
+- Resetting the vault also removes authenticator accounts and ID wallet cards on that phone (they share one encryption key).

@@ -2,7 +2,7 @@
 # The emulator has no real camera scene, microphone input of interest, UPI app or maps app, so this checks
 # that screens open, permission prompts and "nothing can handle this" paths do not crash - not that
 # scanning / recording / paying actually work. Those need a physical phone.
-param([string]$Device = 'emulator-5556', [string]$Apk = "$PSScriptRoot\..\..\app\build\outputs\apk\debug\app-debug.apk")
+param([string]$Device = 'emulator-5556', [string]$Apk = "$PSScriptRoot\..\..\app\build\outputs\apk\debug\app-debug.apk", [switch]$NoInstall, [string]$Name = 'phase2-tour-part1')
 . "$PSScriptRoot\..\tools\ui.ps1"
 $script:Serial = $Device
 function Go-Home { App-Start; for ($i = 0; $i -lt 4 -and -not (Ui-Has -Tag 'tab_Settings' -TimeoutSec 2); $i++) { Ui-Back } }
@@ -13,10 +13,12 @@ function Open-Tool($route) {
 }
 function Dismiss-Permission { foreach ($t in "Don’t allow", "Don't allow", 'DON’T ALLOW', 'Deny') { if (Ui-Has -Text $t -TimeoutSec 1) { Ui-Tap -Text $t; Start-Sleep -Milliseconds 500; break } } }
 
-Adb uninstall $script:Pkg | Out-Null
-Check 'install: 1.2.0 debug installs' { ((Adb install $Apk 2>&1) -join ' ') -match 'Success' }
+if (-not $NoInstall) {
+    Adb uninstall $script:Pkg | Out-Null
+    Check 'install: build installs' { ((Adb install $Apk 2>&1) -join ' ') -match 'Success' }
+}
 Adb shell pm grant $script:Pkg android.permission.POST_NOTIFICATIONS | Out-Null
-Log-Clear; App-Start; Start-Sleep 3
+Log-Clear; App-ForceStop; App-Start; Start-Sleep 3
 
 # ---- dashboard ----
 Check 'dashboard: live clock is shown' { Ui-Has -Tag 'dash_clock' }
@@ -43,4 +45,4 @@ Go-Home; Ui-Tap -Tag 'tab_Modules'; Ui-Swipe 540 1500 540 600; Ui-Swipe 540 1500
 for ($i = 0; $i -lt 4 -and -not (Ui-FindNode -Tag 'module_wellbeing'); $i++) { Ui-Swipe 540 1500 540 900 }
 Ui-Tap -Tag 'module_wellbeing'; Ui-Tap -Text 'Focus'
 "focus tab: " + ((Ui-Texts | Select-Object -First 25) -join ' | ')
-Results-Save 'phase2-tour-part1'
+Results-Save $Name

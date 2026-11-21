@@ -29,6 +29,9 @@ android {
         versionCode = (findProperty("adone.versionCode") as String?)?.toInt() ?: 1
         versionName = (findProperty("adone.versionName") as String?) ?: "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Native code (text recognition, camera) only for 64-bit phones and the x86_64 emulator.
+        // Android 14+ phones are arm64; dropping 32-bit ABIs roughly halves the APK.
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 
     signingConfigs {
