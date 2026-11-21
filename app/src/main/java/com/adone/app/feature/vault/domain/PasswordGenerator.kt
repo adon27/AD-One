@@ -61,7 +61,13 @@ object PasswordGenerator {
         return String(chars)
     }
 
-    /** Rough entropy estimate in bits: effective length × log2(size of the character pool in use). */
+    /**
+     * Rough entropy estimate in bits. Two estimates are made and the lower one wins:
+     *  - the classic one: effective length × log2(size of the character pool in use);
+     *  - a pattern-aware one, in which a common word ("password", also written "P@ssw0rd"), a keyboard or
+     *    alphabet run ("qwerty", "123", "aaa") or a year counts as one guessable unit instead of that many
+     *    random characters. This is what keeps `Password123!` from being rated strong.
+     */
     fun entropyBits(password: String): Double {
         if (password.isEmpty()) return 0.0
         var pool = 0
@@ -69,9 +75,10 @@ object PasswordGenerator {
         if (password.any { it in 'a'..'z' }) pool += 26
         if (password.any { it in '0'..'9' }) pool += 10
         if (password.any { !(it in 'A'..'Z' || it in 'a'..'z' || it in '0'..'9') }) pool += 33
+        val perChar = ln(pool.toDouble()) / ln(2.0)
         // Repeated characters add little: "aaaaaaaaaaaa" must not score like 12 random letters.
         val effectiveLength = minOf(password.length, password.toSet().size * 2)
-        return effectiveLength * (ln(pool.toDouble()) / ln(2.0))
+        return minOf(effectiveLength * perChar, PasswordPatterns.bits(password, perChar))
     }
 
     fun strength(password: String): PasswordStrength {

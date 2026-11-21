@@ -35,4 +35,8 @@ interface TotpAccountDao {
 
     @Query("SELECT COUNT(*) FROM totp_accounts WHERE deleted = 0")
     fun observeCount(): Flow<Int>
+
+    /** Highest position in use, or -1 when there are no accounts (new accounts are appended after it). */
+    @Query("SELECT COALESCE(MAX(sortOrder), -1) FROM totp_accounts WHERE deleted = 0")
+    suspend fun maxSortOrder(): Int
 }

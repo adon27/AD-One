@@ -1,8 +1,9 @@
 package com.adone.app.feature.vault.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -24,13 +26,21 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.StickyNote2
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -42,6 +52,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -52,6 +63,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -77,21 +89,31 @@ import com.adone.app.core.ui.EmptyState
 import com.adone.app.core.ui.FormDialog
 import com.adone.app.core.ui.ListRow
 import com.adone.app.core.ui.ScreenScaffold
+import com.adone.app.core.ui.SectionHeader
 import com.adone.app.core.ui.SecureScreen
 import com.adone.app.core.ui.SwitchRow
 import com.adone.app.core.ui.TextInput
 import com.adone.app.core.ui.adViewModel
 import com.adone.app.core.ui.collectState
+import com.adone.app.core.ui.selectedChipColors
+import com.adone.app.core.ui.tagsAsIds
+import com.adone.app.core.util.Dates
 import com.adone.app.feature.vault.data.VaultRepository
+import com.adone.app.feature.vault.domain.CustomField
 import com.adone.app.feature.vault.domain.PasswordGenerator
 import com.adone.app.feature.vault.domain.PasswordOptions
+import com.adone.app.feature.vault.domain.VaultFilter
 import com.adone.app.feature.vault.domain.VaultKinds
 import com.adone.app.feature.vault.domain.VaultPayload
+import com.adone.app.feature.vault.domain.VaultTotp
 import com.adone.app.feature.vault.domain.VaultValidation
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 
 private const val FILTER_ALL = "All"
-private const val MASK = "••••••••"
+private const val FOLDER_ALL = "All folders"
+private const val FOLDER_NONE = "No folder"
+internal const val MASK = "••••••••"
 
 @Composable
 fun VaultScreen(onBack: () -> Unit) {
@@ -109,7 +131,30 @@ fun VaultScreen(onBack: () -> Unit) {
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var confirmRemoveUnreadable by rememberSaveable { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf(FILTER_ALL) }
+    var folderFilter by rememberSaveable { mutableStateOf(FOLDER_ALL) }
+    var favoritesOnly by rememberSaveable { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
+    var topMenu by remember { mutableStateOf(false) }
+    var showHealth by rememberSaveable { mutableStateOf(false) }
+    var showImportIntro by rememberSaveable { mutableStateOf(false) }
+    var showExport by rememberSaveable { mutableStateOf(false) }
+    var exportFormatName by rememberSaveable { mutableStateOf(VaultExportFormat.BITWARDEN_JSON.name) }
+    val exportFormat = VaultExportFormat.valueOf(exportFormatName)
+
+    val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importFile(uri) }
+    val createJson = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) vm.exportTo(uri, VaultExportFormat.BITWARDEN_JSON)
+    }
+    val createCsv = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
+        if (uri != null) vm.exportTo(uri, VaultExportFormat.CSV)
+    }
+    fun launchPicker(launch: () -> Unit) {
+        try {
+            launch()
+        } catch (e: android.content.ActivityNotFoundException) {
+            vm.showNotice("No app on this phone can open the file picker.")
+        }
+    }
 
     // Idle lock: checked on resume and then every 15 s while the screen is visible.
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -136,6 +181,10 @@ fun VaultScreen(onBack: () -> Unit) {
             detailId = null
             deletingId = null
             query = ""
+            topMenu = false
+            showHealth = false
+            showImportIntro = false
+            showExport = false
         }
     }
 
@@ -154,6 +203,23 @@ fun VaultScreen(onBack: () -> Unit) {
             if (state.unlocked && state.deviceSecure) {
                 IconButton(onClick = { vm.lockNow() }, modifier = Modifier.testTag("vault_lock_now")) {
                     Icon(Icons.Filled.Lock, contentDescription = "Lock now")
+                }
+            }
+            if (showList) {
+                Box {
+                    IconButton(onClick = { topMenu = true; vm.touch() }, modifier = Modifier.testTag("vault_menu")) {
+                        Icon(Icons.Filled.MoreVert, contentDescription = "More options")
+                    }
+                    DropdownMenu(expanded = topMenu, onDismissRequest = { topMenu = false }, containerColor = AdColors.Surface2, modifier = Modifier.tagsAsIds()) {
+                        DropdownMenuItem(text = { Text("Password health") }, onClick = { topMenu = false; showHealth = true; vm.touch() })
+                        DropdownMenuItem(text = { Text("Import") }, onClick = { topMenu = false; showImportIntro = true; vm.touch() })
+                        DropdownMenuItem(
+                            text = { Text("Export") }, enabled = state.entries.isNotEmpty(),
+                            onClick = { topMenu = false; showExport = true; vm.touch() },
+                        )
+                        // Information only: passkeys are not supported yet, so this is not a control.
+                        DropdownMenuItem(text = { Text("Passkeys: planned") }, enabled = false, onClick = {})
+                    }
                 }
             }
         },
@@ -187,16 +253,27 @@ fun VaultScreen(onBack: () -> Unit) {
                 }
                 !state.unlocked -> MessagePanel(
                     padding, Icons.Filled.Lock, "Vault is locked",
-                    if (vm.draft != null) "Unlock to finish saving the item you were editing. What you typed has been kept."
-                    else "Your items are encrypted on this device. Unlock with your fingerprint, face or screen lock.",
+                    when {
+                        vm.pending is VaultPendingWork.ImportFile -> "Unlock to read the file you picked."
+                        vm.pending is VaultPendingWork.Export -> "Confirm it is you to write the export file."
+                        vm.draft != null -> "Unlock to finish saving the item you were editing. What you typed has been kept."
+                        vm.importPreview != null || vm.csvMapping != null -> "Unlock to finish the import. Nothing was lost."
+                        else -> "Your items are encrypted on this device. Unlock with your fingerprint, face or screen lock."
+                    },
                 ) {
-                    Button(onClick = unlock, modifier = Modifier.testTag("vault_unlock")) { Text("Unlock") }
+                    if (vm.pending !is VaultPendingWork.Export) {
+                        Button(onClick = unlock, modifier = Modifier.testTag("vault_unlock")) { Text("Unlock") }
+                    }
                 }
                 state.loading -> CenterMessage("Decrypting…")
                 else -> VaultList(
-                    padding = padding, state = state, filter = filter, onFilter = { filter = it; vm.touch() },
+                    padding = padding, state = state, busy = vm.busy,
+                    filter = filter, onFilter = { filter = it; vm.touch() },
+                    folderFilter = folderFilter, onFolderFilter = { folderFilter = it; vm.touch() },
+                    favoritesOnly = favoritesOnly, onFavoritesOnly = { favoritesOnly = it; vm.touch() },
                     query = query, onQuery = { query = it; vm.touch() },
                     onOpen = { detailId = it; vm.touch() }, onEdit = { vm.startEdit(it) }, onDelete = { deletingId = it; vm.touch() },
+                    onFavorite = { vm.toggleFavorite(it) },
                     onRemoveUnreadable = { confirmRemoveUnreadable = true },
                 )
             }
@@ -205,9 +282,12 @@ fun VaultScreen(onBack: () -> Unit) {
 
     if (state.unlocked && !state.keyInvalidated) {
         state.entries.firstOrNull { it.id == detailId }?.let { entry ->
-            VaultDetail(entry, onTouch = vm::touch, onEdit = { detailId = null; vm.startEdit(entry.id) }, onClose = { detailId = null })
+            VaultDetail(
+                entry, onTouch = vm::touch, onEdit = { detailId = null; vm.startEdit(entry.id) },
+                onFavorite = { vm.toggleFavorite(entry.id) }, onClose = { detailId = null },
+            )
         }
-        if (vm.draft != null) VaultForm(vm)
+        if (vm.draft != null) VaultForm(vm, folders = remember(state.entries) { VaultValidation.folders(state.entries.map { it.payload }) })
         state.entries.firstOrNull { it.id == deletingId }?.let { entry ->
             ConfirmDialog(
                 title = "Delete item?",
@@ -225,6 +305,50 @@ fun VaultScreen(onBack: () -> Unit) {
                 onDismiss = { confirmRemoveUnreadable = false },
             )
         }
+        if (showHealth) {
+            PasswordHealthDialog(
+                report = remember(state.entries) { vm.health(state.entries) },
+                entries = state.entries,
+                onOpen = { showHealth = false; detailId = it; vm.touch() },
+                onClose = { showHealth = false },
+            )
+        }
+        if (showImportIntro) {
+            ImportIntroDialog(
+                onChoose = { showImportIntro = false; launchPicker { pickFile.launch(arrayOf("*/*")) } },
+                onDismiss = { showImportIntro = false },
+            )
+        }
+        vm.csvMapping?.let { CsvMappingDialog(it, onChange = vm::updateCsvMapping, onConfirm = vm::confirmCsvMapping, onCancel = vm::cancelImport) }
+        vm.importPreview?.let { ImportPreviewDialog(it, busy = vm.busy, onImport = vm::confirmImport, onCancel = vm::cancelImport) }
+        if (showExport) {
+            ExportDialog(
+                format = exportFormat,
+                onFormat = { exportFormatName = it.name; vm.touch() },
+                onContinue = {
+                    showExport = false
+                    val name = "adone-vault-${LocalDate.now()}.${exportFormat.extension}"
+                    launchPicker { if (exportFormat == VaultExportFormat.CSV) createCsv.launch(name) else createJson.launch(name) }
+                },
+                onDismiss = { showExport = false },
+            )
+        }
+    }
+    // Shown after the save location was picked. The export is written only after this fresh authentication.
+    if (vm.exportAwaitingAuth && state.deviceSecure && !state.keyInvalidated) {
+        ConfirmDialog(
+            title = "Write the export file?",
+            text = "Confirm it is you to write your vault to the file you chose. Reminder: this file is NOT encrypted — " +
+                "anyone who gets it can read every password in it.",
+            confirmLabel = "Authenticate and export",
+            destructive = false,
+            onConfirm = {
+                BiometricAuth.prompt(context, "Export vault", "Confirm it is you to write the unencrypted export") { ok, error ->
+                    if (ok) vm.exportAuthenticated() else if (error != null) vm.showNotice(error)
+                }
+            },
+            onDismiss = { vm.cancelPending() },
+        )
     }
     if (confirmReset) {
         ConfirmDialog(
@@ -265,22 +389,42 @@ private fun MessagePanel(
 private fun VaultList(
     padding: PaddingValues,
     state: VaultUiState,
+    busy: Boolean,
     filter: String,
     onFilter: (String) -> Unit,
+    folderFilter: String,
+    onFolderFilter: (String) -> Unit,
+    favoritesOnly: Boolean,
+    onFavoritesOnly: (Boolean) -> Unit,
     query: String,
     onQuery: (String) -> Unit,
     onOpen: (String) -> Unit,
     onEdit: (String) -> Unit,
     onDelete: (String) -> Unit,
+    onFavorite: (String) -> Unit,
     onRemoveUnreadable: () -> Unit,
 ) {
-    val visible = remember(state.entries, filter, query) {
-        VaultValidation.filter(state.entries, query, filter.takeIf { it in VaultCategory.all }, { it.payload.title }, { it.category })
+    val folders = remember(state.entries) { VaultValidation.folders(state.entries.map { it.payload }) }
+    // A folder that no longer exists (its last item was moved or deleted) falls back to "all".
+    val activeFolder = if (folderFilter == FOLDER_ALL || folderFilter == FOLDER_NONE || folders.any { it.equals(folderFilter, true) }) folderFilter else FOLDER_ALL
+    val visible = remember(state.entries, filter, query, activeFolder, favoritesOnly) {
+        val f = VaultFilter(
+            query = query,
+            category = filter.takeIf { it in VaultCategory.all },
+            folder = when (activeFolder) {
+                FOLDER_ALL -> null
+                FOLDER_NONE -> ""
+                else -> activeFolder
+            },
+            favoritesOnly = favoritesOnly,
+        )
+        state.entries.filter { VaultValidation.matches(it.category, it.payload, f) }
     }
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding(), bottom = 96.dp),
     ) {
+        if (busy) item(key = "busy") { LinearProgressIndicator(Modifier.fillMaxWidth().padding(bottom = 8.dp), color = AdColors.Blue, trackColor = AdColors.Surface2) }
         if (state.unreadableIds.isNotEmpty()) {
             item(key = "unreadable") {
                 AdCard(Modifier.padding(bottom = 8.dp)) {
@@ -297,13 +441,31 @@ private fun VaultList(
         }
         if (state.entries.isEmpty()) {
             item(key = "empty") {
-                EmptyState(Icons.Filled.Lock, "Vault is empty", "Add logins, cards, identity documents or secure notes. Everything is encrypted on this device.")
+                EmptyState(
+                    Icons.Filled.Lock, "Vault is empty",
+                    "Add logins, cards, identity documents or secure notes, or import them from another password manager (menu → Import). " +
+                        "Everything is encrypted on this device.",
+                )
             }
         } else {
             item(key = "search") {
-                TextInput(query, onQuery, "Search by title", maxLength = VaultValidation.MAX_TITLE)
+                TextInput(query, onQuery, "Search title, username or website", maxLength = VaultValidation.MAX_TITLE)
                 Spacer(Modifier.height(8.dp))
                 ChipRow(listOf(FILTER_ALL) + VaultCategory.all, filter, onFilter, label = { if (it == FILTER_ALL) it else VaultKinds.label(it) })
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    FilterChip(
+                        selected = favoritesOnly,
+                        onClick = { onFavoritesOnly(!favoritesOnly) },
+                        label = { Text("Favourites") },
+                        leadingIcon = { Icon(if (favoritesOnly) Icons.Filled.Star else Icons.Filled.StarBorder, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        colors = selectedChipColors(),
+                        modifier = Modifier.testTag("chip_favourites"),
+                    )
+                }
+                if (folders.isNotEmpty()) {
+                    Spacer(Modifier.height(4.dp))
+                    DropdownInput("Folder", listOf(FOLDER_ALL, FOLDER_NONE) + folders, activeFolder, onFolderFilter)
+                }
                 Spacer(Modifier.height(8.dp))
             }
             if (visible.isEmpty()) {
@@ -312,10 +474,20 @@ private fun VaultList(
                 }
             }
             items(visible, key = { it.id }) { entry ->
+                val p = entry.payload
                 ListRow(
-                    title = entry.payload.title,
-                    subtitle = VaultKinds.label(entry.category),
+                    title = p.title,
+                    subtitle = listOf(VaultKinds.label(entry.category), p.username, p.folder).filter { it.isNotEmpty() }.joinToString(" · "),
                     leading = { Icon(categoryIcon(entry.category), contentDescription = null, tint = AdColors.Blue) },
+                    trailing = {
+                        IconButton(onClick = { onFavorite(entry.id) }) {
+                            Icon(
+                                if (p.favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
+                                contentDescription = if (p.favorite) "Remove from favourites" else "Add to favourites",
+                                tint = if (p.favorite) AdColors.Blue else AdColors.TextDim,
+                            )
+                        }
+                    },
                     onClick = { onOpen(entry.id) },
                     onEdit = { onEdit(entry.id) },
                     onDelete = { onDelete(entry.id) },
@@ -325,7 +497,7 @@ private fun VaultList(
     }
 }
 
-private fun categoryIcon(category: String) = when (category) {
+internal fun categoryIcon(category: String) = when (category) {
     VaultCategory.CARD -> Icons.Filled.CreditCard
     VaultCategory.IDENTITY -> Icons.Filled.Badge
     VaultCategory.NOTE -> Icons.Filled.StickyNote2
@@ -335,21 +507,49 @@ private fun categoryIcon(category: String) = when (category) {
 // ───────────────────────── detail ─────────────────────────
 
 @Composable
-private fun VaultDetail(entry: VaultEntry, onTouch: () -> Unit, onEdit: () -> Unit, onClose: () -> Unit) {
+private fun VaultDetail(entry: VaultEntry, onTouch: () -> Unit, onEdit: () -> Unit, onFavorite: () -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val p = entry.payload
     var copied by remember { mutableStateOf<String?>(null) }
+    var showHistory by remember { mutableStateOf(false) }
     val copy: (String, String) -> Unit = { label, value ->
         onTouch()
         copied = if (VaultClipboard.copy(context, value)) "$label copied. The clipboard is cleared in 30 seconds." else "Could not copy"
     }
     FormDialog(title = p.title, onDismiss = onClose, onSave = onClose, saveLabel = "Close") {
-        Text(VaultKinds.label(entry.category), style = MaterialTheme.typography.labelLarge, color = AdColors.BlueSoft)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                listOf(VaultKinds.label(entry.category), p.folder).filter { it.isNotEmpty() }.joinToString(" · "),
+                style = MaterialTheme.typography.labelLarge, color = AdColors.BlueSoft, modifier = Modifier.weight(1f),
+            )
+            IconButton(onClick = { onTouch(); onFavorite() }) {
+                Icon(
+                    if (p.favorite) Icons.Filled.Star else Icons.Filled.StarBorder,
+                    contentDescription = if (p.favorite) "Remove from favourites" else "Add to favourites",
+                    tint = if (p.favorite) AdColors.Blue else AdColors.TextDim,
+                )
+            }
+        }
         when (entry.category) {
             VaultCategory.LOGIN -> {
                 FieldRow("Username", p.username, secret = false, onCopy = copy, onTouch = onTouch)
                 FieldRow("Password", p.password, secret = true, onCopy = copy, onTouch = onTouch)
-                FieldRow("Website", p.url, secret = false, onCopy = copy, onTouch = onTouch)
+                if (p.password.isNotEmpty()) {
+                    Text(
+                        "Strength: ${PasswordGenerator.strength(p.password).label} · " +
+                            if (p.passwordChangedAt > 0) "last changed ${Dates.formatDate(Dates.epochDayOf(p.passwordChangedAt))}" else "last change not recorded",
+                        style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
+                    )
+                }
+                val totp = remember(p.totp) { VaultTotp.parse(p.totp) }
+                if (totp != null) {
+                    TotpRow(totp, onCopy = copy)
+                } else if (p.totp.isNotEmpty()) {
+                    Text("The authenticator key of this item cannot be used. Edit the item to fix it.", style = MaterialTheme.typography.bodySmall, color = AdColors.Warn)
+                }
+                p.urls.forEachIndexed { i, url ->
+                    FieldRow(if (p.urls.size == 1) "Website" else "Website ${i + 1}", url, secret = false, onCopy = copy, onTouch = onTouch)
+                }
             }
             VaultCategory.CARD -> {
                 FieldRow("Cardholder", p.holder, secret = false, onCopy = copy, onTouch = onTouch)
@@ -363,16 +563,34 @@ private fun VaultDetail(entry: VaultEntry, onTouch: () -> Unit, onEdit: () -> Un
                 FieldRow("Expiry", p.expiry, secret = false, onCopy = copy, onTouch = onTouch)
             }
         }
+        // Custom fields: the name is a label chosen by the user; only the value can be a secret.
+        p.fields.forEach { f -> FieldRow(f.name.ifEmpty { "Field" }, f.value, secret = f.hidden, onCopy = copy, onTouch = onTouch, describeAs = "custom field") }
         // The body of a secure note is the secret itself, so it is masked like one.
         FieldRow("Notes", p.notes, secret = entry.category == VaultCategory.NOTE, onCopy = copy, onTouch = onTouch)
+        if (entry.category == VaultCategory.LOGIN && p.history.isNotEmpty()) {
+            TextButton(onClick = { showHistory = !showHistory; onTouch() }) {
+                Text(if (showHistory) "Hide password history" else "Password history (${p.history.size})")
+            }
+            if (showHistory) {
+                p.history.forEachIndexed { i, h ->
+                    FieldRow(
+                        if (h.replacedAt > 0) "Replaced ${Dates.formatDate(Dates.epochDayOf(h.replacedAt))}" else "Earlier password ${i + 1}",
+                        h.password, secret = true, onCopy = { _, v -> copy("Old password", v) }, onTouch = onTouch, describeAs = "old password",
+                    )
+                }
+            }
+        }
         copied?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = AdColors.Good) }
         OutlinedButton(onClick = onEdit, modifier = Modifier.fillMaxWidth()) { Text("Edit") }
     }
 }
 
-/** One read-only field. Secrets are masked until the user asks to see them; labels never contain the value. */
+/**
+ * One read-only field. Secrets are masked until the user asks to see them. Accessibility labels use [describeAs]
+ * (a fixed word) when the visible label is user content, so they never carry item content.
+ */
 @Composable
-private fun FieldRow(label: String, value: String, secret: Boolean, onCopy: (String, String) -> Unit, onTouch: () -> Unit) {
+private fun FieldRow(label: String, value: String, secret: Boolean, onCopy: (String, String) -> Unit, onTouch: () -> Unit, describeAs: String = label.lowercase()) {
     if (value.isEmpty()) return
     var shown by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -388,13 +606,57 @@ private fun FieldRow(label: String, value: String, secret: Boolean, onCopy: (Str
             IconButton(onClick = { shown = !shown; onTouch() }) {
                 Icon(
                     if (shown) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                    contentDescription = if (shown) "Hide ${label.lowercase()}" else "Show ${label.lowercase()}",
+                    contentDescription = if (shown) "Hide $describeAs" else "Show $describeAs",
                     tint = AdColors.TextDim,
                 )
             }
         }
         IconButton(onClick = { onCopy(label, value) }) {
-            Icon(Icons.Filled.ContentCopy, contentDescription = "Copy ${label.lowercase()}", tint = AdColors.Blue)
+            Icon(Icons.Filled.ContentCopy, contentDescription = "Copy $describeAs", tint = AdColors.Blue)
+        }
+    }
+}
+
+/** The live authenticator code of a login, with a countdown that ticks every second. */
+@Composable
+private fun TotpRow(params: com.adone.app.feature.vault.domain.TotpParams, onCopy: (String, String) -> Unit) {
+    var nowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            nowMs = System.currentTimeMillis()
+            delay(1000 - nowMs % 1000)
+        }
+    }
+    val seconds = Math.floorDiv(nowMs, 1000L)
+    val counter = Math.floorDiv(seconds, params.period.toLong())
+    val code = remember(params, counter) {
+        try {
+            VaultTotp.code(params, seconds)
+        } catch (e: Exception) {
+            null
+        }
+    }
+    val remaining = VaultTotp.secondsRemaining(params, seconds)
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text("Authenticator code", style = MaterialTheme.typography.labelMedium, color = AdColors.TextDim)
+            Text(
+                code?.let { VaultTotp.group(it) } ?: "Unavailable",
+                style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Monospace,
+                color = if (remaining <= 5) AdColors.Warn else AdColors.Blue,
+            )
+        }
+        Box(Modifier.size(40.dp).semantics(mergeDescendants = true) { contentDescription = "Changes in $remaining seconds" }, contentAlignment = Alignment.Center) {
+            CircularProgressIndicator(
+                progress = { remaining.toFloat() / params.period },
+                modifier = Modifier.fillMaxSize(), color = if (remaining <= 5) AdColors.Warn else AdColors.Blue,
+                trackColor = AdColors.Surface2, strokeWidth = 3.dp,
+            )
+            Text(remaining.toString(), style = MaterialTheme.typography.labelMedium)
+        }
+        Spacer(Modifier.width(4.dp))
+        IconButton(onClick = { if (code != null) onCopy("Code", code) }, enabled = code != null) {
+            Icon(Icons.Filled.ContentCopy, contentDescription = "Copy authenticator code", tint = AdColors.Blue)
         }
     }
 }
@@ -402,7 +664,7 @@ private fun FieldRow(label: String, value: String, secret: Boolean, onCopy: (Str
 // ───────────────────────── form ─────────────────────────
 
 @Composable
-private fun VaultForm(vm: VaultViewModel) {
+private fun VaultForm(vm: VaultViewModel, folders: List<String>) {
     val draft = vm.draft ?: return
     val p = draft.payload
     val e = vm.errors
@@ -434,9 +696,23 @@ private fun VaultForm(vm: VaultViewModel) {
                     )
                     TextButton(onClick = { showGenerator = true }, modifier = Modifier.testTag("vault_generate")) { Text("Generate") }
                 }
-                TextInput(
-                    p.url, { v -> vm.updateDraft { it.copy(url = v) } }, "Website", error = e.url,
-                    keyboardType = KeyboardType.Uri, maxLength = VaultValidation.MAX_URL,
+                // Websites: one field each. An empty field is simply not saved.
+                val urls = p.urls.ifEmpty { listOf("") }
+                urls.forEachIndexed { i, url ->
+                    TextInput(
+                        url, { v -> vm.updateDraft { it.copy(urls = urls.toMutableList().also { l -> l[i] = v }) } },
+                        if (i == 0) "Website" else "Website ${i + 1}", error = if (i == 0) e.url else null,
+                        keyboardType = KeyboardType.Uri, maxLength = VaultValidation.MAX_URL,
+                    )
+                }
+                if (urls.size < VaultValidation.MAX_URLS && urls.last().isNotBlank()) {
+                    TextButton(onClick = { vm.updateDraft { it.copy(urls = urls + "") } }, modifier = Modifier.testTag("vault_add_url")) { Text("Add another website") }
+                }
+                SecretInput(p.totp, { v -> vm.updateDraft { it.copy(totp = v) } }, "Authenticator key (TOTP)", error = e.totp, maxLength = VaultValidation.MAX_TOTP)
+                Text(
+                    "Optional. The secret key (or otpauth:// link) the website gives you when you switch on two-factor sign-in. " +
+                        "The item then shows the current code. Keeping it next to the password is convenient but less safe than a separate device.",
+                    style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
                 )
             }
             VaultCategory.CARD -> {
@@ -464,6 +740,38 @@ private fun VaultForm(vm: VaultViewModel) {
             p.notes, { v -> vm.updateDraft { it.copy(notes = v) } }, if (draft.category == VaultCategory.NOTE) "Note" else "Notes",
             error = e.notes, singleLine = false, minLines = if (draft.category == VaultCategory.NOTE) 4 else 2, maxLength = VaultValidation.MAX_NOTES,
         )
+
+        SectionHeader("Organise")
+        TextInput(p.folder, { v -> vm.updateDraft { it.copy(folder = v) } }, "Folder", error = e.folder, placeholder = "Optional, for example: Work", maxLength = VaultValidation.MAX_FOLDER)
+        if (folders.isNotEmpty()) {
+            ChipRow(folders, folders.firstOrNull { it.equals(p.folder.trim(), true) }, { v -> vm.updateDraft { it.copy(folder = v) } })
+        }
+        SwitchRow("Favourite", p.favorite, { v -> vm.updateDraft { it.copy(favorite = v) } }, description = "Favourites are listed first")
+
+        SectionHeader("Custom fields")
+        e.fields?.let { Text(it, color = AdColors.Bad, style = MaterialTheme.typography.bodySmall) }
+        p.fields.forEachIndexed { i, f ->
+            fun change(next: CustomField) = vm.updateDraft { it.copy(fields = p.fields.toMutableList().also { l -> l[i] = next }) }
+            AdCard {
+                TextInput(f.name, { v -> change(f.copy(name = v)) }, "Field ${i + 1} name", maxLength = VaultValidation.MAX_CUSTOM_NAME)
+                Spacer(Modifier.height(8.dp))
+                if (f.hidden) {
+                    SecretInput(f.value, { v -> change(f.copy(value = v)) }, "Field ${i + 1} value", maxLength = VaultValidation.MAX_CUSTOM_VALUE)
+                } else {
+                    TextInput(f.value, { v -> change(f.copy(value = v)) }, "Field ${i + 1} value", maxLength = VaultValidation.MAX_CUSTOM_VALUE)
+                }
+                SwitchRow("Hidden (field ${i + 1})", f.hidden, { v -> change(f.copy(hidden = v)) }, description = "Mask the value like a password")
+                TextButton(onClick = { vm.updateDraft { it.copy(fields = p.fields.filterIndexed { j, _ -> j != i }) } }) {
+                    Text("Remove field ${i + 1}", color = AdColors.Bad)
+                }
+            }
+        }
+        if (p.fields.size < VaultValidation.MAX_CUSTOM_FIELDS) {
+            OutlinedButton(
+                onClick = { vm.updateDraft { it.copy(fields = p.fields + CustomField()) } },
+                modifier = Modifier.fillMaxWidth().testTag("vault_add_field"),
+            ) { Text("Add a custom field") }
+        }
     }
 
     if (showGenerator && draft.category == VaultCategory.LOGIN) {
@@ -508,7 +816,7 @@ private fun SecretInput(
             }
         },
         modifier = Modifier.fillMaxWidth()
-            .testTag("field_" + label.lowercase().replace(' ', '_'))
+            .testTag("field_" + label.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_'))
             .semantics { if (error != null) error(error) },
     )
 }
