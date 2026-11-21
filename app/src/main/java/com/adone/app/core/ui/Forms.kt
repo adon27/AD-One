@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -90,9 +91,14 @@ fun FormDialog(
     saveLabel: String = "Save",
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    // decorFitsSystemWindows = false lets the dialog see the keyboard inset, so imePadding() can shrink it
+    // and Save / Cancel stay visible above the keyboard (the form body scrolls).
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
         Surface(
-            modifier = Modifier.fillMaxWidth().padding(16.dp).imePadding().tagsAsIds().testTag("form_dialog"),
+            modifier = Modifier.fillMaxWidth().systemBarsPadding().imePadding().padding(16.dp).tagsAsIds().testTag("form_dialog"),
             shape = MaterialTheme.shapes.large,
             color = AdColors.Surface1,
             border = androidx.compose.foundation.BorderStroke(1.dp, AdColors.Hairline),
