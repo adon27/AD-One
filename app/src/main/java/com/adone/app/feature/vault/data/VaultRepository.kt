@@ -27,8 +27,25 @@ class VaultRepository(
     private val session: VaultSession,
     private val crypto: CryptoManager,
     private val resolver: ContentResolver,
+    /** Removes everything else that was encrypted with the vault key (authenticator accounts, ID wallet). */
+    private val clearOtherEncrypted: suspend () -> Unit = {},
 ) {
-    constructor(c: AppContainer) : this(c.db.vaultItemDao(), c.vaultSession, c.vaultCrypto, c.appContext.contentResolver)
+    constructor(c: AppContainer) : this(
+        c.db.vaultItemDao(), c.vaultSession, c.vaultCrypto, c.appContext.contentResolver,
+        clearOtherEncrypted = {
+            withContext(Dispatchers.IO) {
+                // Same key, so these rows are unreadable too once it is destroyed. Local removal only: no tombstones,
+                // so nothing is deleted on other synced devices.
+                c.db.runInTransaction {
+                    val sdb = c.db.openHelper.writableDatabase
+                    sdb.execSQL("DELETE FROM totp_accounts")
+                    sdb.execSQL("DELETE FROM wallet_cards")
+                }
+                c.db.invalidationTracker.refreshVersionsAsync()
+                c.fileStore.dir(com.adone.app.core.files.FileStore.Area.WALLET).listFiles()?.forEach { it.delete() }
+            }
+        },
+    )
 
     val unlocked: StateFlow<Boolean> get() = session.unlocked
 
@@ -77,6 +94,7 @@ class VaultRepository(
     /** Removes the unreadable local rows (no tombstones: other devices keep their copies) and destroys the Keystore key; a fresh key is created on the next save. */
     suspend fun reset() {
         dao.hardDeleteAllLocal()
+        clearOtherEncrypted()
         withContext(Dispatchers.Default) { crypto.deleteKey() }
         session.lock()
     }
