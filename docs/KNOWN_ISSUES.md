@@ -23,6 +23,14 @@ Honest list of what is not fixed, not built, or not verified in this release. ID
 - **Sync was tested against the bundled test server** (`qa/tools/sync_test_server.py`) between two emulators, not against a
   production WebDAV server such as Nextcloud. Release builds accept https only.
 
+## Reminders
+
+- **After a reboot, reminders wait for the first unlock (QA2-05).** The app's data is stored in Android's credential-encrypted
+  storage, which is unreadable until the phone is unlocked once after boot. A reminder due in that window is delivered right after
+  unlocking (67 seconds late in testing), not at its exact time.
+- **Force-stopping the app** (from Android settings) cancels its alarms until the app is opened again; Android does this to every app.
+- At most 400 reminders are armed at once (the nearest ones); the rest are armed by a daily background job.
+
 ## Functional gaps
 
 - **Search opens the module, not the exact record (COR-14)**, and does not cover every table (for example fuel logs, trip expenses,

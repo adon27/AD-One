@@ -12,3 +12,4 @@ captures/
 qa/tmp/
 .claude/
 qa/evidence/debug-*.png
+release/*.apk
