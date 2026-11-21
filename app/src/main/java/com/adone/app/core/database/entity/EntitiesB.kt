@@ -235,6 +235,8 @@ data class Reminder(
     val done: Boolean = false,
     /** Last time a notification was posted for this reminder */
     val lastFiredAt: Long? = null,
+    /** Added in schema v2: first occurrence of a repeating series; later occurrences are computed from it. */
+    val anchorAt: Long? = null,
     val sourceModule: String = "assistant",
     val sourceId: String? = null,
     val createdAt: Long = nowMillis(),
@@ -291,6 +293,8 @@ data class SafetyCheckin(
     val startedAt: Long,
     val deadlineAt: Long,
     val status: String = CheckinStatus.ACTIVE,
+    /** Added in schema v2: the user dismissed the "missed check-in" alert. */
+    @androidx.room.ColumnInfo(defaultValue = "0") val acknowledged: Boolean = false,
     val createdAt: Long = nowMillis(),
     val updatedAt: Long = nowMillis(),
     val deleted: Boolean = false,

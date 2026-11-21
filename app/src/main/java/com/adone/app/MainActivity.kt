@@ -80,28 +80,55 @@ class MainActivity : FragmentActivity() {
         intent.getStringExtra(Notifier.EXTRA_ROUTE)?.let { pendingRoute.value = it }
     }
 
+    /** The date this activity instance was created for; screens compute "today" once per instance. */
+    private var createdDay = com.adone.app.core.util.Dates.today()
+
+    override fun onResume() {
+        super.onResume()
+        // Crossing midnight (or a date/time-zone change) while the app was open or in the background:
+        // start a fresh instance so no screen keeps acting on yesterday's date.
+        if (com.adone.app.core.util.Dates.today() != createdDay) {
+            val restart = Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
+            finish()
+            startActivity(restart)
+        }
+    }
+
+    /**
+     * Lock state held in a ViewModel: it survives rotation (no second prompt, nothing lost) but not process
+     * death, so a cold start always fails closed.
+     */
+    class LockState : androidx.lifecycle.ViewModel() {
+        var locked by mutableStateOf<Boolean?>(null)
+    }
+
     @Composable
     private fun AppRoot(app: AdOneApp, settings: Settings) {
+        val lock: LockState = androidx.lifecycle.viewmodel.compose.viewModel()
         // Locked on cold start when the app lock is on; re-locked after the configured time in the background.
-        var locked by remember { mutableStateOf(settings.appLockEnabled) }
-        val backgroundedAt by app.backgroundedAt.collectAsStateWithLifecycle()
+        if (lock.locked == null) lock.locked = settings.appLockEnabled
+        val locked = lock.locked == true
         androidx.lifecycle.compose.LifecycleResumeEffect(settings.appLockEnabled, settings.lockTimeoutSeconds) {
             val since = app.backgroundedAt.value
-            if (settings.appLockEnabled && since > 0 &&
-                System.currentTimeMillis() - since >= settings.lockTimeoutSeconds * 1000L
-            ) locked = true
+            // Monotonic clock: changing the system time cannot keep the app unlocked.
+            val away = android.os.SystemClock.elapsedRealtime() - since
+            if (settings.appLockEnabled && since > 0 && (away < 0 || away >= settings.lockTimeoutSeconds * 1000L)) lock.locked = true
             app.backgroundedAt.value = 0
             onPauseOrDispose { }
         }
-        LaunchedEffect(settings.appLockEnabled) { if (!settings.appLockEnabled) locked = false }
-        @Suppress("UNUSED_EXPRESSION") backgroundedAt
+        LaunchedEffect(settings.appLockEnabled) {
+            if (!settings.appLockEnabled) lock.locked = false
+            // With the app lock on, keep the last screen out of the recent-apps preview.
+            setRecentsScreenshotEnabled(!settings.appLockEnabled)
+        }
 
+        // The navigation controller and tab live above the lock, so unlocking returns to the same place.
+        val nav = rememberNavController()
+        var homeTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
         if (locked) {
-            LockScreen(onUnlocked = { locked = false })
+            LockScreen(onUnlocked = { lock.locked = false })
         } else {
-            val nav = rememberNavController()
             val route by pendingRoute.collectAsStateWithLifecycle()
-            var homeTab by remember { mutableStateOf(0) }
             LaunchedEffect(route) {
                 val r = route ?: return@LaunchedEffect
                 pendingRoute.value = null
@@ -114,7 +141,6 @@ class MainActivity : FragmentActivity() {
             AppNavHost(nav, homeTab) { homeTab = it }
         }
     }
-
     @Composable
     private fun AppNavHost(nav: NavHostController, homeTab: Int, onHomeTab: (Int) -> Unit) {
         NavHost(navController = nav, startDestination = Routes.HOME, modifier = Modifier.fillMaxSize()) {

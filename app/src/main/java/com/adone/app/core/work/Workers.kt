@@ -43,7 +43,11 @@ object BriefingComposer {
         val today = Dates.today()
         val db = c.db
         val tasks = db.taskDao().observeOpenDueThrough(today).first()
-        val events = db.eventDao().observeBetween(Dates.startOfDayMillis(today), Dates.startOfDayMillis(today + 1)).first()
+        val dayStart = Dates.startOfDayMillis(today)
+        val dayEnd = Dates.startOfDayMillis(today + 1)
+        val recurringToday = db.eventDao().observeRecurringBefore(dayEnd).first()
+            .filter { com.adone.app.core.reminders.Recur.occurrencesBetween(it.startMillis, it.recurrence, dayStart, dayEnd).isNotEmpty() }
+        val events = db.eventDao().observeBetween(dayStart, dayEnd).first() + recurringToday
         val habits = db.habitDao().getAll().count { !it.archived && (it.daysMask shr Dates.dayBit(today)) and 1 == 1 }
         val chores = db.choreDao().observeDueThrough(today).first()
         val cards = db.flashcardDao().observeDueCount(today).first()

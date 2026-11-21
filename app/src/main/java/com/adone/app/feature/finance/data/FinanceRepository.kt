@@ -33,7 +33,7 @@ class FinanceRepository(
         if (categories.countAny() > 0) return
         val expense = DEFAULT_EXPENSE.map { (key, name) -> FinCategory(id = "default-expense-$key", name = name, kind = TxType.EXPENSE) }
         val income = DEFAULT_INCOME.map { (key, name) -> FinCategory(id = "default-income-$key", name = name, kind = TxType.INCOME) }
-        (expense + income).forEach { categories.save(it) }
+        // updatedAt = 0: a rename or delete made on any device always wins over freshly seeded defaults.
     }
 
     suspend fun saveAccount(account: Account) = accounts.save(account)

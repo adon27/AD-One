@@ -54,9 +54,9 @@ class VaultRepository(
 
     suspend fun delete(id: String) = dao.softDelete(id)
 
-    /** Tombstones everything and destroys the Keystore key; a fresh key is created on the next save. */
+    /** Removes the unreadable local rows (no tombstones: other devices keep their copies) and destroys the Keystore key; a fresh key is created on the next save. */
     suspend fun reset() {
-        dao.softDeleteAll(System.currentTimeMillis())
+        dao.hardDeleteAllLocal()
         withContext(Dispatchers.Default) { crypto.deleteKey() }
         session.lock()
     }

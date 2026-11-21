@@ -85,8 +85,20 @@ class SnapshotCodec(private val db: AppDatabase) {
                 while (c.moveToNext()) {
                     val row = rowToJson(c)
                     if (table == VAULT_TABLE) {
-                        // Re-wrap: Keystore ciphertext -> plaintext payload (the snapshot itself is encrypted).
-                        row.put(VAULT_COLUMN, vault!!.decrypt(row.getString(VAULT_COLUMN)))
+                        if (row.optInt("deleted") != 0 || row.optString(VAULT_COLUMN).isEmpty()) {
+                            // Tombstones carry no secret: never decrypt or export deleted content.
+                            row.put(VAULT_COLUMN, "")
+                        } else {
+                            // Re-wrap: Keystore ciphertext -> plaintext payload (the snapshot itself is encrypted).
+                            try {
+                                row.put(VAULT_COLUMN, vault!!.decrypt(row.getString(VAULT_COLUMN)))
+                            } catch (e: java.security.GeneralSecurityException) {
+                                // Unreadable item (written under a key that no longer exists): leave it out.
+                                continue
+                            } catch (e: IllegalArgumentException) {
+                                continue
+                            }
+                        }
                     }
                     rows.put(row)
                 }
@@ -126,7 +138,22 @@ class SnapshotCodec(private val db: AppDatabase) {
      * REPLACE: local rows of every table present in the snapshot are removed first (full restore).
      * MERGE:   per-row last-writer-wins (sync).
      */
-    fun import(snapshot: JSONObject, mode: Mode, vault: VaultBridge?): ImportResult {
+    /**
+     * @param restoreStamp only for a user-initiated full restore (REPLACE). When set, every restored row gets
+     *   this updatedAt and every local row missing from the backup becomes a tombstone with the same stamp,
+     *   instead of being hard-deleted. That way the restored state wins the next sync rather than being
+     *   silently reverted by newer rows still sitting on the server.
+     */
+    fun import(snapshot: JSONObject, mode: Mode, vault: VaultBridge?, restoreStamp: Long? = null): ImportResult = try {
+        importUnchecked(snapshot, mode, vault, restoreStamp)
+    } catch (e: org.json.JSONException) {
+        // Decryptable but malformed content: report it instead of crashing. The transaction has rolled back.
+        throw SnapshotFormatException("Backup data is malformed")
+    } catch (e: android.database.SQLException) {
+        throw SnapshotFormatException("Backup data does not fit this version of AD ONE")
+    }
+
+    private fun importUnchecked(snapshot: JSONObject, mode: Mode, vault: VaultBridge?, restoreStamp: Long?): ImportResult {
         validate(snapshot)
         val tables = snapshot.getJSONObject("tables")
         var applied = 0
@@ -142,11 +169,20 @@ class SnapshotCodec(private val db: AppDatabase) {
                     continue
                 }
                 val localCols = columnsOf(sdb, table)
-                if (mode == Mode.REPLACE) sdb.execSQL("DELETE FROM `$table`")
+                if (mode == Mode.REPLACE) {
+                    if (restoreStamp == null) {
+                        sdb.execSQL("DELETE FROM `$table`")
+                    } else {
+                        // Rows that the backup does not contain become tombstones (re-inserted rows overwrite this).
+                        if (isVault) sdb.execSQL("UPDATE `$table` SET deleted = 1, cipher = '', updatedAt = ?", arrayOf<Any>(restoreStamp))
+                        else sdb.execSQL("UPDATE `$table` SET deleted = 1, updatedAt = ?", arrayOf<Any>(restoreStamp))
+                    }
+                }
                 for (i in 0 until rows.length()) {
                     val row = rows.getJSONObject(i)
                     val id = row.optString("id", "")
                     if (id.isEmpty() || !row.has("updatedAt")) { skipped++; continue }
+                    if (restoreStamp != null && mode == Mode.REPLACE) row.put("updatedAt", restoreStamp)
                     if (mode == Mode.MERGE) {
                         var localUpdated: Long? = null
                         var localCanonical: String? = null
@@ -162,7 +198,11 @@ class SnapshotCodec(private val db: AppDatabase) {
                         else Lww.incomingWins(localUpdated, row.getLong("updatedAt"), localCanonical, Lww.canonical(row))
                         if (!wins) { skipped++; continue }
                     }
-                    if (isVault) row.put(VAULT_COLUMN, vault!!.encrypt(row.getString(VAULT_COLUMN)))
+                    if (isVault) {
+                        val payload = row.optString(VAULT_COLUMN)
+                        // A tombstone has an empty payload: store it as-is, there is nothing to protect.
+                        row.put(VAULT_COLUMN, if (payload.isEmpty() || row.optInt("deleted") != 0) "" else vault!!.encrypt(payload))
+                    }
                     // Only columns that exist locally are written; columns missing from an older
                     // snapshot fall back to their SQL defaults.
                     val cols = localCols.filter { row.has(it) }
@@ -207,6 +247,8 @@ class SnapshotCodec(private val db: AppDatabase) {
             val sdb = db.openHelper.writableDatabase
             for (table in AppDatabase.TABLES) sdb.execSQL("DELETE FROM `$table`")
         }
+        // Push the deletions out of the write-ahead log so erased rows do not linger on disk.
+        db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(TRUNCATE)").use { it.moveToFirst() }
         db.invalidationTracker.refreshVersionsAsync()
     }
 

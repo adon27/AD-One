@@ -17,7 +17,8 @@ object AdColors {
     val Black = Color(0xFF000000)
     val Surface1 = Color(0xFF0B0D11)      // cards
     val Surface2 = Color(0xFF14171D)      // raised / inputs
-    val Outline = Color(0xFF2A303B)
+    val Outline = Color(0xFF6B7482)       // 4.2:1 on black: field borders and tracks stay visible
+    val Hairline = Color(0xFF2A303B)      // decorative card edge only (not an interactive boundary)
     val Blue = Color(0xFF1E90FF)          // Electric Blue, 6.6:1 on black
     val BlueDim = Color(0xFF0B3A6B)
     val BlueSoft = Color(0xFF8CC8FF)

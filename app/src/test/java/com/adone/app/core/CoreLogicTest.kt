@@ -30,6 +30,16 @@ class MoneyTest {
         assertEquals(0L, Money.parse("0"))
     }
 
+    @Test fun decimalCommaAndGroupingAreNotConfused() {
+        assertEquals(1250L, Money.parse("12,50"))
+        assertEquals(50L, Money.parse("0,5"))
+        assertEquals(125000L, Money.parse("1,250"))
+        assertEquals(123456700L, Money.parse("12,34,567.00"))
+        assertNull(Money.parse("1,2,3"))
+        assertNull(Money.parse("12,5.0"))
+        assertNull(Money.parse(",50"))
+    }
+
     @Test fun rejectsInvalidInput() {
         listOf("", " ", "abc", "-5", "1.234", "1..2", "1e5", "12,34.5.6", "99999999999999999").forEach {
             assertNull("should reject '$it'", Money.parse(it))
@@ -152,6 +162,25 @@ class PassphraseCryptoTest {
     @Test fun roundTrip() {
         val plain = """{"tables":{"notes":[{"id":"1","title":"héllo ✓"}]}}""".toByteArray()
         assertArrayEquals(plain, PassphraseCrypto.decrypt(PassphraseCrypto.encrypt(plain, pass), pass))
+    }
+
+    @Test fun legacyV1FilesStillOpen() {
+        val plain = "made by an older build".toByteArray()
+        assertArrayEquals(plain, PassphraseCrypto.decrypt(PassphraseCrypto.encryptLegacyV1(plain, pass), pass))
+    }
+
+    @Test fun newFilesUseTheV2HeaderWithTheIterationCount() {
+        val enc = PassphraseCrypto.encrypt("x".toByteArray(), pass)
+        assertEquals("ADONE2", String(enc, 0, 6, Charsets.US_ASCII))
+        assertEquals(PassphraseCrypto.ITERATIONS, java.nio.ByteBuffer.wrap(enc, 6, 4).int)
+    }
+
+    @Test fun loweringTheIterationCountInTheHeaderIsDetected() {
+        val enc = PassphraseCrypto.encrypt("secret".toByteArray(), pass)
+        java.nio.ByteBuffer.wrap(enc, 6, 4).putInt(200_000)
+        assertThrows(WrongPassphraseException::class.java) { PassphraseCrypto.decrypt(enc, pass) }
+        java.nio.ByteBuffer.wrap(enc, 6, 4).putInt(1)
+        assertThrows(NotAnAdOneFileException::class.java) { PassphraseCrypto.decrypt(enc, pass) }
     }
 
     @Test fun emptyPayloadRoundTrips() {

@@ -71,8 +71,8 @@ class BackupManager(
             buf.toByteArray()
         }
         val snapshot = parseSnapshot(bytes, passphrase)
-        val result = codec.import(snapshot, SnapshotCodec.Mode.REPLACE, vault)
-        reminderCenter.rescheduleAll()
+        val result = codec.import(snapshot, SnapshotCodec.Mode.REPLACE, vault, restoreStamp = System.currentTimeMillis())
+        reminderCenter.rescheduleAll(deliverOverdue = false)
         result
     }
 

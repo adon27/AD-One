@@ -1,6 +1,5 @@
 package com.adone.app.feature.safety.data
 
-import android.content.Context
 import com.adone.app.core.database.dao.EmergencyContactDao
 import com.adone.app.core.database.dao.SafetyCheckinDao
 import com.adone.app.core.database.dao.SafetyProfileDao
@@ -13,28 +12,8 @@ import com.adone.app.core.reminders.ReminderCenter
 import com.adone.app.core.ui.Routes
 import com.adone.app.feature.safety.domain.CheckinLogic
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 
-/**
- * Remembers which MISSED check-ins the user has acknowledged. The frozen schema has no column or status
- * for this, so it is device-local UI state in a private preferences file (ids only, no user content).
- */
-class CheckinAckStore(context: Context) {
-    private val prefs = context.applicationContext.getSharedPreferences("safety_checkin_ack", Context.MODE_PRIVATE)
-    private val _acknowledged = MutableStateFlow(prefs.getStringSet(KEY, emptySet())?.toSet() ?: emptySet())
-    val acknowledged: StateFlow<Set<String>> = _acknowledged
-
-    fun acknowledge(id: String) = update(_acknowledged.value + id)
-    fun forget(id: String) { if (id in _acknowledged.value) update(_acknowledged.value - id) }
-
-    private fun update(ids: Set<String>) {
-        _acknowledged.value = ids
-        prefs.edit().putStringSet(KEY, ids).apply()
-    }
-
-    private companion object { const val KEY = "ids" }
-}
 
 class SafetyRepository(
     private val contacts: EmergencyContactDao,
@@ -42,11 +21,10 @@ class SafetyRepository(
     private val checkins: SafetyCheckinDao,
     private val reminders: ReminderCenter,
     private val locator: SafetyLocator,
-    private val acks: CheckinAckStore,
 ) {
     constructor(c: AppContainer) : this(
         c.db.emergencyContactDao(), c.db.safetyProfileDao(), c.db.safetyCheckinDao(), c.reminderCenter,
-        SafetyLocator(c.appContext), CheckinAckStore(c.appContext),
+        SafetyLocator(c.appContext),
     )
 
     // ── contacts ──
@@ -60,7 +38,8 @@ class SafetyRepository(
 
     // ── check-ins ──
     fun observeCheckins(): Flow<List<SafetyCheckin>> = checkins.observeAll()
-    val acknowledged: StateFlow<Set<String>> get() = acks.acknowledged
+    /** Ids of MISSED check-ins the user has dismissed. Stored in the database (schema v2) so it is backed up and synced. */
+    val acknowledged: Flow<Set<String>> get() = checkins.observeAll().map { all -> all.filter { it.acknowledged }.map { it.id }.toSet() }
 
     /** Starts a timer unless one is already running. Returns false when a check-in is already active. */
     suspend fun startCheckin(label: String, minutes: Int): Boolean {
@@ -84,12 +63,14 @@ class SafetyRepository(
         reminders.clearFor(Routes.SAFETY, id)
     }
 
-    fun acknowledgeMissed(id: String) = acks.acknowledge(id)
+    suspend fun acknowledgeMissed(id: String) {
+        val current = checkins.get(id) ?: return
+        if (!current.acknowledged) checkins.save(current.copy(acknowledged = true))
+    }
 
     suspend fun deleteCheckin(id: String) {
         checkins.softDelete(id)
         reminders.clearFor(Routes.SAFETY, id)
-        acks.forget(id)
     }
 
     // ── location ──

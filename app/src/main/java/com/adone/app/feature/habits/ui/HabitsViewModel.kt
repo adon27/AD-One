@@ -76,7 +76,7 @@ class HabitsViewModel(private val repo: HabitsRepository) : ViewModel() {
         return errors
     }
 
-    fun tap(habit: Habit) = viewModelScope.launch { repo.tap(habit, today) }
+    fun tap(habit: Habit) = viewModelScope.launch { repo.tap(habit, Dates.today()) }
     fun setArchived(habit: Habit, archived: Boolean) = viewModelScope.launch { repo.save(habit.copy(archived = archived)) }
     fun delete(habit: Habit) = viewModelScope.launch { repo.delete(habit.id) }
 }

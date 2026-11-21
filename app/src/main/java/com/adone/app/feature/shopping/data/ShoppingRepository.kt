@@ -99,6 +99,8 @@ class ShoppingRepository(
             Routes.SHOPPING, reminderId(chore.id),
             title = chore.title, note = "Chore due today",
             triggerAt = Dates.toMillis(chore.nextDueDate, ChoreSchedule.REMINDER_MINUTE_OF_DAY),
+            // Saved after the morning reminder time on its due day: remind shortly instead of never.
+            ifPast = if (chore.nextDueDate >= Dates.today()) System.currentTimeMillis() + 60_000 else null,
         )
     }
 }

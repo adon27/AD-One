@@ -102,6 +102,8 @@ class VehicleRepository(
             title = "${vehicleName ?: "Vehicle"}: ${doc.kind} expires ${Dates.formatDate(doc.expiryDate)}",
             note = if (doc.number.isBlank()) "Renew it before it expires" else "No. ${doc.number} · renew it before it expires",
             triggerAt = Dates.toMillis(DocRules.reminderDay(doc.expiryDate, doc.remindDaysBefore), DocRules.REMINDER_MINUTE),
+            // Reminder day already passed but the document is still valid: tell the user now rather than never.
+            ifPast = if (doc.expiryDate >= Dates.today()) System.currentTimeMillis() + 60_000 else null,
         )
     }
 }

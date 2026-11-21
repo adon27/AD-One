@@ -22,7 +22,7 @@ interface VaultItemDao {
 
     suspend fun save(item: VaultItem) = upsert(item.copy(updatedAt = System.currentTimeMillis()))
 
-    @Query("UPDATE vault_items SET deleted = 1, updatedAt = :now WHERE id = :id")
+    @Query("UPDATE vault_items SET deleted = 1, cipher = '', updatedAt = :now WHERE id = :id")
     suspend fun softDeleteAt(id: String, now: Long)
 
     suspend fun softDelete(id: String) = softDeleteAt(id, System.currentTimeMillis())
@@ -43,6 +43,10 @@ interface VaultItemDao {
     fun observeCount(): Flow<Int>
 
     /** Tombstones every item (used by "Reset vault" after the Keystore key was invalidated). */
-    @Query("UPDATE vault_items SET deleted = 1, updatedAt = :now WHERE deleted = 0")
+    @Query("UPDATE vault_items SET deleted = 1, cipher = '', updatedAt = :now WHERE deleted = 0")
     suspend fun softDeleteAll(now: Long)
+
+    /** Physically removes every local vault row WITHOUT leaving tombstones, so a local reset can never delete items on other synced devices. */
+    @Query("DELETE FROM vault_items")
+    suspend fun hardDeleteAllLocal()
 }

@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -135,7 +136,7 @@ fun AdCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = CardDefaults.cardColors(containerColor = AdColors.Surface1, contentColor = AdColors.Text)
-    val border = BorderStroke(1.dp, AdColors.Outline)
+    val border = BorderStroke(1.dp, AdColors.Hairline)
     if (onClick != null) {
         Card(onClick = onClick, modifier = modifier.fillMaxWidth(), colors = colors, border = border) {
             Column(Modifier.padding(16.dp), content = content)
@@ -153,7 +154,7 @@ fun StatTile(label: String, value: String, modifier: Modifier = Modifier, sub: S
     Card(
         modifier = modifier.semantics(mergeDescendants = true) {},
         colors = CardDefaults.cardColors(containerColor = AdColors.Surface1, contentColor = AdColors.Text),
-        border = BorderStroke(1.dp, AdColors.Outline),
+        border = BorderStroke(1.dp, AdColors.Hairline),
     ) {
         Column(Modifier.padding(12.dp)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = AdColors.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -198,7 +199,7 @@ fun ListRow(
         modifier = modifier.fillMaxWidth().padding(vertical = 4.dp)
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         colors = CardDefaults.cardColors(containerColor = AdColors.Surface1, contentColor = AdColors.Text),
-        border = BorderStroke(1.dp, AdColors.Outline),
+        border = BorderStroke(1.dp, AdColors.Hairline),
     ) {
         Row(Modifier.heightIn(min = 56.dp).padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             if (leading != null) { leading(); Spacer(Modifier.width(12.dp)) }
@@ -280,6 +281,9 @@ fun <T> ChipRow(options: List<T>, selected: T?, onSelect: (T) -> Unit, modifier:
                 selected = opt == selected,
                 onClick = { onSelect(opt) },
                 label = { Text(label(opt)) },
+                // A check mark as well as the fill, so selection never depends on colour alone.
+                leadingIcon = if (opt == selected) ({ Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }) else null,
+                colors = selectedChipColors(),
                 modifier = Modifier.testTag("chip_${label(opt)}"),
             )
         }

@@ -89,7 +89,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun summaryDao(): SummaryDao
 
     companion object {
-        const val VERSION = 1
+        const val VERSION = 2
         const val NAME = "adone.db"
 
         /** Every user-data table. Drives generic backup, export, sync and tombstone purge. */

@@ -44,7 +44,7 @@ object VaultClipboard {
             return false
         }
         pendingDigest = digest(value)
-        dueAt = System.currentTimeMillis() + CLEAR_AFTER_MS
+        dueAt = android.os.SystemClock.elapsedRealtime() + CLEAR_AFTER_MS
         registerCallbacks(app)
         handler.removeCallbacksAndMessages(this)
         handler.postDelayed({ clearIfDue(app) }, this, CLEAR_AFTER_MS)
@@ -53,11 +53,14 @@ object VaultClipboard {
 
     private fun clearIfDue(app: Context) {
         val expected = pendingDigest ?: return
-        if (System.currentTimeMillis() < dueAt) return
+        if (android.os.SystemClock.elapsedRealtime() < dueAt) return
         val clipboard = app.getSystemService(ClipboardManager::class.java) ?: return
         try {
             if (!clipboard.hasPrimaryClip()) {
-                // Either already empty or we are not focused and may not look: try again on next resume.
+                // Either already empty, or AD ONE is not focused and may not read the clipboard.
+                // Writing does not need focus, so clear anyway rather than leave a secret behind.
+                clipboard.clearPrimaryClip()
+                pendingDigest = null
                 return
             }
             val current = clipboard.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text ?: return

@@ -19,12 +19,19 @@ import kotlinx.coroutines.sync.withLock
  * [setFor] / [clearFor] with their own (sourceModule, sourceId); the Assistant module manages
  * free-standing reminders with [save] / [delete]. Alarms are derived state: [rescheduleAll] rebuilds
  * them from the table after boot, app update, restore or sync.
+ *
+ * Concurrency: every public mutator takes [mutex]; the private `*Locked` functions assume it is held.
  */
 class ReminderCenter(
     private val context: Context,
     private val reminderDao: ReminderDao,
     private val checkinDao: SafetyCheckinDao,
 ) {
+    companion object {
+        /** Android allows at most 500 concurrent alarms per app; stay well below and re-arm daily. */
+        const val MAX_ALARMS = 400
+    }
+
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
     private val mutex = Mutex()
 
@@ -33,6 +40,8 @@ class ReminderCenter(
     private fun pendingIntent(reminderId: String, flags: Int): PendingIntent? {
         val intent = Intent(context, AlarmReceiver::class.java).apply {
             action = AlarmReceiver.ACTION_FIRE
+            // A unique data URI makes PendingIntents distinct per reminder even if two ids share a hashCode.
+            data = android.net.Uri.parse("adone://reminder/$reminderId")
             putExtra(Notifier.EXTRA_REMINDER_ID, reminderId)
         }
         return PendingIntent.getBroadcast(context, reminderId.hashCode(), intent, flags or PendingIntent.FLAG_IMMUTABLE)
@@ -49,7 +58,10 @@ class ReminderCenter(
                 alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
             }
         } catch (e: SecurityException) {
-            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+            runCatching { alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi) }
+        } catch (e: IllegalStateException) {
+            // System alarm limit reached. The reminder stays in the table and is picked up by the next
+            // rescheduleAll (app start, boot or the daily maintenance job).
         }
     }
 
@@ -60,37 +72,46 @@ class ReminderCenter(
         }
     }
 
-    /** Creates or updates a reminder and (re)schedules its alarm. */
-    suspend fun save(reminder: Reminder) {
+    private suspend fun persistLocked(reminder: Reminder) {
         reminderDao.save(reminder)
         if (reminder.done || reminder.deleted) cancelAlarm(reminder.id) else schedule(reminder)
     }
 
-    suspend fun delete(id: String) {
+    private suspend fun deleteLocked(id: String) {
         reminderDao.softDelete(id)
         cancelAlarm(id)
         Notifier.cancel(context, id.hashCode())
     }
 
-    suspend fun setDone(id: String, done: Boolean) {
-        val r = reminderDao.getRaw(id) ?: return
-        if (r.deleted) return
-        save(r.copy(done = done))
+    /**
+     * Creates or updates a reminder from user input and (re)schedules its alarm.
+     * The given [Reminder.triggerAt] becomes the anchor of a repeating series.
+     */
+    suspend fun save(reminder: Reminder) = mutex.withLock {
+        persistLocked(reminder.copy(anchorAt = reminder.triggerAt))
+    }
+
+    suspend fun delete(id: String) = mutex.withLock { deleteLocked(id) }
+
+    suspend fun setDone(id: String, done: Boolean) = mutex.withLock {
+        val r = reminderDao.getRaw(id) ?: return@withLock
+        if (r.deleted) return@withLock
+        persistLocked(r.copy(done = done))
         if (done) Notifier.cancel(context, id.hashCode())
     }
 
-    suspend fun snooze(id: String, minutes: Int = 10) {
-        val r = reminderDao.getRaw(id) ?: return
-        if (r.deleted) return
+    suspend fun snooze(id: String, minutes: Int = 10) = mutex.withLock {
+        val r = reminderDao.getRaw(id) ?: return@withLock
+        if (r.deleted) return@withLock
         Notifier.cancel(context, id.hashCode())
+        val at = System.currentTimeMillis() + minutes * 60_000L
         if (r.repeat == Repeat.NONE) {
-            save(r.copy(done = false, triggerAt = System.currentTimeMillis() + minutes * 60_000L))
+            persistLocked(r.copy(done = false, triggerAt = at, anchorAt = at))
         } else {
             // Keep the repeating series intact; add a one-off nudge instead of shifting the series.
-            save(
+            persistLocked(
                 Reminder(
-                    title = r.title, note = r.note, repeat = Repeat.NONE,
-                    triggerAt = System.currentTimeMillis() + minutes * 60_000L,
+                    title = r.title, note = r.note, repeat = Repeat.NONE, triggerAt = at, anchorAt = at,
                     sourceModule = r.sourceModule, sourceId = r.sourceId?.let { "$it#snooze" },
                 )
             )
@@ -99,40 +120,63 @@ class ReminderCenter(
 
     /**
      * Ensures exactly one pending reminder exists for (sourceModule, sourceId).
-     * Pass a [triggerAt] in the past only for repeating reminders (it is advanced to the next occurrence).
+     *
+     * [triggerAt] may be in the past for a repeating reminder (it is advanced to the next occurrence,
+     * keeping [triggerAt] as the anchor so month-end and leap-day series do not drift).
+     * For a one-off reminder whose time has already passed, [ifPast] is used instead when it is given
+     * and still in the future (e.g. "remind 15 days before expiry" set only 10 days before: remind
+     * tomorrow morning rather than never); otherwise nothing is scheduled.
      */
     suspend fun setFor(
         sourceModule: String, sourceId: String, title: String, note: String = "",
-        triggerAt: Long, repeat: String = Repeat.NONE,
+        triggerAt: Long, repeat: String = Repeat.NONE, ifPast: Long? = null,
     ) = mutex.withLock {
         val now = System.currentTimeMillis()
-        val effective = if (triggerAt <= now && repeat != Repeat.NONE) {
-            Recur.nextAfter(triggerAt, repeat, now) ?: triggerAt
-        } else triggerAt
+        val effective = when {
+            triggerAt > now -> triggerAt
+            repeat != Repeat.NONE -> Recur.nextAfter(triggerAt, repeat, now) ?: triggerAt
+            ifPast != null && ifPast > now -> ifPast
+            else -> triggerAt
+        }
         val existing = reminderDao.getBySource(sourceModule, sourceId)
-        existing.drop(1).forEach { delete(it.id) }
+        existing.drop(1).forEach { deleteLocked(it.id) }
         if (effective <= now) {
             // A one-off time that has already passed: nothing to schedule.
-            existing.firstOrNull()?.let { delete(it.id) }
+            existing.firstOrNull()?.let { deleteLocked(it.id) }
             return@withLock
         }
-        val base = existing.firstOrNull() ?: Reminder(title = title, triggerAt = effective, sourceModule = sourceModule, sourceId = sourceId)
-        save(base.copy(title = title, note = note, triggerAt = effective, repeat = repeat, done = false, lastFiredAt = null))
+        val base = existing.firstOrNull()
+            ?: Reminder(title = title, triggerAt = effective, sourceModule = sourceModule, sourceId = sourceId)
+        persistLocked(
+            base.copy(
+                title = title, note = note, triggerAt = effective, repeat = repeat, done = false, lastFiredAt = null,
+                anchorAt = if (repeat != Repeat.NONE) triggerAt else effective,
+            )
+        )
     }
 
     suspend fun clearFor(sourceModule: String, sourceId: String) = mutex.withLock {
-        reminderDao.getBySource(sourceModule, sourceId).forEach { delete(it.id) }
-        reminderDao.getBySource(sourceModule, "$sourceId#snooze").forEach { delete(it.id) }
+        reminderDao.getBySource(sourceModule, sourceId).forEach { deleteLocked(it.id) }
+        reminderDao.getBySource(sourceModule, "$sourceId#snooze").forEach { deleteLocked(it.id) }
     }
 
     /**
-     * Rebuilds all alarms from the database. Reminders whose time passed while the device was off
-     * (or the app was force-stopped) are delivered immediately instead of being lost.
+     * Rebuilds all alarms from the database.
+     *
+     * @param deliverOverdue true after boot / app start: reminders whose time passed while the device was
+     *   off are delivered now instead of being lost. false after a restore or sync: reminders that are
+     *   already in the past are settled silently, so restoring an old backup does not flood the user.
      */
-    suspend fun rescheduleAll() = mutex.withLock {
+    suspend fun rescheduleAll(deliverOverdue: Boolean = true) = mutex.withLock {
         val now = System.currentTimeMillis()
+        var scheduled = 0
         for (r in reminderDao.getPending()) {
-            if (r.triggerAt <= now) fire(r, now) else schedule(r)
+            when {
+                r.triggerAt <= now && deliverOverdue -> fireLocked(r, now)
+                r.triggerAt <= now -> settleSilentlyLocked(r, now)
+                scheduled < MAX_ALARMS -> { schedule(r); scheduled++ }
+                // Beyond the cap: getPending() is ordered by time, so these are the furthest away.
+            }
         }
     }
 
@@ -143,15 +187,35 @@ class ReminderCenter(
         val now = System.currentTimeMillis()
         // Alarm delivered early by more than a minute (clock change): put it back.
         if (r.triggerAt - now > 60_000) { schedule(r); return@withLock }
-        fire(r, now)
+        fireLocked(r, now)
     }
 
-    private suspend fun fire(r: Reminder, now: Long) {
+    private suspend fun advanceOrFinishLocked(r: Reminder, now: Long, fired: Boolean) {
+        // Always step from the series anchor, never from the previous occurrence.
+        val next = Recur.nextAfter(r.anchorAt ?: r.triggerAt, r.repeat, now)
+        val lastFired = if (fired) now else r.lastFiredAt
+        if (next != null) {
+            val updated = r.copy(triggerAt = next, lastFiredAt = lastFired, updatedAt = now)
+            reminderDao.upsert(updated)
+            schedule(updated)
+        } else {
+            reminderDao.upsert(r.copy(done = true, lastFiredAt = lastFired, updatedAt = now))
+        }
+    }
+
+    private suspend fun settleSilentlyLocked(r: Reminder, now: Long) {
+        if (r.sourceModule == "safety") {
+            checkinDao.getActive().firstOrNull { it.id == r.sourceId }
+                ?.let { checkinDao.save(it.copy(status = CheckinStatus.MISSED)) }
+        }
+        advanceOrFinishLocked(r, now, fired = false)
+    }
+
+    private suspend fun fireLocked(r: Reminder, now: Long) {
         val isSafety = r.sourceModule == "safety"
         if (isSafety) {
             // Only alert if the check-in is still active; mark it missed.
-            val checkinId = r.sourceId
-            val active = checkinDao.getActive().firstOrNull { it.id == checkinId }
+            val active = checkinDao.getActive().firstOrNull { it.id == r.sourceId }
             if (active == null) {
                 reminderDao.upsert(r.copy(done = true, lastFiredAt = now, updatedAt = now))
                 return
@@ -167,18 +231,12 @@ class ReminderCenter(
             route = routeFor(r.sourceModule),
             reminderIdForActions = if (isSafety) null else r.id,
         )
-        val next = Recur.nextAfter(r.triggerAt, r.repeat, now)
-        if (next != null) {
-            val updated = r.copy(triggerAt = next, lastFiredAt = now, updatedAt = now)
-            reminderDao.upsert(updated)
-            schedule(updated)
-        } else {
-            reminderDao.upsert(r.copy(done = true, lastFiredAt = now, updatedAt = now))
-        }
+        advanceOrFinishLocked(r, now, fired = true)
     }
 
     private fun routeFor(sourceModule: String): String = when (sourceModule) {
-        "calendar", "habits", "relationships", "vehicle", "shopping", "safety", "travel", "health", "knowledge", "wellbeing", "finance", "journal" -> sourceModule
+        "calendar", "habits", "relationships", "vehicle", "shopping", "safety", "travel", "health", "knowledge",
+        "wellbeing", "finance", "journal" -> sourceModule
         else -> "assistant"
     }
 }

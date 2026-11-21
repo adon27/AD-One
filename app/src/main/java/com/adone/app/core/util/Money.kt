@@ -12,8 +12,16 @@ object Money {
 
     /** Parses user input such as "1,250.50" into minor units. Returns null when invalid or negative. */
     fun parse(input: String): Long? {
-        val cleaned = input.trim().replace(",", "").replace(" ", "")
-        if (cleaned.isEmpty()) return null
+        val raw = input.trim().replace(" ", "")
+        if (raw.isEmpty()) return null
+        val cleaned = when {
+            !raw.contains(',') -> raw
+            // "12,50" / "0,5": decimal comma (no dot present, exactly one comma, 1-2 digits after it).
+            !raw.contains('.') && Regex("""\d+,\d{1,2}""").matches(raw) -> raw.replace(',', '.')
+            // "1,250" / "1,250.50" / "12,34,567.00": commas only as digit-group separators.
+            Regex("""\d{1,3}(,\d{2,3})+(\.\d{0,2})?""").matches(raw) -> raw.replace(",", "")
+            else -> return null
+        }
         if (!Regex("""\d{1,13}(\.\d{0,2})?|\.\d{1,2}""").matches(cleaned)) return null
         return try {
             BigDecimal(cleaned).setScale(2, RoundingMode.HALF_UP).movePointRight(2).longValueExact()

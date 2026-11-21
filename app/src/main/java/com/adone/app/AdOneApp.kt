@@ -18,7 +18,7 @@ class AdOneApp : Application() {
 
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** Wall-clock time the app last went to the background; 0 while in the foreground. Drives the app lock. */
+    /** Monotonic time (elapsedRealtime) the app last went to the background; 0 while in the foreground. Drives the app lock. */
     val backgroundedAt = MutableStateFlow(0L)
 
     override fun onCreate() {
@@ -28,7 +28,7 @@ class AdOneApp : Application() {
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStop(owner: LifecycleOwner) {
-                backgroundedAt.value = System.currentTimeMillis()
+                backgroundedAt.value = android.os.SystemClock.elapsedRealtime()
                 // The vault never stays open while the app is not visible.
                 container.vaultSession.lock()
             }

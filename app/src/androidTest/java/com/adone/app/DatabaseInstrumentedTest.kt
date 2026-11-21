@@ -165,6 +165,52 @@ class DatabaseInstrumentedTest {
         assertNotNull(db.noteDao().get("new-remote"))
     }
 
+    @Test fun userRestoreOutranksNewerSyncedState() = runBlocking {
+        val kept = Note(title = "in backup", updatedAt = 1000)
+        db.noteDao().upsert(kept)
+        val backup = codec.export("d", null)
+        // After the backup: an edit and a new note, both of which also reached the sync server.
+        val addedLater = Note(title = "added after backup", updatedAt = 5000)
+        db.noteDao().upsert(kept.copy(title = "edited after backup", updatedAt = 6000))
+        db.noteDao().upsert(addedLater)
+        val remote = codec.export("d", null)
+
+        codec.import(backup, SnapshotCodec.Mode.REPLACE, null, restoreStamp = 9000)
+        assertEquals("in backup", db.noteDao().get(kept.id)!!.title)
+        assertNull("rows missing from the backup become tombstones", db.noteDao().get(addedLater.id))
+
+        // The next sync must not silently undo the restore.
+        codec.import(remote, SnapshotCodec.Mode.MERGE, null)
+        assertEquals("in backup", db.noteDao().get(kept.id)!!.title)
+        assertNull(db.noteDao().get(addedLater.id))
+    }
+
+    @Test fun deletedVaultItemsCarryNoSecretAndAreNeverDecrypted() = runBlocking {
+        val item = VaultItem(cipher = "ENC:top-secret")
+        db.vaultItemDao().upsert(item)
+        db.vaultItemDao().softDelete(item.id)
+        db.openHelper.readableDatabase.query("SELECT cipher FROM vault_items WHERE id = ?", arrayOf(item.id)).use { c ->
+            assertTrue(c.moveToFirst()); assertEquals("delete blanks the ciphertext", "", c.getString(0))
+        }
+        val strict = VaultBridge(decrypt = { error("a tombstone must never be decrypted") }, encrypt = { error("nor encrypted") })
+        val snapshot = codec.export("d", strict)
+        assertFalse(snapshot.toString().contains("top-secret"))
+        codec.import(snapshot, SnapshotCodec.Mode.MERGE, strict)
+        codec.import(snapshot, SnapshotCodec.Mode.REPLACE, strict)
+    }
+
+    @Test fun unreadableVaultRowsAreLeftOutInsteadOfCrashingTheBackup() = runBlocking {
+        db.vaultItemDao().upsert(VaultItem(cipher = "ENC:good"))
+        db.vaultItemDao().upsert(VaultItem(cipher = "BROKEN"))
+        val bridge = VaultBridge(
+            decrypt = { if (it.startsWith("ENC:")) it.removePrefix("ENC:") else throw javax.crypto.AEADBadTagException() },
+            encrypt = { "ENC:$it" },
+        )
+        val rows = codec.export("d", bridge).getJSONObject("tables").getJSONArray("vault_items")
+        assertEquals(1, rows.length())
+        assertEquals("good", rows.getJSONObject(0).getString("cipher"))
+    }
+
     @Test fun mergingTheSameSnapshotTwiceChangesNothing() = runBlocking {
         db.noteDao().upsert(Note(title = "x"))
         val snapshot = codec.export("d", null)

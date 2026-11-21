@@ -105,6 +105,14 @@ fun SettingsScreen(nav: NavHostController) {
         pending = Pending.NONE; passphrase = ""
     }
 
+    // Actions that expose, replace or destroy data ask for the device credential first (when one is set up).
+    fun requireAuth(title: String, action: () -> Unit) {
+        if (!BiometricAuth.canAuthenticate(context)) { action(); return }
+        BiometricAuth.prompt(context, title, "Confirm it is you") { ok, err ->
+            if (ok) action() else if (err != null) vm.notify(err)
+        }
+    }
+
     fun open(action: String, withPackage: Boolean = true) {
         try {
             context.startActivity(Intent(action).apply {
@@ -193,11 +201,11 @@ fun SettingsScreen(nav: NavHostController) {
                         color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp),
                     )
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { askPassphraseFor = Pending.BACKUP }, enabled = !busy, modifier = Modifier.testTag("btn_backup")) { Text("Back up now") }
-                        OutlinedButton(onClick = { openBackup.launch(arrayOf("*/*")) }, enabled = !busy, modifier = Modifier.testTag("btn_restore")) { Text("Restore") }
+                        Button(onClick = { requireAuth("Back up data") { askPassphraseFor = Pending.BACKUP } }, enabled = !busy, modifier = Modifier.testTag("btn_backup")) { Text("Back up now") }
+                        OutlinedButton(onClick = { requireAuth("Restore data") { openBackup.launch(arrayOf("*/*")) } }, enabled = !busy, modifier = Modifier.testTag("btn_restore")) { Text("Restore") }
                     }
                     OutlinedButton(
-                        onClick = { createCsv.launch("adone-export-${java.time.LocalDate.now()}.zip") }, enabled = !busy,
+                        onClick = { requireAuth("Export data") { createCsv.launch("adone-export-${java.time.LocalDate.now()}.zip") } }, enabled = !busy,
                         modifier = Modifier.padding(top = 4.dp).testTag("btn_export"),
                     ) { Text("Export data as CSV (not encrypted)") }
                     SwitchRow(
@@ -237,10 +245,10 @@ fun SettingsScreen(nav: NavHostController) {
                     }
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         if (s.syncEnabled) Button(onClick = vm::syncNow, enabled = !busy, modifier = Modifier.testTag("btn_sync_now")) { Text("Sync now") }
-                        OutlinedButton(onClick = { editSync = true }, enabled = !busy, modifier = Modifier.testTag("btn_sync_setup")) {
+                        OutlinedButton(onClick = { requireAuth("Change sync settings") { editSync = true } }, enabled = !busy, modifier = Modifier.testTag("btn_sync_setup")) {
                             Text(if (s.syncEnabled) "Change" else "Set up sync")
                         }
-                        if (s.syncEnabled) OutlinedButton(onClick = { vm.disableSync() }, enabled = !busy) { Text("Turn off") }
+                        if (s.syncEnabled) OutlinedButton(onClick = { requireAuth("Turn off sync") { vm.disableSync() } }, enabled = !busy) { Text("Turn off") }
                     }
                 }
             }
@@ -248,7 +256,7 @@ fun SettingsScreen(nav: NavHostController) {
             item { SectionHeader("Data") }
             item {
                 AdCard {
-                    OutlinedButton(onClick = { confirmErase = true }, enabled = !busy, modifier = Modifier.testTag("btn_erase")) {
+                    OutlinedButton(onClick = { requireAuth("Erase all data") { confirmErase = true } }, enabled = !busy, modifier = Modifier.testTag("btn_erase")) {
                         Text("Erase all data", color = AdColors.Bad)
                     }
                 }

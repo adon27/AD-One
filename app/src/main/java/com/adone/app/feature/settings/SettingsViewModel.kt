@@ -76,6 +76,11 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
                 "File error: ${e.message ?: "could not read or write"}"
             } catch (e: IllegalArgumentException) {
                 e.message ?: "Invalid input."
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Never let a backup/restore/sync failure take the app down.
+                "That did not work (${e.javaClass.simpleName}). Nothing was changed."
             } finally {
                 _busy.value = false
             }
@@ -111,11 +116,40 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         "Exported $n tables as CSV. This file is not encrypted."
     }
 
+    /**
+     * Full local reset. Sync and automatic backup are switched off FIRST, otherwise the next sync would
+     * simply download everything again. Stored secrets, encryption keys, folder permissions and posted
+     * notifications are removed too. Copies on a sync server or in backup files are outside our reach.
+     */
     fun eraseAll() = task {
+        c.workScheduler.scheduleSync(false)
+        c.workScheduler.scheduleAutoBackup(false)
+        c.settings.setSyncConfig(false, "webdav", "", "", "", "", "")
+        c.settings.setSyncResult(0, "")
+        c.settings.setAutoBackup(false, "", "")
+        c.settings.setBackupResult(0, "")
         withContext(Dispatchers.IO) { c.snapshotCodec.wipeAll() }
         c.vaultSession.lock()
-        "All data on this device was erased."
+        runCatching { c.vaultCrypto.deleteKey() }
+        runCatching { c.prefsCrypto.deleteKey() }
+        val resolver = c.appContext.contentResolver
+        resolver.persistedUriPermissions.forEach { p ->
+            runCatching {
+                resolver.releasePersistableUriPermission(
+                    p.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            }
+        }
+        androidx.core.app.NotificationManagerCompat.from(c.appContext).cancelAll()
+        "All data on this device was erased and sync was turned off. Copies on a sync server or in backup files are not affected."
     }
+
+    /** True when both URLs point at the same scheme, host and port. */
+    private fun sameOrigin(a: String, b: String): Boolean = runCatching {
+        val x = java.net.URL(a.trim()); val y = java.net.URL(b.trim())
+        x.protocol == y.protocol && x.host.equals(y.host, ignoreCase = true) &&
+            (if (x.port == -1) x.defaultPort else x.port) == (if (y.port == -1) y.defaultPort else y.port)
+    }.getOrDefault(false)
 
     /** Keeps read/write access to a folder across restarts. */
     private fun persistFolder(uri: Uri) {
@@ -138,6 +172,10 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
 
     fun saveSync(type: String, url: String, user: String, password: String?, folder: Uri?, passphrase: String?) = task {
         val current = c.settings.current()
+        // A stored password is only ever reused for the server it was entered for.
+        require(type != "webdav" || password != null || sameOrigin(url, current.syncUrl)) {
+            "Enter the password again for the new server."
+        }
         if (folder != null) persistFolder(folder)
         c.settings.setSyncConfig(
             enabled = true, type = type, url = url, user = user,

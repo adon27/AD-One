@@ -13,6 +13,19 @@ class RemoteSnapshot(val bytes: ByteArray, val tag: String?)
 
 class SyncAuthException : IOException("The server rejected the user name or password")
 
+/** Reads a stream fully but never more than [max] bytes, so a hostile server or file cannot exhaust memory. */
+internal fun readBounded(input: java.io.InputStream, max: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream()
+    val buf = ByteArray(64 * 1024)
+    while (true) {
+        val n = input.read(buf)
+        if (n < 0) break
+        out.write(buf, 0, n)
+        if (out.size() > max) throw IOException("Remote snapshot is too large")
+    }
+    return out.toByteArray()
+}
+
 interface SyncTransport {
     /** Returns null when no snapshot exists remotely yet. */
     fun pull(): RemoteSnapshot?
@@ -33,7 +46,7 @@ class WebDavTransport(
 ) : SyncTransport {
     companion object {
         const val FILE_NAME = "adone-sync.v1.bin"
-        private const val MAX_BYTES = 200 * 1024 * 1024
+        const val MAX_BYTES = 64 * 1024 * 1024
 
         /** Accepts either a folder URL or a full file URL and returns the snapshot file URL. */
         fun resolveFileUrl(url: String): String {
@@ -69,8 +82,8 @@ class WebDavTransport(
         try {
             return when (val code = conn.responseCode) {
                 200 -> {
-                    val bytes = conn.inputStream.use { it.readBytes() }
-                    if (bytes.size > MAX_BYTES) throw IOException("Remote snapshot is too large")
+                    if (conn.contentLengthLong > MAX_BYTES) throw IOException("Remote snapshot is too large")
+                    val bytes = conn.inputStream.use { readBounded(it, MAX_BYTES) }
                     RemoteSnapshot(bytes, conn.getHeaderField("ETag"))
                 }
                 404 -> null
@@ -117,7 +130,7 @@ class FolderTransport(private val context: Context, private val treeUri: Uri) : 
     override fun pull(): RemoteSnapshot? {
         val f = dir().findFile(WebDavTransport.FILE_NAME) ?: return null
         val bytes = (context.contentResolver.openInputStream(f.uri) ?: throw IOException("Cannot read the sync file"))
-            .use { it.readBytes() }
+            .use { readBounded(it, WebDavTransport.MAX_BYTES) }
         return RemoteSnapshot(bytes, tagOf(f))
     }
 
@@ -126,10 +139,15 @@ class FolderTransport(private val context: Context, private val treeUri: Uri) : 
         val existing = d.findFile(WebDavTransport.FILE_NAME)
         if (existing != null && tagOf(existing) != expectedTag) return false
         if (existing == null && expectedTag != null) return false
-        val target = existing ?: d.createFile("application/octet-stream", WebDavTransport.FILE_NAME)
-            ?: throw IOException("Cannot create the sync file")
-        (context.contentResolver.openOutputStream(target.uri, "wt") ?: throw IOException("Cannot write the sync file"))
+        val tmpName = WebDavTransport.FILE_NAME + ".tmp"
+        d.findFile(tmpName)?.delete()
+        val tmp = d.createFile("application/octet-stream", tmpName) ?: throw IOException("Cannot create the sync file")
+        (context.contentResolver.openOutputStream(tmp.uri, "wt") ?: throw IOException("Cannot write the sync file"))
             .use { it.write(bytes) }
+        if (tmp.length() != bytes.size.toLong()) { tmp.delete(); throw IOException("The sync file was not written completely") }
+        // Swap only after the new snapshot is completely on disk.
+        existing?.delete()
+        if (!tmp.renameTo(WebDavTransport.FILE_NAME)) throw IOException("Cannot finish writing the sync file")
         return true
     }
 }

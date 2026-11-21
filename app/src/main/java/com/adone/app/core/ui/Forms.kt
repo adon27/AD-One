@@ -48,6 +48,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -60,6 +67,14 @@ import androidx.compose.ui.window.DialogProperties
 import com.adone.app.core.util.Dates
 import java.time.Instant
 import java.time.ZoneOffset
+
+/** Selected chips are filled Electric Blue with black text (6.6:1), so selection is obvious and not colour-on-colour. */
+@Composable
+fun selectedChipColors() = FilterChipDefaults.filterChipColors(
+    selectedContainerColor = AdColors.Blue,
+    selectedLabelColor = AdColors.Black,
+    selectedLeadingIconColor = AdColors.Black,
+)
 
 private fun tagOf(label: String) = "field_" + label.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
 
@@ -80,7 +95,7 @@ fun FormDialog(
             modifier = Modifier.fillMaxWidth().padding(16.dp).imePadding().tagsAsIds().testTag("form_dialog"),
             shape = MaterialTheme.shapes.large,
             color = AdColors.Surface1,
-            border = androidx.compose.foundation.BorderStroke(1.dp, AdColors.Outline),
+            border = androidx.compose.foundation.BorderStroke(1.dp, AdColors.Hairline),
         ) {
             Column(Modifier.padding(20.dp)) {
                 Text(title, style = MaterialTheme.typography.titleLarge)
@@ -122,7 +137,8 @@ fun TextInput(
         label = { Text(label) },
         placeholder = placeholder?.let { { Text(it) } },
         isError = error != null,
-        supportingText = error?.let { { Text(it, color = AdColors.Bad) } },
+        // liveRegion: a validation error is announced as soon as it appears.
+        supportingText = error?.let { { Text(it, color = AdColors.Bad, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }) } },
         singleLine = singleLine,
         minLines = minLines,
         maxLines = if (singleLine) 1 else 8,
@@ -179,7 +195,13 @@ private fun PickerField(label: String, text: String, error: String?, onClick: ()
             }
         },
         interactionSource = interaction,
-        modifier = Modifier.fillMaxWidth().testTag(tagOf(label)).semantics { if (error != null) error(error) },
+        modifier = Modifier.fillMaxWidth().testTag(tagOf(label)).semantics {
+            if (error != null) error(error)
+            // The pointer-press handler above is invisible to TalkBack / Switch Access / keyboards:
+            // expose an explicit click action so the picker can be opened without a touch gesture.
+            role = Role.DropdownList
+            onClick(label = "Choose") { onClick(); true }
+        },
     )
 }
 
@@ -269,7 +291,8 @@ fun <T> DropdownInput(
 fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier, description: String? = null, enabled: Boolean = true) {
     Row(
         modifier.fillMaxWidth()
-            .clickable(enabled = enabled, role = Role.Switch) { onChange(!checked) }
+            // toggleable (not clickable) so assistive tech announces "on" / "off".
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
             .heightIn(min = 56.dp).padding(vertical = 6.dp)
             .testTag(tagOf(label).replace("field_", "switch_")),
         verticalAlignment = Alignment.CenterVertically,
@@ -294,7 +317,8 @@ fun DaysOfWeekPicker(mask: Int, onChange: (Int) -> Unit, modifier: Modifier = Mo
                 selected = on,
                 onClick = { onChange(mask xor (1 shl i)) },
                 label = { Text(n.take(2)) },
-                modifier = Modifier.weight(1f).testTag("day_$n"),
+                colors = selectedChipColors(),
+                modifier = Modifier.weight(1f).testTag("day_$n").semantics { contentDescription = n },
             )
         }
     }

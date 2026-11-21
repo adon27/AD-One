@@ -88,6 +88,16 @@ object Notifier {
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setAutoCancel(true)
+            // On a locked phone show only a generic line; details appear after unlocking.
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(
+                NotificationCompat.Builder(context, channel)
+                    .setSmallIcon(R.drawable.ic_stat_adone)
+                    .setColor(0xFF0A84FF.toInt())
+                    .setContentTitle("AD ONE")
+                    .setContentText(if (channel == CH_SAFETY) "Safety alert" else if (channel == CH_BRIEFING) "Daily briefing" else "Reminder")
+                    .build()
+            )
             .setContentIntent(openAppIntent(context, route, notificationId))
             .setPriority(
                 if (channel == CH_REMINDERS || channel == CH_SAFETY) NotificationCompat.PRIORITY_HIGH

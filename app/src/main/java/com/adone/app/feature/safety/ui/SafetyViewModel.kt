@@ -169,6 +169,6 @@ class SafetyViewModel(private val repo: SafetyRepository) : ViewModel() {
         notice = "Marked as safe"
     }
 
-    fun acknowledgeMissed(id: String) = repo.acknowledgeMissed(id)
+    fun acknowledgeMissed(id: String) = viewModelScope.launch { repo.acknowledgeMissed(id) }
     fun deleteCheckin(id: String) = viewModelScope.launch { repo.deleteCheckin(id) }
 }

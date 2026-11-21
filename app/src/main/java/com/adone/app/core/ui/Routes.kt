@@ -27,6 +27,7 @@ import com.adone.app.core.di.AppContainer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 
@@ -86,7 +87,7 @@ inline fun <reified VM : ViewModel> adViewModel(key: String? = null, crossinline
 
 /** Standard way to expose a Flow from a ViewModel. */
 fun <T> Flow<T>.stateInVm(scope: CoroutineScope, initial: T): StateFlow<T> =
-    stateIn(scope, SharingStarted.WhileSubscribed(5_000), initial)
+    flowOn(kotlinx.coroutines.Dispatchers.Default).stateIn(scope, SharingStarted.WhileSubscribed(5_000), initial)
 
 @Composable
 fun <T> StateFlow<T>.collectState(): androidx.compose.runtime.State<T> = collectAsStateWithLifecycle()

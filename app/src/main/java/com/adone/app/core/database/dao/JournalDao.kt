@@ -22,7 +22,7 @@ interface JournalEntryDao {
 
     suspend fun save(item: JournalEntry) = upsert(item.copy(updatedAt = System.currentTimeMillis()))
 
-    @Query("UPDATE journal_entries SET deleted = 1, updatedAt = :now WHERE id = :id")
+    @Query("UPDATE journal_entries SET deleted = 1, title = '', content = '', tags = '', updatedAt = :now WHERE id = :id")
     suspend fun softDeleteAt(id: String, now: Long)
 
     suspend fun softDelete(id: String) = softDeleteAt(id, System.currentTimeMillis())

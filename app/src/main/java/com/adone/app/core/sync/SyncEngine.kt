@@ -99,7 +99,7 @@ class SyncEngine(
                         }
                         val bytes = PassphraseCrypto.encrypt(out.toString().toByteArray(Charsets.UTF_8), passphrase)
                         if (transport.push(bytes, remote?.tag)) {
-                            reminderCenter.rescheduleAll()
+                            reminderCenter.rescheduleAll(deliverOverdue = false)
                             return@withContext SyncOutcome.Success(pulled, vaultSkipped)
                         }
                     }
