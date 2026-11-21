@@ -77,7 +77,7 @@ Step 'flashcards' {
     Check 'review: opens with 2 cards due, answer hidden' { (Ui-Has -Text "Review: $deck") -and (Ui-Has -Text '2 cards due') -and -not (Ui-FindNode -Tag 'review_back') }
     $first = Field-Text 'review_front'
     Ui-Tap -Tag 'review_reveal'
-    Check 'review: reveal shows the matching back' { (Field-Text 'review_back') -eq ($first -replace 'Q', 'A') }
+    Check 'review: reveal shows the matching back' { (Field-Text 'review_back') -eq ($first -replace 'Q(\d)$', 'A$1') }
     Check 'review: new card Good is scheduled 1 day, Again today' { (Ui-FindNode -Desc 'Good, next review 1 day') -and (Ui-FindNode -Desc 'Again, next review today') }
     Ui-Shot 'knowledge-review'
     Ui-Tap -Tag 'grade_Good'; Start-Sleep -Milliseconds 600
@@ -148,4 +148,5 @@ Step 'delete' {
 
 Check 'knowledge: no crash recorded' { No-Crash }
 Results-Save 'journey-knowledge'
+
 

@@ -7,7 +7,7 @@ function New-Entry([datetime]$day, [string]$title, [string]$moodChip, [string]$c
     Ui-Tap -Tag 'fab_add'
     if ($day.Date -ne $today.Date) { Pick-Day 'field_date' $day }
     if ($title) { Ui-Fill 'field_title_optional' $title }
-    Ui-HideKeyboard; Ui-Tap -Tag "chip_$moodChip"
+    Ui-HideKeyboard; Chip $moodChip
     Ui-Fill 'field_what_happened_today' $content
     if ($tags) { Ui-HideKeyboard; Ui-ScrollDown; Ui-Fill 'field_tags_comma_separated' $tags }
     Save-Form
@@ -48,11 +48,11 @@ Step 'create' {
 }
 
 Step 'filter + search + view' {
-    Ui-Tap -Tag 'chip_Bad'
+    Chip 'Bad'
     Check 'mood filter: Bad shows only the bad day' { (Ui-Has -Text $e2) -and -not (Ui-Has -Text $e1 -TimeoutSec 1) }
-    Ui-Tap -Tag 'chip_Awful'
+    Chip 'Awful'
     Check 'mood filter: no entries message for unused mood' { $empty -eq $false -or (Ui-Has -Text 'No entries match your search or mood filter.') }
-    Ui-Tap -Tag 'chip_All moods'
+    Chip 'All moods'
     Ui-Fill 'field_search_entries' 'SUNNY'; Ui-HideKeyboard
     Check 'search: content match (case-insensitive) shows only that entry' { (Ui-Has -Text $e1) -and -not (Ui-Has -Text $e2 -TimeoutSec 1) }
     Ui-Fill 'field_search_entries' "#qa1tag$R"; Ui-HideKeyboard
@@ -67,7 +67,7 @@ Step 'filter + search + view' {
 Step 'edit' {
     Ui-Tap -Text $e2; Start-Sleep -Milliseconds 500; Ui-Tap -Tag 'form_save'; Start-Sleep -Milliseconds 500
     Check 'edit: Edit button of the viewer opens the prefilled form' { (Ui-Has -Text 'Edit entry') -and ((Field-Text 'field_what_happened_today') -like 'rainy commute*') }
-    Ui-Tap -Tag 'chip_4 Good'; Ui-Fill 'field_what_happened_today' 'rain stopped'; Save-Form
+    Chip '4 Good'; Ui-Fill 'field_what_happened_today' 'rain stopped'; Save-Form
     Check 'edit: mood now Good' { ((Row-Texts $e2) -join ' ') -like '*Mood: Good*' }
     if ($empty) { Check 'calc: average mood (5+4+4)/3 = 4.3, Good' { (Stats).Mood -like '4.3*Good' } }
 }
@@ -119,4 +119,5 @@ Step 'delete' {
 
 Check 'journal: no crash recorded' { No-Crash }
 Results-Save 'journey-journal'
+
 

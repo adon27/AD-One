@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  DEBUG BUILDS ONLY. Allows plain-HTTP so sync can be tested against the local test server
+  (qa/tools/sync_test_server.py at http://10.0.2.2). The release manifest keeps
+  usesCleartextTraffic="false" and WebDavTransport refuses http:// outside debug builds.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:usesCleartextTraffic="true"
+        tools:replace="android:usesCleartextTraffic" />
+</manifest>

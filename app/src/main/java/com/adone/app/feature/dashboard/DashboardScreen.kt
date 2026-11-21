@@ -158,7 +158,7 @@ fun DashboardScreen(nav: NavHostController) {
                 item { SectionHeader("Upcoming reminders") }
                 item {
                     AdCard(onClick = { open(Routes.ASSISTANT) }) {
-                        state.reminders.forEach { r -> Line(Dates.formatDateTime(r.triggerAt), r.title) }
+                        state.reminders.forEach { r -> Line(Dates.formatShort(Dates.epochDayOf(r.triggerAt)) + ", " + Dates.formatTimeOf(r.triggerAt), r.title) }
                     }
                 }
             }
@@ -170,7 +170,7 @@ fun DashboardScreen(nav: NavHostController) {
 @Composable
 private fun Line(label: String, text: String) {
     Row(Modifier.padding(vertical = 4.dp)) {
-        Text(label, color = AdColors.BlueSoft, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(112.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, color = AdColors.BlueSoft, style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(132.dp), maxLines = 2)
         Text(text, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

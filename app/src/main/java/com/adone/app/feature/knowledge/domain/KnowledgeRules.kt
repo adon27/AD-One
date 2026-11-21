@@ -68,6 +68,8 @@ object LearningRules {
      */
     fun resolveStatus(chosen: String, done: Int, total: Int): String = when {
         total > 0 && done >= total -> LearningStatus.DONE
+        // Units were added (or progress reduced) after finishing: an item with open units is not done.
+        total > 0 && chosen == LearningStatus.DONE -> if (done > 0) LearningStatus.IN_PROGRESS else LearningStatus.PLANNED
         done > 0 && chosen == LearningStatus.PLANNED -> LearningStatus.IN_PROGRESS
         chosen in LearningStatus.all -> chosen
         else -> LearningStatus.PLANNED

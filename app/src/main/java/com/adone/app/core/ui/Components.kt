@@ -7,7 +7,11 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -272,10 +276,12 @@ fun LabeledProgress(label: String, progress: Float, trailing: String, modifier: 
     }
 }
 
-/** Horizontally scrolling single-select chips. */
+/** Single-select chips that wrap onto as many lines as needed. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T> ChipRow(options: List<T>, selected: T?, onSelect: (T) -> Unit, modifier: Modifier = Modifier, label: (T) -> String = { it.toString() }) {
-    Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // FlowRow: every option stays visible (wraps to the next line) - nothing is hidden off-screen.
+    FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         options.forEach { opt ->
             FilterChip(
                 selected = opt == selected,

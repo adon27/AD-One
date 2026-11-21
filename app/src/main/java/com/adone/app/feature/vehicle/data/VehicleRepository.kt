@@ -77,7 +77,7 @@ class VehicleRepository(
             // A due date that has already passed is dropped by ReminderCenter, which also clears the old alarm.
             reminders.setFor(
                 Routes.VEHICLE, record.id,
-                title = "${vehicleName ?: "Vehicle"}: ${record.kind} due today",
+                title = "${vehicleName ?: "Vehicle"}: ${record.kind} due ${Dates.formatShort(due)}",
                 note = "Next service was planned for ${Dates.formatDate(due)}",
                 triggerAt = Dates.toMillis(due, DocRules.REMINDER_MINUTE),
             )

@@ -96,7 +96,9 @@ function Rotate-InForm([string]$Tag, [string]$Expect) {
 
 function Airplane([bool]$On) {
     Adb shell cmd connectivity airplane-mode $(if ($On) { 'enable' } else { 'disable' }) | Out-Null
-    Start-Sleep -Seconds 1
+    # Leaving airplane mode restarts radios (the emulator's bluetooth process crashes natively) and uiautomator
+    # dumps fail for a few seconds afterwards, so give the system time to settle.
+    Start-Sleep -Seconds $(if ($On) { 1 } else { 10 })
 }
 
 function No-Crash {
@@ -164,6 +166,10 @@ function Chip([string]$Label) {
     for ($i = 0; $i -lt 5; $i++) {
         $x = Ui-Dump
         $n = Ui-FindNode -Tag "chip_$Label" -Xml $x
+        # Inside a form dialog the row is clipped by the dialog; a chip whose centre lies outside is not really visible.
+        $limit = 1080; $dlg = Ui-FindNode -Tag 'form_dialog' -Xml $x
+        if ($dlg -and $dlg.bounds -match '\]\[(\d+),') { $limit = [int]$Matches[1] - 55 }
+        if ($n -and (Ui-Center $n)[0] -ge $limit) { $n = $null }
         if ($n) { $c = Ui-Center $n; Adb shell input tap $c[0] $c[1] | Out-Null; Start-Sleep -Milliseconds 400; return }
         $any = (Ui-Nodes $x) | Where-Object { $_.'resource-id' -like 'chip_*' } | Select-Object -First 1
         if (-not $any) { break }
@@ -172,3 +178,6 @@ function Chip([string]$Label) {
     }
     throw "chip not found: $Label"
 }
+
+
+

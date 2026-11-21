@@ -37,6 +37,14 @@ interface SummaryDao {
         UNION ALL SELECT 'travel', id, title, 'Itinerary', updatedAt FROM itinerary_items WHERE deleted = 0 AND (title LIKE :q ESCAPE '\' OR location LIKE :q ESCAPE '\')
         UNION ALL SELECT 'assistant', id, title, 'Reminder', updatedAt FROM reminders WHERE deleted = 0 AND sourceModule = 'assistant' AND (title LIKE :q ESCAPE '\' OR note LIKE :q ESCAPE '\')
         UNION ALL SELECT 'assistant', id, text, 'Inbox', updatedAt FROM inbox_items WHERE deleted = 0 AND text LIKE :q ESCAPE '\'
+        UNION ALL SELECT 'vehicle', id, kind, 'Service record', updatedAt FROM service_records WHERE deleted = 0 AND (kind LIKE :q ESCAPE '\' OR note LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'vehicle', id, kind, 'Vehicle document', updatedAt FROM vehicle_docs WHERE deleted = 0 AND (kind LIKE :q ESCAPE '\' OR number LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'shopping', id, name, 'Shopping list', updatedAt FROM shopping_lists WHERE deleted = 0 AND name LIKE :q ESCAPE '\'
+        UNION ALL SELECT 'travel', id, name, 'Packing item', updatedAt FROM packing_items WHERE deleted = 0 AND name LIKE :q ESCAPE '\'
+        UNION ALL SELECT 'travel', id, note, 'Trip expense', updatedAt FROM trip_expenses WHERE deleted = 0 AND note != '' AND (note LIKE :q ESCAPE '\' OR category LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'health', id, type, 'Health entry', updatedAt FROM health_metrics WHERE deleted = 0 AND note != '' AND note LIKE :q ESCAPE '\'
+        UNION ALL SELECT 'relationships', id, note, 'Contact log', updatedAt FROM interactions WHERE deleted = 0 AND note != '' AND note LIKE :q ESCAPE '\'
+        UNION ALL SELECT 'wellbeing', id, label, 'Focus session', updatedAt FROM focus_sessions WHERE deleted = 0 AND label != '' AND label LIKE :q ESCAPE '\'
         UNION ALL SELECT 'safety', id, name, 'Emergency contact', updatedAt FROM emergency_contacts WHERE deleted = 0 AND (name LIKE :q ESCAPE '\' OR phone LIKE :q ESCAPE '\')
         ORDER BY updatedAt DESC LIMIT 200
         """
