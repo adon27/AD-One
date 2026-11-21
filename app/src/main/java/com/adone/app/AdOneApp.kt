@@ -10,6 +10,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class AdOneApp : Application() {
@@ -41,6 +43,24 @@ class AdOneApp : Application() {
             // Alarms are derived state: rebuild them on every cold start (covers force-stop and updates).
             container.reminderCenter.rescheduleAll()
             container.workScheduler.ensureScheduled()
+        }
+
+        // Show an active voice recording on the dashboard. Sampled, because the recorder updates 10 times a second.
+        appScope.launch {
+            com.adone.app.feature.recorder.RecorderService.state
+                .map { s -> Triple(s.status, s.title, if (s.status == com.adone.app.feature.recorder.RecorderStatus.PAUSED) s.elapsedMs else s.elapsedMs / 5_000) }
+                .distinctUntilChanged()
+                .collect {
+                    val s = com.adone.app.feature.recorder.RecorderService.state.value
+                    com.adone.app.core.live.LiveActivities.publish(
+                        "recorder",
+                        if (!s.isActive) null else com.adone.app.core.live.LiveActivity(
+                            route = "recorder", title = "Voice recording", detail = s.title,
+                            startedAt = if (s.status == com.adone.app.feature.recorder.RecorderStatus.RECORDING) System.currentTimeMillis() - s.elapsedMs else null,
+                            paused = s.status == com.adone.app.feature.recorder.RecorderStatus.PAUSED, elapsedMs = s.elapsedMs,
+                        ),
+                    )
+                }
         }
     }
 }

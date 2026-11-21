@@ -128,7 +128,12 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         c.settings.setSyncResult(0, "")
         c.settings.setAutoBackup(false, "", "")
         c.settings.setBackupResult(0, "")
-        withContext(Dispatchers.IO) { c.snapshotCodec.wipeAll(); c.fileStore.wipeAll() }
+        withContext(Dispatchers.IO) {
+            c.snapshotCodec.wipeAll(); c.fileStore.wipeAll()
+            // Per-feature private caches and preferences that live outside the database and FileStore.
+            java.io.File(c.appContext.filesDir, "weather_cache").deleteRecursively()
+            c.appContext.getSharedPreferences("weather_prefs", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        }
         c.vaultSession.lock()
         runCatching { c.vaultCrypto.deleteKey() }
         runCatching { c.prefsCrypto.deleteKey() }
