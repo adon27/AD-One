@@ -36,6 +36,8 @@ class AdOneApp : Application() {
 
         appScope.launch {
             container.settings.deviceId()
+            // Photos left in the temp area by a process that died mid-capture are never needed again.
+            runCatching { container.fileStore.clearTemp() }
             // Alarms are derived state: rebuild them on every cold start (covers force-stop and updates).
             container.reminderCenter.rescheduleAll()
             container.workScheduler.ensureScheduled()
