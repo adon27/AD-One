@@ -41,10 +41,12 @@ Everyday
 ## What was verified, and what was not
 
 Verified on an Android 14 emulator: 785 unit tests; 24 on-device tests including the database migration; upgrade from signed 1.1.0
-with data kept; every tool opened and exercised in this signed release build by an independent tester (a PDF really produced and
-opened, PDF tools run, authenticator codes matched an independent calculation, background recording, live weather, receipt text
-read and parsed from an image). One major defect found in that pass (text recognition dead in the release build) was fixed and
-retested. Evidence: `qa/evidence/p2-*.csv`, `qa/defects-p2.md`.
+with data kept; every tool opened and exercised by an independent tester in the signed release candidate built just before this
+one (a PDF really produced and opened, PDF tools run, authenticator codes matched an independent calculation, background
+recording, live weather). That pass found one major defect (text recognition dead in the release build). This final build adds the
+fix for it and three cosmetic fixes; on this build only receipt reading was re-run (a receipt image was read and parsed correctly)
+and the app was installed over the candidate without problems. The full tool pass was not repeated on the final build.
+Evidence: `qa/evidence/p2-*.csv`, `qa/defects-p2.md`.
 
 Not verified: anything on a physical phone — real QR scanning, receipt reading on real bills, edge detection on real paper,
 recording quality, hand-off to real UPI and maps apps, fingerprint/face. Three cosmetic fixes in this build (PDF merge size label,
