@@ -14,6 +14,8 @@ import com.adone.app.core.database.entity.DocKind
 import com.adone.app.core.database.entity.DocumentFile
 import com.adone.app.core.di.AppContainer
 import com.adone.app.core.files.FileStore
+import com.adone.app.core.util.safelyOrNull
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.pdftools.domain.CompressMode
 import com.adone.app.feature.pdftools.domain.Corner
 import com.adone.app.feature.pdftools.domain.ImageFormat
@@ -81,6 +83,8 @@ class PdfToolsRepository(
     companion object {
         private const val TEMP_PREFIX = "pdf-"
         private const val MAX_INPUT_BYTES = 200L * 1024 * 1024
+        /** Page plans, ranges and thumbnail grids are sized by the page count the file states. */
+        const val MAX_PAGES = 5_000
         const val MAX_TEXT_CHARS = 500_000
     }
 
@@ -119,41 +123,64 @@ class PdfToolsRepository(
     suspend fun importPdf(uri: Uri): PdfInput = withContext(Dispatchers.IO) {
         val name = PdfNaming.baseName(displayName(uri))
         val target = newTemp("pdf")
-        if (!Images.copyUriTo(context, uri, target, MAX_INPUT_BYTES)) throw PdfToolException("\"$name\" could not be read, or is larger than 200 MB.")
         try {
+            if (!Images.copyUriTo(context, uri, target, MAX_INPUT_BYTES)) throw PdfToolException("\"$name\" could not be read, or is larger than 200 MB.")
             val header = ByteArray(1024)
             val n = target.inputStream().use { it.read(header) }
             if (n < 5 || !String(header, 0, n, Charsets.ISO_8859_1).contains("%PDF-")) throw PdfToolException("\"$name\" is not a PDF file.")
             try {
                 PDDocument.load(target, memory()).use { doc ->
-                    if (doc.numberOfPages == 0) throw PdfToolException("\"$name\" has no pages.")
-                    PdfInput(target, name, doc.numberOfPages, target.length(), locked = false)
+                    // The count comes straight from the file and later sizes lists and grids: a made-up huge (or negative) one is refused here.
+                    val pages = doc.numberOfPages
+                    if (pages <= 0) throw PdfToolException("\"$name\" has no pages.")
+                    if (pages > MAX_PAGES) throw PdfToolException("\"$name\" has more than $MAX_PAGES pages, which is more than these tools can handle.")
+                    PdfInput(target, name, pages, target.length(), locked = false)
                 }
             } catch (e: InvalidPasswordException) {
                 PdfInput(target, name, 0, target.length(), locked = true)
-            } catch (e: IOException) {
-                throw PdfToolException("\"$name\" is damaged and cannot be opened.")
+            } catch (e: PdfToolException) {
+                throw e
             } catch (e: OutOfMemoryError) {
                 throw PdfToolException("\"$name\" is too large for this phone to open.")
+            } catch (e: IOException) {
+                throw PdfToolException("\"$name\" is damaged and cannot be opened.")
             } catch (e: RuntimeException) {
+                throw PdfToolException("\"$name\" is damaged and cannot be opened.")
+            } catch (e: StackOverflowError) {
+                // PDFBox parses nested arrays and dictionaries recursively; a crafted file ends up here (P2SEC-05).
                 throw PdfToolException("\"$name\" is damaged and cannot be opened.")
             }
         } catch (e: PdfToolException) {
             target.delete()
             throw e
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            target.delete()
+            throw e
+        } catch (e: Throwable) {
+            // Whatever else a hostile file provokes: the copy is removed and the caller gets a sentence, not a crash.
+            target.delete()
+            throw PdfToolException(e.userMessage("\"$name\" could not be opened."))
         }
     }
 
     /** Copies a picked picture into the temporary folder. Null when it cannot be read as an image. */
     suspend fun importImage(uri: Uri): ImageInput? = withContext(Dispatchers.IO) {
         val target = newTemp("img")
-        if (!Images.copyUriTo(context, uri, target)) return@withContext null
-        val probe = try { Images.loadUpright(target, 64) } catch (e: OutOfMemoryError) { null }
-        if (probe == null) { target.delete(); null } else { probe.recycle(); ImageInput(target, PdfNaming.baseName(displayName(uri))) }
+        try {
+            if (!Images.copyUriTo(context, uri, target)) return@withContext null
+            val probe = Images.loadUpright(target, 64)
+            if (probe == null) { target.delete(); null } else { probe.recycle(); ImageInput(target, PdfNaming.baseName(displayName(uri))) }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            target.delete()
+            throw e
+        } catch (e: Throwable) {
+            target.delete() // corrupt or too large to decode: counted as "could not be read" by the caller
+            null
+        }
     }
 
     suspend fun openPages(file: File): PdfPages? = withContext(Dispatchers.IO) {
-        try { PdfPages(file) } catch (e: Exception) { null }
+        safelyOrNull { PdfPages(file) }
     }
 
     // ── shared plumbing ──
@@ -183,6 +210,12 @@ class PdfToolsRepository(
         } catch (e: IOException) {
             throw PdfToolException("The PDF could not be processed. It may be damaged or use features this tool does not support.")
         } catch (e: RuntimeException) {
+            throw PdfToolException("The PDF could not be processed. It may be damaged or use features this tool does not support.")
+        } catch (e: StackOverflowError) {
+            // PDFBox recurses through nested objects; a crafted or badly broken file overflows the stack (P2SEC-05).
+            throw PdfToolException("This PDF is damaged or too complex to process.")
+        } catch (e: Throwable) {
+            // Any other Error (a class PDFBox expects but this build lacks, a linkage problem): still only this operation fails.
             throw PdfToolException("The PDF could not be processed. It may be damaged or use features this tool does not support.")
         } finally {
             if (!done) created.forEach { it.delete() }
@@ -351,6 +384,9 @@ class PdfToolsRepository(
                     } catch (e: IOException) {
                         // An image this library cannot decode stays exactly as it was.
                     } catch (e: RuntimeException) {
+                    } catch (e: OutOfMemoryError) {
+                        // One picture too large to decode is skipped; the rest of the file is still compressed.
+                    } catch (e: StackOverflowError) {
                     }
                 }
             }
@@ -533,7 +569,8 @@ class PdfToolsRepository(
                 progress(i - 1, total)
                 stripper.startPage = i
                 stripper.endPage = i
-                val text = try { stripper.getText(doc).trim() } catch (e: IOException) { "" }
+                // A page whose content stream is broken reads as empty instead of failing the whole document.
+                val text = try { stripper.getText(doc).trim() } catch (e: IOException) { "" } catch (e: RuntimeException) { "" } catch (e: StackOverflowError) { "" }
                 if (text.isNotEmpty()) {
                     if (total > 1) sb.append("— Page ").append(i).append(" —\n")
                     sb.append(text).append("\n\n")
@@ -570,7 +607,9 @@ class PdfToolsRepository(
     suspend fun export(doc: DocumentFile, target: Uri): Boolean = withContext(Dispatchers.IO) {
         try {
             context.contentResolver.openOutputStream(target)?.use { out -> fileOf(doc).inputStream().use { it.copyTo(out) } } != null
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
             false
         }
     }
@@ -581,8 +620,8 @@ class PdfPages(file: File) {
     private val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
     private val renderer = try {
         PdfRenderer(descriptor)
-    } catch (e: Exception) {
-        descriptor.close()
+    } catch (e: Throwable) {
+        runCatching { descriptor.close() }
         throw e
     }
     private val mutex = Mutex()
@@ -595,16 +634,21 @@ class PdfPages(file: File) {
             try {
                 renderer.openPage(index).use { page ->
                     val w = targetWidth.coerceIn(48, 1200)
-                    val h = (w.toLong() * page.height / maxOf(1, page.width)).toInt().coerceIn(1, 2400)
+                    val h = (w.toLong() * page.height / maxOf(1, page.width)).coerceIn(1L, 2400L).toInt()
                     val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                    bitmap.eraseColor(Color.WHITE)
-                    page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    try {
+                        bitmap.eraseColor(Color.WHITE)
+                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    } catch (e: Throwable) {
+                        bitmap.recycle() // a page the renderer rejects must not leak its bitmap
+                        throw e
+                    }
                     bitmap
                 }
-            } catch (e: Exception) {
-                null
-            } catch (e: OutOfMemoryError) {
-                null
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                null // a page that cannot be drawn shows as an empty thumbnail
             }
         }
     }

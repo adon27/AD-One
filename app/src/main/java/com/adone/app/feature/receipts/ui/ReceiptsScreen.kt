@@ -77,6 +77,7 @@ import com.adone.app.core.ui.collectState
 import com.adone.app.core.ui.money
 import com.adone.app.core.ui.tagsAsIds
 import com.adone.app.core.util.Dates
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.receipts.data.ReceiptsRepository
 import com.adone.app.feature.receipts.domain.ReceiptForm
 import kotlinx.coroutines.Dispatchers
@@ -103,11 +104,17 @@ fun ReceiptsScreen(onBack: () -> Unit, onCapture: () -> Unit, onReview: (tempNam
         if (uri != null) {
             copying = true
             scope.launch {
-                val name = withContext(Dispatchers.IO) {
-                    val target = fileStore.newFile(FileStore.Area.TEMP, "jpg")
-                    if (Images.copyUriTo(context, uri, target)) target.name else null
+                // "copying" is cleared whatever happens, so the screen can never stay stuck on the progress state.
+                val name = try {
+                    withContext(Dispatchers.IO) {
+                        safelyOrNull {
+                            val target = fileStore.newFile(FileStore.Area.TEMP, "jpg")
+                            if (Images.copyUriTo(context, uri, target)) target.name else null
+                        }
+                    }
+                } finally {
+                    copying = false
                 }
-                copying = false
                 if (name != null) onReview(name) else snackbar.showSnackbar("That picture could not be opened.")
             }
         }

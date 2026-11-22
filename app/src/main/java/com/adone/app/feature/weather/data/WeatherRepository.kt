@@ -95,8 +95,14 @@ internal object WeatherHttp {
             WeatherResult.Failed(WeatherError.OFFLINE)
         } catch (e: SecurityException) {
             WeatherResult.Failed(WeatherError.OFFLINE)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            // What the network stack or an answer nobody expected can still raise (a malformed header, no memory
+            // for the body): a failed request, shown like any other service problem.
+            WeatherResult.Failed(WeatherError.SERVICE)
         } finally {
-            connection?.disconnect()
+            runCatching { connection?.disconnect() }
         }
     }
 
@@ -174,7 +180,7 @@ class WeatherRepository(
                         memory[ForecastCache.key(latitude, longitude)] = parsed.value
                         withContext(Dispatchers.IO) {
                             runCatching { cacheFile(latitude, longitude).writeText(ForecastCache.wrap(response.value, now)) }
-                            trimCache()
+                            runCatching { trimCache() } // the cache is a convenience: failing to tidy it must not fail the forecast
                         }
                         WeatherResult.Ok(parsed.value)
                     }

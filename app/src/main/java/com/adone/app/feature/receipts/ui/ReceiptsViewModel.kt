@@ -20,6 +20,8 @@ import com.adone.app.feature.receipts.domain.ReceiptDraft
 import com.adone.app.feature.receipts.domain.ReceiptForm
 import com.adone.app.feature.receipts.domain.ReceiptFormErrors
 import com.adone.app.feature.receipts.domain.ReceiptParser
+import com.adone.app.core.util.userMessage
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -100,16 +102,27 @@ class ReceiptEditViewModel(private val repo: ReceiptsRepository, private val rec
 
     init {
         viewModelScope.launch {
-            when {
-                receiptId.isNotEmpty() -> loadExisting()
-                else -> {
-                    val photo = repo.tempPhoto(tempName)
-                    if (photo != null) readPhoto(photo) else _state.update {
-                        it.copy(
-                            phase = EditPhase.READY, draft = ReceiptDraft(date = Dates.today()),
-                            notice = if (tempName.isNotEmpty()) "The photo is no longer available. You can still type the receipt in." else "",
-                        )
+            try {
+                when {
+                    receiptId.isNotEmpty() -> loadExisting()
+                    else -> {
+                        val photo = repo.tempPhoto(tempName)
+                        if (photo != null) readPhoto(photo) else _state.update {
+                            it.copy(
+                                phase = EditPhase.READY, draft = ReceiptDraft(date = Dates.today()),
+                                notice = if (tempName.isNotEmpty()) "The photo is no longer available. You can still type the receipt in." else "",
+                            )
+                        }
                     }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // Whatever the photo or the recogniser did, the screen must leave "reading": fall back to an empty form
+                // for a new receipt; an existing one that cannot be loaded is reported as not found rather than shown blank.
+                _state.update {
+                    if (receiptId.isNotEmpty()) it.copy(phase = EditPhase.NOT_FOUND)
+                    else it.copy(phase = EditPhase.READY, draft = ReceiptDraft(date = Dates.today()), notice = e.userMessage("The photo could not be read. Type the receipt in by hand."))
                 }
             }
         }
@@ -148,7 +161,7 @@ class ReceiptEditViewModel(private val repo: ReceiptsRepository, private val rec
         val today = Dates.today()
         val rows: List<String>? = withContext(Dispatchers.Default) {
             val bitmap = withContext(Dispatchers.IO) { runCatching { Images.loadUpright(photo, 2000) }.getOrNull() } ?: return@withContext null
-            try { TextReader.rows(TextReader.read(bitmap)) } catch (e: Exception) { emptyList() } finally { bitmap.recycle() }
+            try { TextReader.rows(TextReader.read(bitmap)) } catch (e: CancellationException) { throw e } catch (e: Throwable) { emptyList() } finally { bitmap.recycle() }
         }
         val parsed = withContext(Dispatchers.Default) { ReceiptParser.parse(rows.orEmpty(), today) }
         val (draft, flags) = ReceiptForm.fromParsed(parsed, today) { newId() }
@@ -198,9 +211,16 @@ class ReceiptEditViewModel(private val repo: ReceiptsRepository, private val rec
         if (!errors.ok) { _state.update { it.copy(errors = errors) }; return }
         _state.update { it.copy(errors = errors, phase = EditPhase.SAVING) }
         viewModelScope.launch {
-            val id = repo.save(existing, s.draft, s.rawText, tempPhoto, s.accountId.ifEmpty { null }, s.categoryId.ifEmpty { null })
-            tempPhoto = null
-            _state.update { it.copy(phase = EditPhase.SAVED, savedId = id) }
+            try {
+                val id = repo.save(existing, s.draft, s.rawText, tempPhoto, s.accountId.ifEmpty { null }, s.categoryId.ifEmpty { null })
+                tempPhoto = null
+                _state.update { it.copy(phase = EditPhase.SAVED, savedId = id) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // Back to the form with everything the user typed, instead of a spinner that never ends.
+                _state.update { it.copy(phase = EditPhase.READY, notice = e.userMessage("The receipt could not be saved. Please try again.")) }
+            }
         }
     }
 

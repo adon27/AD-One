@@ -50,7 +50,9 @@ function Ui-Wait {
     param([string]$Text, [string]$Tag, [string]$Desc, [switch]$Contains, [int]$TimeoutSec = 8)
     $deadline = (Get-Date).AddSeconds($TimeoutSec)
     do {
-        $n = Ui-FindNode -Text $Text -Tag $Tag -Desc $Desc -Contains:$Contains
+        # A dump can fail while the screen is busy (app starting or restarting): keep trying until the deadline.
+        $n = $null
+        try { $n = Ui-FindNode -Text $Text -Tag $Tag -Desc $Desc -Contains:$Contains } catch { $n = $null }
         if ($n) { return $n }
         Start-Sleep -Milliseconds 300
     } while ((Get-Date) -lt $deadline)

@@ -9,6 +9,7 @@ import com.adone.app.core.database.entity.Recording
 import com.adone.app.core.di.AppContainer
 import com.adone.app.core.files.FileStore
 import com.adone.app.core.util.Dates
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.recorder.domain.RecFormat
 import com.adone.app.feature.recorder.domain.RecMath
 import com.adone.app.feature.recorder.domain.RecNames
@@ -53,7 +54,9 @@ class RecorderRepository(
         val file = fileOf(rec) ?: return@withContext false
         try {
             context.contentResolver.openOutputStream(target)?.use { out -> file.inputStream().use { it.copyTo(out) } } != null
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
             false
         }
     }
@@ -68,12 +71,15 @@ class RecorderRepository(
         val live = dao.liveFileNames().toSet()
         var adopted = 0
         files.dir(FileStore.Area.RECORDINGS).listFiles()?.filter { it.isFile && it.name !in live }?.forEach { f ->
-            val row = when (f.extension.lowercase()) {
-                "wav" -> repairWav(f)
-                "m4a" -> readAac(f)
-                else -> null
+            // Each file on its own: one that the media stack chokes on must not stop the others from being recovered.
+            safelyOrNull {
+                val row = when (f.extension.lowercase()) {
+                    "wav" -> repairWav(f)
+                    "m4a" -> readAac(f)
+                    else -> null
+                }
+                if (row == null) f.delete() else { dao.save(row); adopted++ }
             }
-            if (row == null) f.delete() else { dao.save(row); adopted++ }
         }
         adopted
     }
@@ -95,7 +101,7 @@ class RecorderRepository(
                 durationMs = RecMath.pcmDurationMs(data, info.sampleRate, info.channels, info.bitsPerSample), sizeBytes = f.length(),
             )
         }
-    } catch (e: Exception) {
+    } catch (e: Throwable) { // a header with zero channels or bits divides by zero; anything else is equally "not a WAV"
         null
     }
 
@@ -114,7 +120,7 @@ class RecorderRepository(
                 extractor.release()
             }
             Recording(title = title(f), fileName = f.name, format = RecFormat.AAC, sampleRate = rate, channels = channels, durationMs = duration, sizeBytes = f.length())
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             null
         } finally {
             runCatching { retriever.release() }

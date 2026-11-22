@@ -77,9 +77,8 @@ object ReceiptParser {
 
     fun parse(rows: List<String>, today: Long): ParsedReceipt = try {
         doParse(rows, today)
-    } catch (e: Exception) {
-        ParsedReceipt.EMPTY
-    } catch (e: StackOverflowError) {
+    } catch (e: Throwable) {
+        // Throwable keeps the "never throws" promise for Errors too (regex backtracking overflow, no memory).
         ParsedReceipt.EMPTY
     }
 

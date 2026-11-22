@@ -50,7 +50,7 @@ object UpiQr {
                 if (link == null) UpiParseResult.Error(describeNonUpi(text)) else parseLink(link)
             }
         }
-    } catch (e: Exception) {
+    } catch (e: Throwable) { // QR content is whatever someone printed: no failure reading it may escape
         UpiParseResult.Error("$NOT_UPI.")
     }
 

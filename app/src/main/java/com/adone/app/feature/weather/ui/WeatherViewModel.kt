@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.WeatherLocation
 import com.adone.app.core.ui.stateInVm
 import com.adone.app.core.util.Validate
+import com.adone.app.core.util.safely
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.weather.data.WeatherError
 import com.adone.app.feature.weather.data.WeatherRepository
 import com.adone.app.feature.weather.data.WeatherResult
@@ -72,7 +74,7 @@ class WeatherViewModel(private val repo: WeatherRepository) : ViewModel() {
         loadJob?.cancel()
         local.update { it.copy(shown = place, forecast = null, error = null, errorDetail = null, results = null, searchError = null, refreshing = true) }
         loadJob = viewModelScope.launch {
-            repo.cached(place.latitude, place.longitude)?.let { cached -> local.update { it.copy(forecast = cached) } }
+            safelyOrNull { repo.cached(place.latitude, place.longitude) }?.let { cached -> local.update { it.copy(forecast = cached) } }
             load(place)
         }
     }
@@ -86,7 +88,8 @@ class WeatherViewModel(private val repo: WeatherRepository) : ViewModel() {
     }
 
     private suspend fun load(place: ShownPlace) {
-        when (val result = repo.fetch(place.latitude, place.longitude)) {
+        // Whatever the network or the answer does, "refreshing" ends: an unexpected failure is shown as a service problem.
+        when (val result = safely { repo.fetch(place.latitude, place.longitude) }.valueOrNull() ?: WeatherResult.Failed(WeatherError.SERVICE)) {
             is WeatherResult.Ok -> local.update { it.copy(forecast = result.value, refreshing = false, error = null, errorDetail = null) }
             is WeatherResult.Failed -> local.update { it.copy(refreshing = false, error = result.error, errorDetail = result.detail) }
         }
@@ -101,7 +104,7 @@ class WeatherViewModel(private val repo: WeatherRepository) : ViewModel() {
         if (local.value.searching) return
         local.update { it.copy(searching = true, searchError = null, results = null) }
         viewModelScope.launch {
-            when (val result = repo.search(q)) {
+            when (val result = safely { repo.search(q) }.valueOrNull() ?: WeatherResult.Failed(WeatherError.SERVICE)) {
                 is WeatherResult.Ok -> local.update { it.copy(searching = false, results = result.value) }
                 is WeatherResult.Failed -> local.update { it.copy(searching = false, searchError = result.detail ?: result.error.message) }
             }
@@ -117,7 +120,7 @@ class WeatherViewModel(private val repo: WeatherRepository) : ViewModel() {
         if (local.value.locating) return
         local.update { it.copy(locating = true, locationNote = null) }
         viewModelScope.launch {
-            val fix = repo.currentLocation()
+            val fix = safelyOrNull { repo.currentLocation() }
             if (fix == null) {
                 local.update { it.copy(locating = false, locationNote = "Your location could not be found. Turn on location, or search for a place by name.") }
             } else {

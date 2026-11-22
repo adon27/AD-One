@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.DocumentFile
 import com.adone.app.core.ui.stateInVm
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.imagetools.data.ImageOp
 import com.adone.app.feature.imagetools.data.ImageOutput
 import com.adone.app.feature.imagetools.data.ImageSource
@@ -138,6 +139,12 @@ class ImageToolsViewModel(private val repo: ImageToolsRepository) : ViewModel() 
                 val meta = if (tool == ImageTool.METADATA) repo.readMetadata(source.file) else null
                 edit = edit?.takeIf { it.source === source }?.copy(before = before, meta = meta)
                 recompute(delayMs = 0)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // A corrupt or enormous picture fails here, not in the app: drop the half-open tool and say so.
+                closeEdit()
+                notice = e.userMessage("This picture could not be opened")
             } finally {
                 busy = null
             }
@@ -262,8 +269,10 @@ class ImageToolsViewModel(private val repo: ImageToolsRepository) : ViewModel() 
                 throw ex
             } catch (ex: ImageToolException) {
                 edit = edit?.takeIf { it.source === e.source }?.copy(working = false, error = ex.message) ?: edit
-            } catch (ex: Exception) {
-                edit = edit?.takeIf { it.source === e.source }?.copy(working = false, error = "The picture could not be processed.") ?: edit
+            } catch (ex: Throwable) {
+                // Throwable: OutOfMemoryError from a huge picture must end "working", not the app.
+                output?.let { o -> if (edit?.output !== o) CoroutineScope(Dispatchers.IO).launch { o.file.delete() } }
+                edit = edit?.takeIf { it.source === e.source }?.copy(working = false, error = ex.userMessage("The picture could not be processed.")) ?: edit
             }
         }
     }
@@ -304,6 +313,10 @@ class ImageToolsViewModel(private val repo: ImageToolsRepository) : ViewModel() 
                 notice = "Saved to Saved images"
             } catch (ex: ImageToolException) {
                 notice = ex.message
+            } catch (ex: CancellationException) {
+                throw ex
+            } catch (ex: Throwable) {
+                notice = ex.userMessage("The picture could not be saved.")
             }
         }
     }
@@ -395,8 +408,8 @@ class ImageToolsViewModel(private val repo: ImageToolsRepository) : ViewModel() 
                 notice = if (rows.size == 1) "1 picture saved" else "${rows.size} pictures saved"
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
-                batch = batch?.copy(error = "The pictures could not be processed. Storage may be full.")
+            } catch (e: Throwable) {
+                batch = batch?.copy(error = e.userMessage("The pictures could not be processed. Storage may be full."))
             } finally {
                 busy = null
             }

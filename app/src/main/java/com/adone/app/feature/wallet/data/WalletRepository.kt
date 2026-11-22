@@ -115,7 +115,7 @@ class WalletRepository(
         val target = files.newFile(FileStore.Area.WALLET, "bin")
         try {
             CardImage(target.name, EncryptedFiles.write(target, jpeg))
-        } catch (e: Exception) {
+        } catch (e: Throwable) { // Errors too: a half-written encrypted file must not stay behind
             target.delete()
             throw e
         }
@@ -125,7 +125,7 @@ class WalletRepository(
     suspend fun readImage(image: CardImage): ByteArray? = withContext(Dispatchers.IO) {
         try {
             EncryptedFiles.read(files.file(FileStore.Area.WALLET, image.file), image.key)
-        } catch (e: Exception) {
+        } catch (e: Throwable) { // nothing in here suspends; a damaged or oversized file reads as "missing"
             null
         }
     }
@@ -147,9 +147,7 @@ class WalletRepository(
         try {
             val bitmap = Images.loadUpright(captured, IMAGE_SIDE) ?: return@withContext null
             try { toJpeg(bitmap) } finally { bitmap.recycle() }
-        } catch (e: Exception) {
-            null
-        } catch (e: OutOfMemoryError) {
+        } catch (e: Throwable) { // nothing in here suspends, so there is no cancellation to pass on
             null
         } finally {
             captured.delete()
@@ -187,9 +185,7 @@ class WalletRepository(
             val upright = if (degrees == 0f) decoded else Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, Matrix().apply { postRotate(degrees) }, true)
             if (upright !== decoded) decoded.recycle()
             try { toJpeg(upright) } finally { upright.recycle() }
-        } catch (e: Exception) {
-            null
-        } catch (e: OutOfMemoryError) {
+        } catch (e: Throwable) { // corrupt, crafted or too large for this phone: all "could not be read"
             null
         }
     }
@@ -214,14 +210,14 @@ class WalletRepository(
     suspend fun shareIntent(image: CardImage, displayName: String): Intent? = withContext(Dispatchers.IO) {
         val plain = try {
             EncryptedFiles.read(files.file(FileStore.Area.WALLET, image.file), image.key)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             return@withContext null
         }
         val temp = File(files.dir(FileStore.Area.TEMP), "wallet-share-" + UUID.randomUUID() + ".jpg")
         try {
             temp.writeBytes(plain)
             files.shareIntent(temp, displayName, "image/jpeg")
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             null
         } finally {
             temp.delete()

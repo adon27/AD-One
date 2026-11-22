@@ -1,5 +1,7 @@
 package com.adone.app.feature.vault.domain
 
+import com.adone.app.core.util.JsonGuard
+import com.adone.app.core.util.userMessage
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -54,7 +56,24 @@ object VaultImport {
     // ───────────────────────── entry points ─────────────────────────
 
     /** Detects the format from the content: Bitwarden JSON, or a CSV in one of the known layouts. */
-    fun parse(text: String): ImportParse {
+    fun parse(text: String): ImportParse = try {
+        val parsed = parseUnguarded(text)
+        // One Keystore operation and one row per item: a file beyond this is not a password export.
+        if (parsed is ImportParse.Parsed && parsed.batch.items.size > MAX_ITEMS) {
+            ImportParse.Unrecognised("This file has more than $MAX_ITEMS items, which is more than AD ONE can import at once. Split it into smaller files.")
+        } else if (parsed is ImportParse.NeedsMapping && parsed.rows.size > MAX_ITEMS + 1) {
+            ImportParse.Unrecognised("This file has more than $MAX_ITEMS rows, which is more than AD ONE can import at once. Split it into smaller files.")
+        } else {
+            parsed
+        }
+    } catch (e: Throwable) {
+        // A hostile file must fail the import, not the app (P2SEC-04): StackOverflowError and OutOfMemoryError are Errors.
+        ImportParse.Unrecognised(e.userMessage("The file could not be read. It may be damaged."))
+    }
+
+    const val MAX_ITEMS = 20_000
+
+    private fun parseUnguarded(text: String): ImportParse {
         val t = text.removePrefix("﻿").trimStart()
         if (t.isEmpty()) return ImportParse.Unrecognised("The file is empty.")
         if (t.startsWith("{")) return parseBitwardenJson(t)
@@ -138,6 +157,8 @@ object VaultImport {
     }
 
     fun parseBitwardenJson(text: String): ImportParse {
+        // org.json recurses once per bracket: refuse absurd nesting before it can overflow the stack.
+        if (JsonGuard.tooDeep(text)) return ImportParse.Unrecognised("This JSON file is nested too deeply to be a Bitwarden export. It may be damaged.")
         val root = try {
             JSONObject(text)
         } catch (e: JSONException) {

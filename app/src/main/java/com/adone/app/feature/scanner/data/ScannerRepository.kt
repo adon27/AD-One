@@ -14,6 +14,7 @@ import com.adone.app.core.database.entity.DocumentFile
 import com.adone.app.core.di.AppContainer
 import com.adone.app.core.files.FileStore
 import com.adone.app.core.ocr.TextReader
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.scanner.domain.EdgeDetector
 import com.adone.app.feature.scanner.domain.Enhance
 import com.adone.app.feature.scanner.domain.PageSize
@@ -95,8 +96,8 @@ class ScannerRepository(
     /** Copies a picked image into the temporary folder. Null when it cannot be read as an image. */
     suspend fun importImage(uri: Uri): File? = withContext(Dispatchers.IO) {
         val target = newTemp()
-        if (!Images.copyUriTo(context, uri, target)) return@withContext null
-        val probe = Images.loadUpright(target, 64)
+        // Throwable: a crafted picture fails the probe with OutOfMemoryError, which no `catch (Exception)` sees (P2SEC-05).
+        val probe = safelyOrNull { if (Images.copyUriTo(context, uri, target)) Images.loadUpright(target, 64) else null }
         if (probe == null) { target.delete(); null } else { probe.recycle(); target }
     }
 
@@ -106,24 +107,27 @@ class ScannerRepository(
 
     /** Finds the page corners (fractions of the photo). Null when nothing page-like is visible. */
     suspend fun detectCorners(source: File): Quad? = withContext(Dispatchers.Default) {
-        val loaded = Images.loadUpright(source, 300) ?: return@withContext null
-        try {
-            val f = 200f / maxOf(loaded.width, loaded.height)
-            val w = maxOf(8, (loaded.width * f).toInt())
-            val h = maxOf(8, (loaded.height * f).toInt())
-            val small = Bitmap.createScaledBitmap(loaded, w, h, true)
-            val px = IntArray(w * h)
-            small.getPixels(px, 0, w, 0, 0, w, h)
-            if (small !== loaded) small.recycle()
-            EdgeDetector.detect(EdgeDetector.toGray(px), w, h)?.scaled(1.0 / w, 1.0 / h)?.clamped(1.0, 1.0)?.takeIf { it.isConvex() }
-        } finally {
-            loaded.recycle()
+        // Any failure (unreadable photo, no memory, a degenerate size) means "no page found": the user sets the corners by hand.
+        safelyOrNull {
+            val loaded = Images.loadUpright(source, 300) ?: return@safelyOrNull null
+            try {
+                val f = 200f / maxOf(loaded.width, loaded.height)
+                val w = maxOf(8, (loaded.width * f).toInt())
+                val h = maxOf(8, (loaded.height * f).toInt())
+                val small = Bitmap.createScaledBitmap(loaded, w, h, true)
+                val px = IntArray(w * h)
+                small.getPixels(px, 0, w, 0, 0, w, h)
+                if (small !== loaded) small.recycle()
+                EdgeDetector.detect(EdgeDetector.toGray(px), w, h)?.scaled(1.0 / w, 1.0 / h)?.clamped(1.0, 1.0)?.takeIf { it.isConvex() }
+            } finally {
+                loaded.recycle()
+            }
         }
     }
 
     /** The photo itself at reduced size, for the corner editor. */
     suspend fun loadPhoto(source: File, maxSide: Int = 700): Bitmap? = withContext(Dispatchers.IO) {
-        try { Images.loadUpright(source, maxSide) } catch (e: OutOfMemoryError) { null }
+        safelyOrNull { Images.loadUpright(source, maxSide) }
     }
 
     /** Straightened and enhanced page at reduced size: the live preview and the page thumbnails. */
@@ -131,8 +135,10 @@ class ScannerRepository(
         val job = currentCoroutineContext()[Job]
         try {
             render(page, loadSide = maxOf(300, maxSide * 2 / 3), outSide = maxSide) { job?.isActive == false }
-        } catch (e: OutOfMemoryError) {
-            null
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            null // a preview that cannot be made is simply not shown
         }
     }
 
@@ -269,7 +275,9 @@ class ScannerRepository(
     suspend fun export(doc: DocumentFile, target: Uri): Boolean = withContext(Dispatchers.IO) {
         try {
             context.contentResolver.openOutputStream(target)?.use { out -> fileOf(doc).inputStream().use { it.copyTo(out) } } != null
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
             false
         }
     }
@@ -278,11 +286,11 @@ class ScannerRepository(
 
     /** Opens a saved PDF for page-by-page viewing. Null when the file is missing or unreadable. */
     suspend fun openPdf(doc: DocumentFile): PdfPages? = withContext(Dispatchers.IO) {
-        try { PdfPages(fileOf(doc)) } catch (e: Exception) { null }
+        safelyOrNull { PdfPages(fileOf(doc)) }
     }
 
     suspend fun loadImage(doc: DocumentFile, maxSide: Int = 1600): Bitmap? = withContext(Dispatchers.IO) {
-        try { Images.loadUpright(fileOf(doc), maxSide) } catch (e: Exception) { null } catch (e: OutOfMemoryError) { null }
+        safelyOrNull { Images.loadUpright(fileOf(doc), maxSide) }
     }
 }
 
@@ -291,8 +299,8 @@ class PdfPages(file: File) {
     private val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
     private val renderer = try {
         PdfRenderer(descriptor)
-    } catch (e: Exception) {
-        descriptor.close()
+    } catch (e: Throwable) {
+        runCatching { descriptor.close() }
         throw e
     }
     private val mutex = Mutex()
@@ -309,13 +317,18 @@ class PdfPages(file: File) {
                     var h = (w.toLong() * page.height / maxOf(1, page.width)).toInt().coerceAtLeast(1)
                     if (h > 4096) { w = (w.toLong() * 4096 / h).toInt().coerceAtLeast(1); h = 4096 }
                     val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-                    bitmap.eraseColor(Color.WHITE)
-                    page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    try {
+                        bitmap.eraseColor(Color.WHITE)
+                        page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    } catch (e: Throwable) {
+                        bitmap.recycle() // a page the renderer rejects must not leak its bitmap
+                        throw e
+                    }
                     bitmap
                 }
-            } catch (e: Exception) {
-                null
-            } catch (e: OutOfMemoryError) {
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
                 null
             }
         }

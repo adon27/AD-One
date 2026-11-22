@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.VaultItem
 import com.adone.app.core.security.AuthRequiredException
 import com.adone.app.core.security.KeyInvalidatedException
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.vault.data.VaultRepository
 import com.adone.app.feature.vault.domain.CsvMapping
 import com.adone.app.feature.vault.domain.HealthInput
@@ -146,7 +147,7 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
                 } catch (e: KeyInvalidatedException) {
                     keyInvalidated.value = true
                     return@transformLatest
-                } catch (e: Exception) {
+                } catch (e: Throwable) {
                     null // wrong key (lock screen was removed and set again) or a corrupt row
                 }
                 if (payload == null) {
@@ -283,7 +284,7 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
                 authExpired("Unlock again to finish saving. Your entry has been kept.")
             } catch (e: KeyInvalidatedException) {
                 keyInvalidated.value = true
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 notice = "Could not save the item"
             } finally {
                 saving = false
@@ -310,7 +311,7 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
                 authExpired("The vault locked itself for your security. Unlock to continue.")
             } catch (e: KeyInvalidatedException) {
                 keyInvalidated.value = true
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 notice = "Could not save the item"
             }
         }
@@ -331,7 +332,7 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
                 notice = "Vault reset"
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 notice = "Could not reset the vault"
             }
         }
@@ -363,9 +364,15 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
         val m = csvMapping ?: return null
         repo.touch()
         m.mapping.problem()?.let { return it }
-        showPreview(VaultImport.genericCsv(m.rows, m.mapping))
-        csvMapping = null
-        return null
+        // Runs on the caller's thread over rows from a file: a failure here is reported, never thrown at the screen.
+        return try {
+            showPreview(VaultImport.genericCsv(m.rows, m.mapping))
+            csvMapping = null
+            null
+        } catch (e: Throwable) {
+            importPreview = null
+            e.userMessage("These columns could not be read. Check the file and try again.")
+        }
     }
 
     fun cancelImport() {
@@ -394,7 +401,7 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
                 authExpired("Unlock again to finish the import. Nothing was lost.")
             } catch (e: KeyInvalidatedException) {
                 keyInvalidated.value = true
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 notice = "Could not import the items"
             } finally {
                 busy = false
@@ -478,8 +485,9 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
                 block()
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
-                notice = "That did not work. Please try again."
+            } catch (e: Throwable) {
+                // Throwable, not Exception: a hostile file fails with StackOverflowError or OutOfMemoryError (P2SEC-04).
+                notice = e.userMessage("That did not work. Please try again.")
             } finally {
                 busy = false
             }

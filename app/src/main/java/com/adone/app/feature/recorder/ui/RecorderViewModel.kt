@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.Recording
 import com.adone.app.core.ui.stateInVm
 import com.adone.app.core.util.Validate
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.recorder.RecorderService
 import com.adone.app.feature.recorder.data.RecorderRepository
 import com.adone.app.feature.recorder.domain.RecNames
@@ -46,7 +47,8 @@ class RecorderViewModel(private val repo: RecorderRepository) : ViewModel() {
         viewModelScope.launch {
             // Adopt files left behind by a crash, but never while a recording is being written.
             if (!RecorderService.state.value.isActive) {
-                val n = repo.adoptOrphans()
+                // Recovery is a convenience: if it fails the library still opens, and it is tried again next time.
+                val n = safelyOrNull { repo.adoptOrphans() } ?: 0
                 if (n > 0) _message.value = if (n == 1) "Recovered 1 unfinished recording." else "Recovered $n unfinished recordings."
             }
         }
@@ -70,15 +72,15 @@ class RecorderViewModel(private val repo: RecorderRepository) : ViewModel() {
     /** Prepares the share copy off the main thread, then hands the chooser intent to [launch]. */
     fun share(rec: Recording, launch: (Intent) -> Unit) = viewModelScope.launch {
         _busy.value = true
-        val intent = repo.shareIntent(rec)
-        _busy.value = false
-        if (intent == null) _message.value = "The audio file is missing and cannot be shared." else launch(intent)
+        // "busy" is cleared in a finally: a failed copy must not leave the progress state on the screen for ever.
+        val intent = try { safelyOrNull { repo.shareIntent(rec) } } finally { _busy.value = false }
+        if (intent == null) _message.value = "The audio file is missing and cannot be shared."
+        else if (safelyOrNull { launch(intent) } == null) _message.value = "No app could be opened to share the recording."
     }
 
     fun export(rec: Recording, target: Uri) = viewModelScope.launch {
         _busy.value = true
-        val ok = repo.exportTo(rec, target)
-        _busy.value = false
+        val ok = try { safelyOrNull { repo.exportTo(rec, target) } ?: false } finally { _busy.value = false }
         _message.value = if (ok) "Exported \"${rec.title}\"." else "Export failed. The file could not be written."
     }
 }

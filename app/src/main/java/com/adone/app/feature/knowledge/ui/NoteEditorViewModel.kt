@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.Note
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.knowledge.data.KnowledgeRepository
 import com.adone.app.feature.knowledge.data.NoteFileIo
 import com.adone.app.feature.knowledge.domain.Markdown
@@ -162,9 +163,11 @@ class NoteEditorViewModel(private val repo: KnowledgeRepository, noteId: String?
 
     fun export(resolver: ContentResolver, uri: Uri, markdown: Boolean) = viewModelScope.launch {
         val s = _state.value
-        val title = NoteFiles.resolveTitle(s.title, s.content)
-        val text = if (markdown) NoteFiles.markdown(title, s.content) else NoteFiles.plainText(title, s.content)
-        val ok = NoteFileIo.write(resolver, uri, text)
+        val ok = safelyOrNull {
+            val title = NoteFiles.resolveTitle(s.title, s.content)
+            val text = if (markdown) NoteFiles.markdown(title, s.content) else NoteFiles.plainText(title, s.content)
+            NoteFileIo.write(resolver, uri, text)
+        } ?: false
         _state.update { it.copy(message = if (ok) "Note exported." else "Export failed. The file could not be written.") }
     }
 

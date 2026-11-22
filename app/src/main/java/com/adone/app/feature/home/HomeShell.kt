@@ -99,6 +99,7 @@ fun HomeShell(nav: NavHostController, tab: Int, onTab: (Int) -> Unit) {
 
 @Composable
 private fun ModulesScreen(nav: NavHostController) {
+    val pinContext = androidx.compose.ui.platform.LocalContext.current
     ScreenScaffold(title = "Modules") { padding ->
         LazyVerticalGrid(
             columns = GridCells.Adaptive(minSize = 156.dp),
@@ -108,7 +109,7 @@ private fun ModulesScreen(nav: NavHostController) {
             modifier = Modifier.fillMaxSize(),
         ) {
             items(MODULES, key = { it.route }) { m ->
-                AdCard(onClick = { nav.navigate(m.route) { launchSingleTop = true } }, modifier = Modifier.testTag("module_${m.route}")) {
+                AdCard(onClick = { nav.navigate(m.route) { launchSingleTop = true } }, onLongClick = { com.adone.app.core.shortcuts.Shortcuts.pin(pinContext, m.route) }, onLongClickLabel = "Add to home screen", modifier = Modifier.testTag("module_${m.route}")) {
                     Icon(m.icon, contentDescription = null, tint = AdColors.Blue, modifier = Modifier.size(28.dp))
                     Text(m.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(m.tagline, style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)

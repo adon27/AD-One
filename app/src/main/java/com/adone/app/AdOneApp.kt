@@ -1,11 +1,15 @@
 package com.adone.app
 
 import android.app.Application
+import android.content.Intent
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.adone.app.core.di.AppContainer
 import com.adone.app.core.reminders.Notifier
+import com.adone.app.core.resilience.CrashGuard
+import com.adone.app.core.resilience.DatabaseGuard
+import com.adone.app.core.resilience.SelfHeal
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -15,9 +19,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class AdOneApp : Application() {
-    lateinit var container: AppContainer
+    /** Null only when the app's storage could not be set up at all; the main screen then opens in safe mode. */
+    var containerOrNull: AppContainer? = null
         private set
+    val container: AppContainer get() = containerOrNull ?: error("AD ONE storage is not available")
 
+    // A failure in one background job never cancels the others (SupervisorJob) and never ends the process (CrashGuard).
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     /** Monotonic time (elapsedRealtime) the app last went to the background; 0 while in the foreground. Drives the app lock. */
@@ -25,24 +32,63 @@ class AdOneApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        container = AppContainer(this)
-        Notifier.createChannels(this)
+        // First thing: from here on an exception in AD ONE's own code is handled instead of ending the app.
+        CrashGuard.install(this) {
+            Intent(this, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+        }
+        val safeMode = CrashGuard.isSafeMode(this)
+
+        // Check the records file before anything opens it; a damaged file is replaced by the newest good safety copy.
+        val fileReport = if (safeMode) null else DatabaseGuard.checkBeforeOpen(this)
+        when (fileReport?.outcome) {
+            DatabaseGuard.Outcome.RESTORED_FROM_COPY ->
+                CrashGuard.post("Your records file was damaged, so AD ONE put back its safety copy from ${SelfHeal.stamp(fileReport.restoredFrom ?: 0)}.")
+            DatabaseGuard.Outcome.DAMAGED_NO_COPY ->
+                CrashGuard.post("Your records file was damaged and there was no safety copy yet. AD ONE started empty and kept the old file aside. Restore your latest backup in Settings.")
+            else -> Unit
+        }
+
+        try {
+            containerOrNull = AppContainer(this)
+        } catch (t: Throwable) {
+            CrashGuard.record(this, t, "start", "Storage could not be set up: opened in safe mode")
+            CrashGuard.enterSafeMode(this, "AD ONE could not set up its storage.")
+        }
+        runCatching { Notifier.createChannels(this) }.onFailure { CrashGuard.record(this, it, "start", "Notification channels not created") }
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStop(owner: LifecycleOwner) {
                 backgroundedAt.value = android.os.SystemClock.elapsedRealtime()
                 // The vault never stays open while the app is not visible.
-                container.vaultSession.lock()
+                containerOrNull?.vaultSession?.lock()
             }
         })
 
+        // Long-press shortcuts on the app icon.
+        appScope.launch { com.adone.app.core.shortcuts.Shortcuts.publish(this@AdOneApp) }
+
+        val c = containerOrNull ?: return
+        if (safeMode) return // only the safe-mode screen runs; alarms already set keep firing
+
+        // Start-up self-check and repair. Each step is isolated; see SelfHeal.
         appScope.launch {
-            container.settings.deviceId()
-            // Photos left in the temp area by a process that died mid-capture are never needed again.
-            runCatching { container.fileStore.clearTemp(); container.fileStore.clearShare() }
-            // Alarms are derived state: rebuild them on every cold start (covers force-stop and updates).
-            container.reminderCenter.rescheduleAll()
-            container.workScheduler.ensureScheduled()
+            val report = SelfHeal.run(
+                this@AdOneApp, c.db, fileReport,
+                extra = listOf(
+                    "Settings" to { c.settings.deviceId(); "Readable" },
+                    // Photos left in the temp area by a process that died mid-capture are never needed again.
+                    "Temporary files" to { c.fileStore.clearTemp(); c.fileStore.clearShare(); "Cleared" },
+                    // Alarms are derived state: rebuild them on every cold start (covers force-stop and updates).
+                    "Reminders" to { c.reminderCenter.rescheduleAll(); "Alarms rebuilt from your records" },
+                    "Scheduled jobs" to { c.workScheduler.ensureScheduled(); "In place" },
+                ),
+            )
+            if (report.steps.any { it.name == "Database opens" && !it.ok }) {
+                // Without the database no screen can work: stop here rather than fail screen by screen.
+                CrashGuard.enterSafeMode(this@AdOneApp, "AD ONE could not open its records file.")
+                if (ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)) CrashGuard.restartProcess()
+            }
         }
 
         // Show an active voice recording on the dashboard. Sampled, because the recorder updates 10 times a second.

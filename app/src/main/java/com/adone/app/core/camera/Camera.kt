@@ -276,7 +276,14 @@ fun CameraCaptureView(outputDir: File, modifier: Modifier = Modifier, onCaptured
 /** Image loading helpers shared by the scanner, receipts, wallet and image tools. */
 object Images {
     /** Decodes [file] scaled down so its longest side is at most [maxSide], with EXIF rotation applied. */
-    fun loadUpright(file: File, maxSide: Int = 2400): Bitmap? {
+    fun loadUpright(file: File, maxSide: Int = 2400): Bitmap? = try {
+        loadUprightUnsafe(file, maxSide)
+    } catch (t: Throwable) {
+        // A corrupt or enormous picture (out of memory included) is "cannot be opened", never a crash.
+        null
+    }
+
+    private fun loadUprightUnsafe(file: File, maxSide: Int): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.path, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
@@ -311,7 +318,7 @@ object Images {
             }
             true
         } ?: false
-    } catch (e: Exception) {
+    } catch (t: Throwable) {
         target.delete()
         false
     }

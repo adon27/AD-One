@@ -10,12 +10,17 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-private fun BroadcastReceiver.async(block: suspend () -> Unit) {
+private fun BroadcastReceiver.async(context: Context, block: suspend () -> Unit) {
     val pending = goAsync()
     CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
         try {
             // A receiver has roughly 10 s; never hold the broadcast longer than that.
             withTimeoutOrNull(9_000) { block() }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            // A reminder that cannot be handled right now must not take the process down; alarms are rebuilt on the next start.
+            runCatching { com.adone.app.core.resilience.CrashGuard.record(context, t, "reminders", "Contained in a reminder event") }
         } finally {
             pending.finish()
         }
@@ -30,11 +35,11 @@ class AlarmReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
         val id = intent.getStringExtra(Notifier.EXTRA_REMINDER_ID) ?: return
-        val center = (context.applicationContext as AdOneApp).container.reminderCenter
+        val center = (context.applicationContext as? AdOneApp)?.containerOrNull?.reminderCenter ?: return
         when (intent.action) {
-            ACTION_FIRE -> async { center.onAlarm(id) }
-            Notifier.ACTION_SNOOZE -> async { center.snooze(id) }
-            Notifier.ACTION_DONE -> async { center.setDone(id, true) }
+            ACTION_FIRE -> async(context) { center.onAlarm(id) }
+            Notifier.ACTION_SNOOZE -> async(context) { center.snooze(id) }
+            Notifier.ACTION_DONE -> async(context) { center.setDone(id, true) }
         }
     }
 }
@@ -47,10 +52,10 @@ class BootReceiver : BroadcastReceiver() {
             Intent.ACTION_MY_PACKAGE_REPLACED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED -> {
-                val app = context.applicationContext as AdOneApp
-                async {
-                    app.container.reminderCenter.rescheduleAll()
-                    app.container.workScheduler.ensureScheduled()
+                val c = (context.applicationContext as? AdOneApp)?.containerOrNull ?: return
+                async(context) {
+                    c.reminderCenter.rescheduleAll()
+                    c.workScheduler.ensureScheduled()
                 }
             }
         }

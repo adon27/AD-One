@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.SavedPlace
 import com.adone.app.core.ui.stateInVm
 import com.adone.app.core.util.Validate
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.places.data.PlacesRepository
 import com.adone.app.feature.places.domain.Geo
 import com.adone.app.feature.places.domain.LatLng
@@ -103,7 +104,8 @@ class PlacesViewModel(private val repo: PlacesRepository) : ViewModel() {
         if (local.value.locating) return
         local.update { it.copy(locating = true, locationNote = null, found = null) }
         viewModelScope.launch {
-            val fix = repo.currentLocation()
+            // A location service that misbehaves counts as "not found"; "locating" must always end.
+            val fix = safelyOrNull { repo.currentLocation() }
             local.update {
                 if (fix == null) it.copy(locating = false, locationNote = "Your location could not be found. Turn on location and try again, or enter the place by hand.")
                 else it.copy(

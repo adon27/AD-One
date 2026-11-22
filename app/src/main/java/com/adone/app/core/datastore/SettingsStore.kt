@@ -10,11 +10,20 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.util.UUID
 
-private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "adone_settings")
+// A settings file that can no longer be read (power loss mid-write, storage fault) is replaced by defaults
+// instead of failing every screen that reads a setting. Records are not in this file.
+private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "adone_settings",
+    corruptionHandler = androidx.datastore.core.handlers.ReplaceFileCorruptionHandler {
+        com.adone.app.core.resilience.CrashGuard.post("AD ONE's settings file was unreadable and was reset to defaults. Your records are not affected; check Settings (app lock, sync, automatic backup).")
+        androidx.datastore.preferences.core.emptyPreferences()
+    },
+)
 
 /** Immutable snapshot of every user setting. Secrets here are Keystore-encrypted strings, never plaintext. */
 data class Settings(
@@ -77,7 +86,10 @@ class SettingsStore(private val context: Context) {
         val lastBackupStatus = stringPreferencesKey("last_backup_status")
     }
 
-    val settings: Flow<Settings> = context.dataStore.data.map { p ->
+    val settings: Flow<Settings> = context.dataStore.data
+        // A read error (storage briefly unavailable) falls back to defaults for that read instead of failing the screen.
+        .catch { e -> if (e is java.io.IOException) emit(androidx.datastore.preferences.core.emptyPreferences()) else throw e }
+        .map { p ->
         val d = Settings()
         Settings(
             currencySymbol = p[K.currency] ?: d.currencySymbol,

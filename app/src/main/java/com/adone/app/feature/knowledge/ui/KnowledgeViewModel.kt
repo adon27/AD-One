@@ -8,6 +8,7 @@ import com.adone.app.core.database.entity.Note
 import com.adone.app.core.ui.stateInVm
 import com.adone.app.core.util.Dates
 import com.adone.app.core.util.Validate
+import com.adone.app.core.util.safely
 import com.adone.app.feature.knowledge.data.KnowledgeRepository
 import com.adone.app.feature.knowledge.domain.DeckSummary
 import com.adone.app.feature.knowledge.domain.Grade
@@ -101,22 +102,26 @@ class KnowledgeViewModel(private val repo: KnowledgeRepository) : ViewModel() {
 
     /** Imports a .md / .txt file picked by the user as a new note. */
     fun importNote(resolver: android.content.ContentResolver, uri: android.net.Uri) = viewModelScope.launch {
-        when (val result = NoteFileIo.read(resolver, uri)) {
-            is NoteFileIo.ReadResult.Failed -> _message.value = result.reason
-            is NoteFileIo.ReadResult.Ok -> {
-                if (!NoteFiles.isImportable(result.file.fileName)) {
-                    _message.value = "Only .md and .txt files can be imported."
-                    return@launch
+        // The file is whatever the user picked: reading, splitting and saving it may fail, but only with a message.
+        safely("The file could not be imported.") {
+            when (val result = NoteFileIo.read(resolver, uri)) {
+                is NoteFileIo.ReadResult.Failed -> _message.value = result.reason
+                is NoteFileIo.ReadResult.Ok -> {
+                    if (!NoteFiles.isImportable(result.file.fileName)) {
+                        _message.value = "Only .md and .txt files can be imported."
+                        return@safely
+                    }
+                    val imported = NoteFiles.fromFile(result.file.fileName, result.file.text)
+                    if (imported.content.isBlank() && imported.title.isBlank()) {
+                        _message.value = "The file is empty."
+                        return@safely
+                    }
+                    repo.saveNote(Note(title = imported.title, content = imported.content))
+                    _message.value = "Imported \"${imported.title}\"" + if (imported.truncated) " (cut to ${NoteFiles.MAX_CONTENT} characters)." else "."
                 }
-                val imported = NoteFiles.fromFile(result.file.fileName, result.file.text)
-                if (imported.content.isBlank() && imported.title.isBlank()) {
-                    _message.value = "The file is empty."
-                    return@launch
-                }
-                repo.saveNote(Note(title = imported.title, content = imported.content))
-                _message.value = "Imported \"${imported.title}\"" + if (imported.truncated) " (cut to ${NoteFiles.MAX_CONTENT} characters)." else "."
             }
-        }
+            Unit
+        }.messageOrNull()?.let { _message.value = it }
     }
 
     // ── Learning ──

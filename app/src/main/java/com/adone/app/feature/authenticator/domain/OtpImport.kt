@@ -1,5 +1,7 @@
 package com.adone.app.feature.authenticator.domain
 
+import com.adone.app.core.util.JsonGuard
+import com.adone.app.core.util.userMessage
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -26,10 +28,27 @@ object OtpImport {
             "Export it unencrypted from the other app, import it here, then delete the file."
 
     /** Detects the format of a text file and reads it. */
-    fun parseFile(text: String): OtpFileParse {
+    fun parseFile(text: String): OtpFileParse = try {
+        val parsed = parseFileUnguarded(text)
+        // Every account costs a Keystore operation and a row in the list: a file beyond this is not an authenticator backup.
+        if (parsed is OtpFileParse.Parsed && parsed.batch.accounts.size > MAX_ACCOUNTS) {
+            OtpFileParse.Unrecognised("This file has more than $MAX_ACCOUNTS accounts, which is more than AD ONE can import at once. Split it into smaller files.")
+        } else {
+            parsed
+        }
+    } catch (e: Throwable) {
+        // A hostile file must fail the import, not the app (P2SEC-04): StackOverflowError and OutOfMemoryError are Errors.
+        OtpFileParse.Unrecognised(e.userMessage("The file could not be read. It may be damaged."))
+    }
+
+    const val MAX_ACCOUNTS = 2_000
+
+    private fun parseFileUnguarded(text: String): OtpFileParse {
         val t = text.removePrefix("﻿").trim()
         if (t.isEmpty()) return OtpFileParse.Unrecognised("The file is empty.")
         if (t.startsWith("{")) {
+            // org.json recurses once per bracket: refuse absurd nesting before it can overflow the stack.
+            if (JsonGuard.tooDeep(t)) return OtpFileParse.Unrecognised("This JSON file is nested too deeply to be an authenticator backup. It may be damaged.")
             val o = try {
                 JSONObject(t)
             } catch (e: JSONException) {
@@ -169,7 +188,14 @@ object OtpImport {
     }
 
     /** Reads the text of one scanned QR code (a single account or a Google Authenticator export). */
-    fun parseQr(text: String): QrParse = when {
+    fun parseQr(text: String): QrParse = try {
+        parseQrUnguarded(text)
+    } catch (e: Throwable) {
+        // QR content is whatever someone printed: any failure reading it is "not a setup code", never a crash.
+        QrParse.Problem(e.userMessage("This QR code could not be read as a two-factor setup code"))
+    }
+
+    private fun parseQrUnguarded(text: String): QrParse = when {
         GoogleMigration.isMigrationUri(text) -> when (val m = GoogleMigration.parse(text)) {
             is MigrationParse.Ok -> QrParse.Migration(m.batch)
             is MigrationParse.Invalid -> QrParse.Problem(m.message)

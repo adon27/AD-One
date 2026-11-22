@@ -10,6 +10,7 @@ import com.adone.app.core.database.entity.Flashcard
 import com.adone.app.core.database.entity.LearningItem
 import com.adone.app.core.database.entity.Note
 import com.adone.app.core.di.AppContainer
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.knowledge.domain.CardSchedule
 import com.adone.app.feature.knowledge.domain.Grade
 import com.adone.app.feature.knowledge.domain.LearningRules
@@ -128,15 +129,19 @@ object NoteFileIo {
             // A text file has no NUL bytes; this keeps images and other binaries out.
             if (bytes.any { it == 0.toByte() }) return@withContext ReadResult.Failed("\"$name\" is not a text file.")
             ReadResult.Ok(PickedText(name, String(bytes, Charsets.UTF_8)))
-        } catch (e: Exception) {
-            ReadResult.Failed("The file could not be read.")
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            ReadResult.Failed(e.userMessage("The file could not be read."))
         }
     }
 
     suspend fun write(resolver: ContentResolver, uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
         try {
             resolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } != null
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
             false
         }
     }

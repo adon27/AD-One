@@ -271,6 +271,20 @@ fun SettingsScreen(nav: NavHostController) {
                 }
             }
 
+            item { SectionHeader("Shortcuts") }
+            item {
+                AdCard(onClick = { nav.navigate(com.adone.app.core.shortcuts.SHORTCUTS_ROUTE) { launchSingleTop = true } }, modifier = Modifier.testTag("btn_shortcuts")) {
+                    Text("Home screen shortcuts", color = AdColors.Text)
+                    Text("Put any module or tool, or a widget with eight buttons, on your home screen.", color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            item { SectionHeader("Health") }
+            item {
+                AdCard(onClick = { nav.navigate(com.adone.app.core.resilience.DIAGNOSTICS_ROUTE) { launchSingleTop = true } }, modifier = Modifier.testTag("btn_diagnostics")) {
+                    Text("Health and diagnostics", color = AdColors.Text)
+                    Text("Self-check results, safety copies of your records, and problems AD ONE handled by itself.", color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall)
+                }
+            }
             item { SectionHeader("About") }
             item {
                 AdCard {

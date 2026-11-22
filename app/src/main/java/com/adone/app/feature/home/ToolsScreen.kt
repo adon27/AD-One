@@ -30,6 +30,7 @@ import com.adone.app.core.ui.TOOLS
 /** The Tools tab: every utility, grouped by what it is for. */
 @Composable
 fun ToolsScreen(nav: NavHostController) {
+    val pinContext = androidx.compose.ui.platform.LocalContext.current
     val groups = TOOLS.groupBy { it.group }
     ScreenScaffold(title = "Tools") { padding ->
         LazyColumn(
@@ -40,7 +41,7 @@ fun ToolsScreen(nav: NavHostController) {
             groups.forEach { (group, tools) ->
                 item(key = "header_$group") { SectionHeader(group) }
                 items(tools, key = { it.route }) { tool ->
-                    AdCard(onClick = { nav.navigate(tool.route) { launchSingleTop = true } }, modifier = Modifier.testTag("tool_${tool.route}")) {
+                    AdCard(onClick = { nav.navigate(tool.route) { launchSingleTop = true } }, onLongClick = { com.adone.app.core.shortcuts.Shortcuts.pin(pinContext, tool.route) }, onLongClickLabel = "Add to home screen", modifier = Modifier.testTag("tool_${tool.route}")) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(tool.icon, contentDescription = null, tint = AdColors.Blue, modifier = Modifier.size(28.dp))
                             Spacer(Modifier.width(16.dp))

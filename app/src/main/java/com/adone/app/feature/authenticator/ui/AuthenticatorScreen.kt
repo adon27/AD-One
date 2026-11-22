@@ -742,7 +742,8 @@ private fun ImportPreviewDialog(preview: ImportPreview, busy: Boolean, onImport:
                 (if (preview.skipped.isNotEmpty()) " · ${preview.skipped.size} cannot be imported" else ""),
             style = MaterialTheme.typography.bodyMedium, color = AdColors.TextDim,
         )
-        preview.candidates.forEach { c ->
+        // This column is not lazy: every row shown is composed at once, so a long import lists only its first rows (P2SEC-04).
+        preview.candidates.take(PREVIEW_ROWS).forEach { c ->
             Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(c.account.displayName.ifEmpty { "Unnamed account" }, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -756,6 +757,9 @@ private fun ImportPreviewDialog(preview: ImportPreview, busy: Boolean, onImport:
                 )
             }
         }
+        if (preview.candidates.size > PREVIEW_ROWS) {
+            Text("…and ${preview.candidates.size - PREVIEW_ROWS} more", style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim)
+        }
         if (preview.skipped.isNotEmpty()) {
             Text("Cannot be imported", style = MaterialTheme.typography.labelLarge, color = AdColors.Warn)
             preview.skipped.take(20).forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim) }
@@ -764,3 +768,6 @@ private fun ImportPreviewDialog(preview: ImportPreview, busy: Boolean, onImport:
         if (preview.candidates.isEmpty() && preview.skipped.isEmpty()) Text("Nothing to import was found.", color = AdColors.TextDim)
     }
 }
+
+/** Rows listed in the import preview; the counts above it always cover the whole file. */
+private const val PREVIEW_ROWS = 100

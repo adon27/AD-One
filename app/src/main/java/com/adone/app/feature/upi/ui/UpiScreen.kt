@@ -81,6 +81,8 @@ import com.adone.app.core.ui.money
 import com.adone.app.core.ui.tagsAsIds
 import com.adone.app.core.util.Dates
 import com.adone.app.core.util.Money
+import com.adone.app.core.util.safely
+import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.upi.data.UpiRepository
 import com.adone.app.feature.upi.domain.UpiFormErrors
 import com.adone.app.feature.upi.domain.UpiParseResult
@@ -166,7 +168,9 @@ fun UpiScreen(onBack: () -> Unit) {
         paying = false
         if (id != null) {
             val data = result.data
-            val response = data?.getStringExtra("response") ?: UpiResponse.fromExtras(
+            // The reply comes from whichever app handled the payment: reading its extras can throw (a bundle that
+            // does not unparcel), and that must count as "no answer", not crash the screen.
+            val response = runCatching { data?.getStringExtra("response") }.getOrNull() ?: UpiResponse.fromExtras(
                 listOf("Status", "txnId", "responseCode", "txnRef", "ApprovalRefNo").associateWith { k -> runCatching { data?.getStringExtra(k) }.getOrNull() }
             )
             vm.onResult(id, response)
@@ -179,19 +183,24 @@ fun UpiScreen(onBack: () -> Unit) {
         if (uri != null) {
             decoding = true
             scope.launch {
-                val text = withContext(Dispatchers.IO) {
-                    val temp = fileStore.newFile(FileStore.Area.TEMP, "img")
-                    try {
-                        if (!Images.copyUriTo(context, uri, temp)) return@withContext null
-                        val bitmap = Images.loadUpright(temp, 1600) ?: return@withContext null
-                        try { QrDecoder.decodeBitmap(bitmap) ?: "" } finally { bitmap.recycle() }
-                    } catch (e: Exception) {
-                        null
-                    } finally {
-                        temp.delete()
+                // Throwable (a crafted picture fails the decode with OutOfMemoryError, P2SEC-05), and "decoding" is
+                // cleared in a finally so the screen cannot stay stuck on the progress state.
+                val text = try {
+                    withContext(Dispatchers.IO) {
+                        safelyOrNull {
+                            val temp = fileStore.newFile(FileStore.Area.TEMP, "img")
+                            try {
+                                if (!Images.copyUriTo(context, uri, temp)) return@safelyOrNull null
+                                val bitmap = Images.loadUpright(temp, 1600) ?: return@safelyOrNull null
+                                try { QrDecoder.decodeBitmap(bitmap) ?: "" } finally { bitmap.recycle() }
+                            } finally {
+                                temp.delete()
+                            }
+                        }
                     }
+                } finally {
+                    decoding = false
                 }
-                decoding = false
                 when {
                     text == null -> message = "That picture could not be opened."
                     text.isEmpty() -> message = "No QR code was found in that picture."
@@ -207,7 +216,10 @@ fun UpiScreen(onBack: () -> Unit) {
         if (!hasUpiApp(context)) { noApp = true; return }
         paying = true
         scope.launch {
-            val prepared = vm.prepare(dVpa, dName, dAmount, dNote, dMc, dAccountId.ifEmpty { null }, dCategoryId.ifEmpty { null })
+            // If the payment cannot even be prepared, "paying" must not stay set: the Pay button would be dead.
+            val prepared = safely("The payment could not be prepared. Please try again.") {
+                vm.prepare(dVpa, dName, dAmount, dNote, dMc, dAccountId.ifEmpty { null }, dCategoryId.ifEmpty { null })
+            }.let { r -> r.messageOrNull()?.let { message = it }; r.valueOrNull() }
             if (prepared == null) { paying = false; return@launch }
             pendingId = prepared.payment.id
             try {
@@ -217,7 +229,10 @@ fun UpiScreen(onBack: () -> Unit) {
                 paying = false
                 vm.markNotPaid(prepared.payment.id)
                 noApp = true
-            } catch (e: SecurityException) {
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // SecurityException, or anything else the launch throws: nothing was handed to a UPI app, so it is not paid.
                 pendingId = null
                 paying = false
                 vm.markNotPaid(prepared.payment.id)

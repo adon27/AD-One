@@ -35,10 +35,23 @@ object Markdown {
     private val QUOTE = Regex("""^>\s?(.*)$""")
     private val RULE = Regex("""^\s*(-{3,}|\*{3,}|_{3,})\s*$""")
     private val LINK = Regex("""^\[([^\]\n]{1,300})]\(([^)\s]{1,2000})\)""")
+    /** Longest text [LINK] can match: "[" + 300 + "](" + 2000 + ")". */
+    private const val MAX_LINK_SPAN = 2304
 
     private fun depth(indent: String): Int = (indent.sumOf { if (it == '\t') 2 else 1 } / 2).coerceIn(0, 3)
 
-    fun parse(source: String): List<MdBlock> {
+    /**
+     * Never throws: this runs while the preview is being drawn, where a failure would take the screen down.
+     * Text the rules cannot digest (Android's regex engine reports a pattern that backtracks too far on a very
+     * long line as StackOverflowError) is shown as it was typed.
+     */
+    fun parse(source: String): List<MdBlock> = try {
+        parseBlocks(source)
+    } catch (e: Throwable) {
+        listOf(MdBlock.Code(source))
+    }
+
+    private fun parseBlocks(source: String): List<MdBlock> {
         val blocks = ArrayList<MdBlock>()
         val paragraph = ArrayList<String>()
         fun flush() {
@@ -123,7 +136,9 @@ object Markdown {
                     if (end > i + 1) { flush(); out += MdSpan(text.substring(i + 1, end), code = true); i = end + 1 } else { plain.append(c); i++ }
                 }
                 c == '[' -> {
-                    val m = LINK.find(text.substring(i))
+                    // Only as much text as a link can span (label 300 + address 2000 + brackets): copying the whole
+                    // rest of the note for every "[" made a note full of brackets freeze the preview.
+                    val m = LINK.find(text.substring(i, minOf(text.length, i + MAX_LINK_SPAN)))
                     if (m != null && allowedLink(m.groupValues[2])) {
                         flush(); out += MdSpan(m.groupValues[1], bold, italic, link = m.groupValues[2]); i += m.value.length
                     } else { plain.append(c); i++ }

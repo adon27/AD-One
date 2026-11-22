@@ -83,6 +83,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Home-screen widget with direct buttons to tools and modules. Shows no personal data. -->
+        <receiver
+            android:name=".core.shortcuts.ShortcutsWidget"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_shortcuts_info" />
+        </receiver>
+
         <receiver
             android:name=".core.reminders.AlarmReceiver"
             android:exported="false" />

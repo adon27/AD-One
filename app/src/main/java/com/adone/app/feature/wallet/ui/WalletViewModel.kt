@@ -12,6 +12,7 @@ import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.WalletCard
 import com.adone.app.core.security.AuthRequiredException
 import com.adone.app.core.security.KeyInvalidatedException
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.wallet.data.WalletRepository
 import com.adone.app.feature.wallet.domain.CardImage
 import com.adone.app.feature.wallet.domain.CardKind
@@ -104,7 +105,7 @@ class WalletViewModel(private val repo: WalletRepository) : ViewModel() {
                 } catch (e: KeyInvalidatedException) {
                     keyInvalidated.value = true
                     return@transformLatest
-                } catch (e: Exception) {
+                } catch (e: Throwable) {
                     null // wrong key (lock screen was removed and set again) or a corrupt row
                 }
                 if (payload == null) {
@@ -236,8 +237,8 @@ class WalletViewModel(private val repo: WalletRepository) : ViewModel() {
                 }
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
-                notice = "The picture could not be stored"
+            } catch (e: Throwable) {
+                notice = e.userMessage("The picture could not be stored")
             } finally {
                 imageBusy = false
             }
@@ -270,7 +271,7 @@ class WalletViewModel(private val repo: WalletRepository) : ViewModel() {
                 authExpired("Unlock again to finish saving. Your entry has been kept.")
             } catch (e: KeyInvalidatedException) {
                 keyInvalidated.value = true
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 notice = "Could not save the card"
             } finally {
                 saving = false
@@ -302,7 +303,7 @@ class WalletViewModel(private val repo: WalletRepository) : ViewModel() {
                 var sample = 1
                 while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
                 BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
-            } catch (e: OutOfMemoryError) {
+            } catch (e: Throwable) { // nothing in here suspends; a picture that cannot be decoded is shown as missing
                 null
             }
         }

@@ -1,4 +1,73 @@
-# AD ONE 1.2.1 — Release Notes
+# AD ONE 1.3.0 — Release Notes
+
+Android 14 or newer, 64-bit phones. Installs over 1.1.0, 1.2.0 and 1.2.1 and keeps your data.
+
+| | |
+|---|---|
+| File | `release/AD-ONE-release.apk` |
+| Version | 1.3.0 (versionCode 5) |
+| Size | 45,186,999 bytes |
+| SHA-256 | `f5d4b7e893aa88f91450ebf2b50e443807da38b1d3808c6ef89b8a8faf784de9` |
+| Signing certificate SHA-256 | `a0dc49c873fe69141c1f3af2a6ff49e27ed2344c274657c9736edfe7f002a948` |
+| Database schema | version 3 (unchanged) |
+
+## What changed since 1.2.1
+
+**Stays up, recovers, repairs itself**
+- An error in AD ONE's own code no longer closes the app. A failed background action stops by itself and you are told;
+  a failed screen is thrown away and the app reopens on the home screen. A second failure within a minute restarts the app
+  cleanly; a third opens **safe mode**, a plain screen that needs no database or settings, where you can try again, go back
+  to a safety copy, share diagnostics or start with empty records (the old file is kept aside).
+- **The records file is checked every time the app starts.** A damaged or missing file is replaced by the newest good
+  **safety copy**; AD ONE keeps the last three daily copies on the phone. The damaged file is kept, never deleted.
+- **Start-up self-check**: database opens, how the previous run ended (including system kills and native faults, which cannot
+  be caught while they happen), leftovers of interrupted operations, records left behind by deleted items, UPI payments stuck
+  "in progress", alarms and scheduled jobs.
+- **Settings > Health and diagnostics** shows the self-check, the safety copies and a list of problems AD ONE handled. The
+  list stays on the phone, holds error types and code locations only, and is sent nowhere unless you share it.
+- A damaged settings file is reset to defaults with a notice instead of breaking every screen.
+- **Hostile or broken files**: imports (vault, authenticator, notes), PDF tools, image tools, scanner, receipts, wallet, UPI
+  QR pictures, recorder and weather now refuse over-deep or oversized input and turn every failure, including out-of-memory
+  and stack overflow, into a plain message. Limits: JSON nesting 200, 20,000 vault items, 2,000 authenticator accounts, 5,000 PDF pages.
+
+**Shortcuts**
+- **Long-press the AD ONE icon** for Scan & Pay, Calendar & Tasks, Knowledge and Authenticator.
+- **Home-screen widget** with eight direct buttons (shows no personal data).
+- **Any module or tool as its own home-screen icon**: Settings > Home screen shortcuts, or long-press its tile.
+  With the app lock on, a shortcut asks you to unlock first.
+
+**Fixed**
+- **UPI: a QR in a picture from the gallery was not found** when the picture was a dark-mode screenshot (light code on black),
+  a coloured or styled code, or a small code inside a tall screenshot. The still-image decoder now tries inverted and several
+  other conversions, sizes and crops. Also used by the authenticator and ID wallet.
+
+## Verified for 1.3.0 (Android 14 emulator only)
+
+- 852 unit tests pass (was 798), including 12 for picture QR decoding, the crash policy, journal, safety-copy rules and hostile inputs.
+- 41 on-device tests pass, 10 of them new: a damaged, truncated or missing records file is replaced by the newest good safety
+  copy, a damaged newest copy is skipped, and record repairs only ever mark entries deleted.
+- Fault injection on the debug build, 44 of 44 checks (`qa/tests/resilience.ps1`, `qa/evidence/resilience.csv`): exceptions on
+  background threads, in coroutines, on the main thread, while drawing a screen, an out-of-memory error and a stack overflow;
+  recover, clean restart and safe mode in that order; a fault repeating at every start reaches safe mode by itself; then a
+  corrupted database, settings file, journal and guard preferences, a killed process and a deleted database file.
+- Shortcuts, 17 of 17 checks on the stock emulator launcher (`qa/evidence/shortcuts.csv`): app-icon shortcuts, pinned
+  shortcuts, long-press on a tile, the widget and opening screens from each. Run before the widget labels were renamed
+  (Scan & Pay, Tasks, Notes, 2FA codes, Scanner, Recorder); the renamed labels were not re-checked on screen.
+- The signed release, 14 of 14 checks (`qa/evidence/release-1.3.0-verification.csv`): signature and version, installed over
+  signed 1.2.1 with a record kept, self-check "Everything is in order", a safety copy made, shortcut intent and app-icon
+  shortcuts working, and the fault injector ignored.
+- The picture QR fix was confirmed with generated codes and with the reported screenshot on the JVM, not through the phone's
+  gallery picker.
+
+Not verified: anything on a physical phone; fault injection on the release build (the injector is debug-only, so the release
+guard is the same code but was exercised only through normal use); the hardened import, PDF and image paths against real
+hostile files on a device (unit tests only); other launchers.
+
+What crash protection cannot do (system kills, native faults, hangs) is listed in `docs/KNOWN_ISSUES.md`.
+
+---
+# Earlier: AD ONE 1.2.1
+
 
 Android 14 or newer, 64-bit phones. Installs over 1.1.0 and 1.2.0 and keeps your data.
 

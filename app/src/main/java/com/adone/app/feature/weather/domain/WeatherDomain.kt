@@ -1,7 +1,7 @@
 package com.adone.app.feature.weather.domain
 
+import com.adone.app.core.util.JsonGuard
 import org.json.JSONArray
-import org.json.JSONException
 import org.json.JSONObject
 import java.net.URLEncoder
 import java.util.Locale
@@ -138,13 +138,29 @@ object WeatherParser {
     private fun apiError(root: JSONObject): Parsed.Failed? =
         if (root.optBoolean("error", false)) Parsed.Failed(root.text("reason").take(200).ifBlank { "The weather service reported an error." }) else null
 
+    // The answer comes from the network: nesting is checked before the recursive parser sees it, and any
+    // failure (including StackOverflowError and OutOfMemoryError) reads as "unreadable answer".
     private fun root(json: String): JSONObject? = try {
-        JSONObject(json)
-    } catch (e: JSONException) {
+        if (JsonGuard.tooDeep(json)) null else JSONObject(json)
+    } catch (e: Throwable) {
         null
     }
 
-    fun parseGeocoding(json: String): Parsed<List<GeoPlace>> {
+    private const val UNREADABLE = "The weather service sent an unreadable answer."
+
+    fun parseGeocoding(json: String): Parsed<List<GeoPlace>> = try {
+        geocoding(json)
+    } catch (e: Throwable) {
+        Parsed.Failed(UNREADABLE)
+    }
+
+    fun parseForecast(json: String, fetchedAt: Long): Parsed<Forecast> = try {
+        forecast(json, fetchedAt)
+    } catch (e: Throwable) {
+        Parsed.Failed(UNREADABLE)
+    }
+
+    private fun geocoding(json: String): Parsed<List<GeoPlace>> {
         val root = root(json) ?: return Parsed.Failed("The weather service sent an unreadable answer.")
         apiError(root)?.let { return it }
         val results = root.optJSONArray("results") ?: return Parsed.Ok(emptyList())
@@ -164,7 +180,7 @@ object WeatherParser {
     /** "2026-11-21T06:42" → "06:42". */
     private fun clock(iso: String): String = iso.substringAfter('T', "").take(5)
 
-    fun parseForecast(json: String, fetchedAt: Long): Parsed<Forecast> {
+    private fun forecast(json: String, fetchedAt: Long): Parsed<Forecast> {
         val root = root(json) ?: return Parsed.Failed("The weather service sent an unreadable answer.")
         apiError(root)?.let { return it }
         val cur = root.optJSONObject("current") ?: return Parsed.Failed("The weather service sent no current conditions.")
@@ -218,9 +234,9 @@ object ForecastCache {
     fun wrap(body: String, fetchedAt: Long): String = JSONObject().put("fetchedAt", fetchedAt).put("body", body).toString()
 
     fun unwrap(text: String): Forecast? = try {
-        val o = JSONObject(text)
-        (WeatherParser.parseForecast(o.getString("body"), o.getLong("fetchedAt")) as? Parsed.Ok)?.value
-    } catch (e: JSONException) {
+        val o = if (JsonGuard.tooDeep(text)) null else JSONObject(text)
+        if (o == null) null else (WeatherParser.parseForecast(o.getString("body"), o.getLong("fetchedAt")) as? Parsed.Ok)?.value
+    } catch (e: Throwable) { // a cache file that was cut off or tampered with is simply not used
         null
     }
 

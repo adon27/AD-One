@@ -104,6 +104,10 @@ class VaultRepository(
     /** Reads a picked file as text. Null when it cannot be read, is larger than [maxBytes] or is not text. */
     suspend fun readText(uri: Uri, maxBytes: Int = 20 * 1024 * 1024): String? = withContext(Dispatchers.IO) {
         try {
+            // Most providers state the size: a file over the limit is refused before a single byte is buffered.
+            // (Providers that do not are still stopped by the running count below.)
+            val declared = runCatching { resolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
+            if (declared > maxBytes) return@withContext null
             val bytes = resolver.openInputStream(uri)?.use { input ->
                 val out = java.io.ByteArrayOutputStream()
                 val buf = ByteArray(32 * 1024)
@@ -116,17 +120,19 @@ class VaultRepository(
                 out.toByteArray()
             } ?: return@withContext null
             if (bytes.any { it == 0.toByte() }) null else String(bytes, Charsets.UTF_8)
-        } catch (e: Exception) {
-            null
-        } catch (e: OutOfMemoryError) {
-            null
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            null // unreadable, revoked permission, or no memory for it: all "could not be read" to the caller
         }
     }
 
     suspend fun writeText(uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
         try {
             resolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } != null
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
             false
         }
     }

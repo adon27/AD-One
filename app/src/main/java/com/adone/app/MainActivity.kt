@@ -42,6 +42,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.adone.app.core.datastore.Settings
 import com.adone.app.core.reminders.Notifier
+import com.adone.app.core.resilience.CrashGuard
+import com.adone.app.core.resilience.DIAGNOSTICS_ROUTE
+import com.adone.app.core.resilience.DiagnosticsScreen
+import com.adone.app.core.resilience.FaultInjector
+import com.adone.app.core.resilience.RecoveryBanner
+import com.adone.app.core.resilience.SafeModeScreen
 import com.adone.app.core.security.BiometricAuth
 import com.adone.app.core.ui.AdColors
 import com.adone.app.core.ui.AdOneTheme
@@ -62,9 +68,21 @@ class MainActivity : FragmentActivity() {
         val app = application as AdOneApp
         if (savedInstanceState == null) pendingRoute.value = intent?.getStringExtra(Notifier.EXTRA_ROUTE)
 
+        val container = app.containerOrNull
+        if (container == null || CrashGuard.isSafeMode(this)) {
+            // Safe mode: no database, settings or feature code on screen.
+            setContent {
+                androidx.compose.material3.MaterialTheme(colorScheme = androidx.compose.material3.darkColorScheme()) {
+                    Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) { SafeModeScreen(storageAvailable = container != null) }
+                }
+            }
+            return
+        }
+        if (savedInstanceState == null) FaultInjector.fire(this, intent?.getStringExtra("adone.fault"))
+
         setContent {
-            val settings by app.container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
-            AdOneTheme(app.container, settings?.currencySymbol ?: "₹") {
+            val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
+            AdOneTheme(container, settings?.currencySymbol ?: "₹") {
                 Box(
                     Modifier.fillMaxSize().background(AdColors.Black).semantics { testTagsAsResourceId = true }
                 ) {
@@ -78,6 +96,7 @@ class MainActivity : FragmentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(Notifier.EXTRA_ROUTE)?.let { pendingRoute.value = it }
+        FaultInjector.fire(this, intent.getStringExtra("adone.fault"))
     }
 
     /** The date this activity instance was created for; screens compute "today" once per instance. */
@@ -124,6 +143,13 @@ class MainActivity : FragmentActivity() {
 
         // The navigation controller and tab live above the lock, so unlocking returns to the same place.
         val nav = rememberNavController()
+        FaultInjector.checkComposition(LocalContext.current)
+        // Lets diagnostics say which screen a problem happened on (the route name only).
+        androidx.compose.runtime.DisposableEffect(nav) {
+            val listener = androidx.navigation.NavController.OnDestinationChangedListener { _, destination, _ -> CrashGuard.currentRoute = destination.route ?: "home" }
+            nav.addOnDestinationChangedListener(listener)
+            onDispose { nav.removeOnDestinationChangedListener(listener) }
+        }
         var homeTab by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(0) }
         if (locked) {
             LockScreen(onUnlocked = { lock.locked = false })
@@ -140,6 +166,7 @@ class MainActivity : FragmentActivity() {
                 }
             }
             AppNavHost(nav, homeTab) { homeTab = it }
+            RecoveryBanner(onDetails = { nav.navigate(DIAGNOSTICS_ROUTE) { launchSingleTop = true } })
         }
     }
     @Composable
@@ -147,6 +174,8 @@ class MainActivity : FragmentActivity() {
         NavHost(navController = nav, startDestination = Routes.HOME, modifier = Modifier.fillMaxSize()) {
             composable(Routes.HOME) { HomeShell(nav, homeTab, onHomeTab) }
             featureGraphs(nav)
+            composable(com.adone.app.core.shortcuts.SHORTCUTS_ROUTE) { com.adone.app.core.shortcuts.ShortcutsScreen(onBack = { nav.popBackStack() }) }
+            composable(DIAGNOSTICS_ROUTE) { DiagnosticsScreen(onBack = { nav.popBackStack() }) }
         }
     }
 

@@ -72,7 +72,7 @@ object UpiResponse {
             status = status, txnId = fields["txnid"].orEmpty(), responseCode = fields["responsecode"].orEmpty(),
             approvalRef = fields["approvalrefno"].orEmpty(), txnRef = ref,
         )
-    } catch (e: Exception) {
+    } catch (e: Throwable) { // the reply is written by another app: no failure reading it may escape
         UpiOutcome(UpiStatus.UNCONFIRMED)
     }
 

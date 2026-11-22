@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.DocumentFile
 import com.adone.app.core.ui.stateInVm
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.pdftools.data.ImageInput
 import com.adone.app.feature.pdftools.data.PdfInput
 import com.adone.app.feature.pdftools.data.PdfPages
@@ -142,6 +143,10 @@ class PdfToolsViewModel(private val repo: PdfToolsRepository) : ViewModel() {
                         }
                     } catch (e: PdfToolException) {
                         problem = e.message
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Throwable) {
+                        problem = e.userMessage("That file could not be opened.")
                     }
                 }
             } catch (e: CancellationException) {
@@ -272,8 +277,8 @@ class PdfToolsViewModel(private val repo: PdfToolsRepository) : ViewModel() {
                 throw e
             } catch (e: PdfToolException) {
                 session = session?.takeIf { it.tool == s.tool }?.copy(error = e.message)
-            } catch (e: Exception) {
-                session = session?.takeIf { it.tool == s.tool }?.copy(error = "Something went wrong. Nothing was saved.")
+            } catch (e: Throwable) {
+                session = session?.takeIf { it.tool == s.tool }?.copy(error = e.userMessage("Something went wrong. Nothing was saved."))
             } finally {
                 busy = null
             }
@@ -393,8 +398,8 @@ class PdfToolsViewModel(private val repo: PdfToolsRepository) : ViewModel() {
                 throw e
             } catch (e: PdfToolException) {
                 session = session?.takeIf { it.tool == s.tool }?.copy(error = e.message)
-            } catch (e: Exception) {
-                session = session?.takeIf { it.tool == s.tool }?.copy(error = "The text could not be read.")
+            } catch (e: Throwable) {
+                session = session?.takeIf { it.tool == s.tool }?.copy(error = e.userMessage("The text could not be read."))
             } finally {
                 busy = null
             }

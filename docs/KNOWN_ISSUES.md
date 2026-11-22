@@ -97,3 +97,33 @@ Other
 - A photo taken for the ID wallet exists briefly as an unencrypted temporary file before it is encrypted and deleted.
 - Resetting the vault also removes authenticator accounts and ID wallet cards on that phone (they share one encryption key).
 
+## Crash protection and self-repair (1.3.0): what it does not cover
+
+"AD ONE does not crash" is true for errors in AD ONE's own code that Android lets an app catch. It is not, and cannot be, true for:
+
+- **The system ending the process**: low memory, "Force stop", a battery manager, a reboot. Nothing runs at that moment.
+  On the next start AD ONE checks its records file, rebuilds alarms and reports what happened in Settings > Health and diagnostics.
+- **Faults inside native libraries** (text recognition, camera, Android's PDF renderer, SQLite itself). The process ends;
+  the same next-start check applies.
+- **Hangs.** A screen that stops responding for long enough is closed by Android ("isn't responding"). The guard handles
+  exceptions, not code that never returns.
+- **Out of memory is best effort.** One oversized allocation is caught and reported; a truly exhausted heap can still fail elsewhere.
+- **State after a recovery.** After the first failure the app reopens on the home screen in the same process; whatever you
+  had typed on the failed screen and not saved is lost. A second failure within a minute restarts the app; a third opens safe mode.
+- **Safety copies are not backups.** The last three daily copies of the records file live in the app's private storage on the
+  same phone. They protect against a damaged file, not a lost, reset or broken phone, and they hold records only (not
+  documents, photos or recordings). Going back to a copy loses records changed after it was made (up to about a day).
+- **Automatic record repair is deliberately narrow**: entries whose parent item was deleted are marked deleted too, and UPI
+  payments left "in progress" for over an hour become "unconfirmed". Nothing is ever removed outright.
+- **A damaged settings file is reset to defaults**, which switches the app lock, sync and automatic backup off until you turn
+  them on again. AD ONE tells you when this happens.
+- **Verified by fault injection on the Android 14 emulator with the debug build only** (the injector is disabled in release
+  builds). Not verified on a physical phone; real storage faults and real low-memory kills were simulated, not observed.
+
+## Shortcuts and widget (1.3.0)
+
+- The widget has eight fixed buttons (Scan & Pay, Calendar & Tasks, Knowledge, Authenticator, Document Scanner, Receipts,
+  Voice Recorder, Vault); it cannot be customised yet and shows no data, by design (nothing private on the home screen).
+- Shortcut icons are generated letter icons, not the module icons.
+- "Add to home screen" depends on the launcher. Some launchers do not let apps request shortcuts or widgets; add the widget
+  from the launcher's own widget list in that case. Tested with the stock Android 14 emulator launcher only.

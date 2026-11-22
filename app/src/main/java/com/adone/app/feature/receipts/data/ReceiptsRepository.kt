@@ -71,7 +71,11 @@ class ReceiptsRepository(
             }
             temp.delete()
             target.name
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            target.delete()
+            throw e
+        } catch (e: Throwable) {
+            // Throwable: a huge or crafted photo fails with OutOfMemoryError (P2SEC-05). The receipt is still saved, without a photo.
             target.delete()
             ""
         }

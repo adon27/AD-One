@@ -3,6 +3,7 @@ package com.adone.app.core.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -135,11 +136,23 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier, actionLabel: Stri
 fun AdCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
+    onLongClickLabel: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = CardDefaults.cardColors(containerColor = AdColors.Surface1, contentColor = AdColors.Text)
     val border = BorderStroke(1.dp, AdColors.Hairline)
-    if (onClick != null) {
+    if (onClick != null && onLongClick != null) {
+        // Tap opens, long-press offers a second action (announced to screen readers through its label).
+        Card(modifier = modifier.fillMaxWidth(), colors = colors, border = border) {
+            Column(
+                Modifier.fillMaxWidth()
+                    .combinedClickable(onClick = onClick, onLongClick = onLongClick, onLongClickLabel = onLongClickLabel, role = androidx.compose.ui.semantics.Role.Button)
+                    .padding(16.dp),
+                content = content,
+            )
+        }
+    } else if (onClick != null) {
         Card(onClick = onClick, modifier = modifier.fillMaxWidth(), colors = colors, border = border) {
             Column(Modifier.padding(16.dp), content = content)
         }

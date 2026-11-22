@@ -90,8 +90,8 @@ class ImageToolsRepository(
 
     private fun orientationOf(file: File): Int = try {
         ExifInterface(file.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
-    } catch (e: Exception) {
-        ExifInterface.ORIENTATION_NORMAL
+    } catch (e: Throwable) {
+        ExifInterface.ORIENTATION_NORMAL // crafted EXIF data: treat as "not rotated"
     }
 
     private fun swapsSides(orientation: Int) = orientation == ExifInterface.ORIENTATION_ROTATE_90 || orientation == ExifInterface.ORIENTATION_ROTATE_270 ||
@@ -100,20 +100,28 @@ class ImageToolsRepository(
     /** Copies a picked picture into the temporary folder. Null when it cannot be read as an image. */
     suspend fun import(uri: Uri): ImageSource? = withContext(Dispatchers.IO) {
         val target = newTemp("src")
-        if (!Images.copyUriTo(context, uri, target)) return@withContext null
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeFile(target.path, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) { target.delete(); return@withContext null }
-        val name = try {
-            context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
-        } catch (e: Exception) {
+        try {
+            if (!Images.copyUriTo(context, uri, target)) return@withContext null
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(target.path, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) { target.delete(); return@withContext null }
+            val name = try {
+                context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+            } catch (e: Exception) {
+                null
+            }
+            val swap = swapsSides(orientationOf(target))
+            ImageSource(
+                target, ImageNaming.baseName(name), OutFormat.fromMime(bounds.outMimeType),
+                if (swap) bounds.outHeight else bounds.outWidth, if (swap) bounds.outWidth else bounds.outHeight, target.length(),
+            )
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            target.delete()
+            throw e
+        } catch (e: Throwable) {
+            target.delete() // whatever a broken file provokes, the copy does not stay behind
             null
         }
-        val swap = swapsSides(orientationOf(target))
-        ImageSource(
-            target, ImageNaming.baseName(name), OutFormat.fromMime(bounds.outMimeType),
-            if (swap) bounds.outHeight else bounds.outWidth, if (swap) bounds.outWidth else bounds.outHeight, target.length(),
-        )
     }
 
     /** Decodes upright (EXIF rotation and mirroring applied) with the long side at most [maxSide]. */
@@ -144,7 +152,7 @@ class ImageToolsRepository(
     }
 
     suspend fun preview(file: File, maxSide: Int = 1200): Bitmap? = withContext(Dispatchers.IO) {
-        try { decode(file, maxSide) } catch (e: Exception) { null } catch (e: OutOfMemoryError) { null }
+        try { decode(file, maxSide) } catch (e: Throwable) { null } // decode does not suspend, so there is no cancellation to pass on
     }
 
     // ── processing ──
@@ -222,6 +230,11 @@ class ImageToolsRepository(
         throw ImageToolException("The picture could not be written. Storage may be full.")
     } catch (e: IllegalArgumentException) {
         throw ImageToolException("The picture could not be processed with these settings.")
+    } catch (e: kotlinx.coroutines.CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        // Anything else a corrupt picture provokes in the decoder or encoder (including StackOverflowError).
+        throw ImageToolException("The picture is damaged or could not be processed.")
     }
 
     private fun loadTransformed(source: ImageSource, op: ImageOp, format: OutFormat): Bitmap {
@@ -296,7 +309,8 @@ class ImageToolsRepository(
                 if (tag == "Orientation" && (value == "1" || value == "0")) continue
                 found[tag] = value
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
+            // Unreadable or crafted EXIF: report what was read so far.
         }
         Metadata.report(found)
     }
@@ -311,7 +325,10 @@ class ImageToolsRepository(
             val row = DocumentFile(title = title.trim().take(ImageNaming.MAX_TITLE), kind = DocKind.IMAGE, fileName = target.name, mime = output.format.mime, sizeBytes = target.length(), pageCount = 1)
             dao.upsert(row)
             row
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            target.delete()
+            throw e
+        } catch (e: Throwable) {
             target.delete()
             throw ImageToolException("The picture could not be saved. Storage may be full.")
         }
@@ -324,7 +341,9 @@ class ImageToolsRepository(
     suspend fun exportFile(source: File, target: Uri): Boolean = withContext(Dispatchers.IO) {
         try {
             context.contentResolver.openOutputStream(target)?.use { out -> source.inputStream().use { it.copyTo(out) } } != null
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
             false
         }
     }
@@ -348,6 +367,10 @@ class ImageToolsRepository(
                 rows += save(output, ImageNaming.output(source.name, "batch"))
             } catch (e: ImageToolException) {
                 onFailed(source)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                onFailed(source) // one bad picture is skipped; the others are still processed
             } finally {
                 output?.file?.delete()
             }

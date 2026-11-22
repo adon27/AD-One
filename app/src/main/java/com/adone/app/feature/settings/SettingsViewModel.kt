@@ -78,8 +78,11 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
                 e.message ?: "Invalid input."
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
-            } catch (e: Exception) {
+            } catch (e: OutOfMemoryError) {
+                "That needed more memory than this phone could give. Nothing was changed."
+            } catch (e: Throwable) {
                 // Never let a backup/restore/sync failure take the app down.
+                com.adone.app.core.resilience.CrashGuard.record(c.appContext, e, "settings", "Shown as a message")
                 "That did not work (${e.javaClass.simpleName}). Nothing was changed."
             } finally {
                 _busy.value = false
@@ -146,6 +149,9 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         kotlinx.coroutines.delay(500)
         withContext(Dispatchers.IO) {
             c.snapshotCodec.wipeAll(); c.fileStore.wipeAll()
+            // The safety copies and the problem journal hold or describe the same records: they go too.
+            com.adone.app.core.resilience.DatabaseGuard.wipe(c.appContext)
+            com.adone.app.core.resilience.CrashGuard.log(c.appContext).clear()
             java.io.File(c.appContext.filesDir, "restore_staging").deleteRecursively()
             c.appContext.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
             runCatching { c.appContext.getSystemService(android.content.ClipboardManager::class.java)?.clearPrimaryClip() }

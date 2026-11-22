@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">AD ONE</string>
+    <string name="widget_label">AD ONE shortcuts</string>
+    <string name="widget_description">Eight buttons that open AD ONE tools and modules directly.</string>
 </resources>

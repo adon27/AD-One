@@ -83,6 +83,10 @@ class AuthenticatorRepository(
     /** Reads a picked file as text. Null when it cannot be read, is larger than [maxBytes] or is not text. */
     suspend fun readText(uri: Uri, maxBytes: Int = 5 * 1024 * 1024): String? = withContext(Dispatchers.IO) {
         try {
+            // Most providers state the size: a file over the limit is refused before a single byte is buffered.
+            // (Providers that do not are still stopped by the running count below.)
+            val declared = runCatching { resolver.openAssetFileDescriptor(uri, "r")?.use { it.length } }.getOrNull() ?: -1L
+            if (declared > maxBytes) return@withContext null
             val bytes = resolver.openInputStream(uri)?.use { input ->
                 val out = java.io.ByteArrayOutputStream()
                 val buf = ByteArray(16 * 1024)
@@ -95,8 +99,10 @@ class AuthenticatorRepository(
                 out.toByteArray()
             } ?: return@withContext null
             if (bytes.any { it == 0.toByte() }) null else String(bytes, Charsets.UTF_8)
-        } catch (e: Exception) {
-            null
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            null // unreadable, revoked permission, or no memory for it: all "could not be read" to the caller
         }
     }
 
@@ -111,10 +117,10 @@ class AuthenticatorRepository(
             while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 1600) sample *= 2
             bitmap = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }
             bitmap?.let { QrDecoder.decodeBitmap(it) }
-        } catch (e: Exception) {
-            null
-        } catch (e: OutOfMemoryError) {
-            null
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            null // a corrupt or huge picture simply has no QR code in it
         } finally {
             bitmap?.recycle()
         }
@@ -123,7 +129,9 @@ class AuthenticatorRepository(
     suspend fun writeText(uri: Uri, text: String): Boolean = withContext(Dispatchers.IO) {
         try {
             resolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } != null
-        } catch (e: Exception) {
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
             false
         }
     }

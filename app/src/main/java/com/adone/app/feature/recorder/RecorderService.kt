@@ -222,8 +222,9 @@ class RecorderService : Service() {
                     raf.seek(0)
                     raf.write(WavHeader.build(config.sampleRate, config.channels, RecMath.BITS, dataBytes))
                 }
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 // Disk full or I/O error: whatever was written stays on disk; stop() reports the outcome.
+                // Throwable on purpose: anything uncaught on this thread (even OutOfMemoryError) would end the whole app.
             } finally {
                 finished = true
             }
@@ -309,14 +310,21 @@ class RecorderService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        when (intent?.action) {
-            ACTION_START -> startRecording(RecPreset.byName(intent.getStringExtra(EXTRA_PRESET)), RecSource.byName(intent.getStringExtra(EXTRA_SOURCE)))
-            ACTION_PAUSE -> pauseRecording(null)
-            ACTION_RESUME -> resumeRecording()
-            ACTION_STOP -> stopRecording(discard = false)
-            ACTION_DISCARD -> stopRecording(discard = true)
-            // Restarted by the system without an intent: there is no recording to continue.
-            else -> if (engine == null) stopSelf()
+        try {
+            when (intent?.action) {
+                ACTION_START -> startRecording(RecPreset.byName(intent.getStringExtra(EXTRA_PRESET)), RecSource.byName(intent.getStringExtra(EXTRA_SOURCE)))
+                ACTION_PAUSE -> pauseRecording(null)
+                ACTION_RESUME -> resumeRecording()
+                ACTION_STOP -> stopRecording(discard = false)
+                ACTION_DISCARD -> stopRecording(discard = true)
+                // Restarted by the system without an intent: there is no recording to continue.
+                else -> if (engine == null) stopSelf()
+            }
+        } catch (e: Throwable) {
+            // The audio stack and the notification service can refuse in ways no single catch below names.
+            // A command that fails must not take the app down: with no recording open the service ends with a
+            // message; with one open it keeps running so the user can still stop and save it.
+            if (engine == null && !stopping) fail("Recording could not be started. Please try again.")
         }
         return START_NOT_STICKY
     }
@@ -407,7 +415,7 @@ class RecorderService : Service() {
     }
 
     private fun openAac(target: File, source: Int, cfg: RecConfig, wanted: RecPreset): Engine? {
-        val recorder = MediaRecorder(this)
+        val recorder = try { MediaRecorder(this) } catch (e: Throwable) { return null }
         return try {
             recorder.setAudioSource(source)
             recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
@@ -420,7 +428,7 @@ class RecorderService : Service() {
             recorder.prepare()
             recorder.start()
             AacEngine(recorder, cfg)
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             runCatching { recorder.reset() }
             runCatching { recorder.release() }
             target.delete()
@@ -436,16 +444,28 @@ class RecorderService : Service() {
                 delay(100)
                 val e = engine ?: break
                 tick++
-                val amplitude = e.amplitude()
-                val db = RecMath.toDb(amplitude.toDouble())
-                val elapsed = e.elapsedMs()
-                _state.update { it.copy(elapsedMs = elapsed, peak = RecMath.meter(db), peakDb = db.toFloat()) }
-                if (e.ended()) { stopRecording(discard = false, reason = "Recording ended early because the microphone stopped delivering audio."); break }
-                if (tick % 10 == 0) notify(_state.value.status, elapsed)
-                if (tick % 50 == 0 && (file?.parentFile?.usableSpace ?: Long.MAX_VALUE) < LOW_SPACE_BYTES) {
-                    stopRecording(discard = false, reason = "Recording stopped and was saved because storage is almost full.")
-                    break
+                // One failed tick (a meter read, a notification update) is skipped; it must not end the recording or the app.
+                val done = try {
+                    val amplitude = e.amplitude()
+                    val db = RecMath.toDb(amplitude.toDouble())
+                    val elapsed = e.elapsedMs()
+                    _state.update { it.copy(elapsedMs = elapsed, peak = RecMath.meter(db), peakDb = db.toFloat()) }
+                    if (e.ended()) {
+                        stopRecording(discard = false, reason = "Recording ended early because the microphone stopped delivering audio.")
+                        true
+                    } else {
+                        if (tick % 10 == 0) notify(_state.value.status, elapsed)
+                        if (tick % 50 == 0 && (file?.parentFile?.usableSpace ?: Long.MAX_VALUE) < LOW_SPACE_BYTES) {
+                            stopRecording(discard = false, reason = "Recording stopped and was saved because storage is almost full.")
+                            true
+                        } else false
+                    }
+                } catch (ex: kotlinx.coroutines.CancellationException) {
+                    throw ex
+                } catch (ex: Throwable) {
+                    false
                 }
+                if (done) break
             }
         }
     }
@@ -489,32 +509,43 @@ class RecorderService : Service() {
         scope.launch {
             var savedId: String? = null
             var notice = reason
-            withContext(Dispatchers.IO) {
-                val clockMs = e.elapsedMs()
-                val ok = e.stop()
-                if (target == null) return@withContext
-                if (discard || !ok || target.length() <= WavHeader.SIZE) {
-                    target.delete()
-                    if (!discard && notice == null) notice = "Nothing was recorded."
-                } else {
-                    val duration = if (usedPreset.format == RecFormat.WAV) {
-                        RecMath.pcmDurationMs(target.length() - WavHeader.SIZE, meta.sampleRate, meta.channels)
+            try {
+                withContext(Dispatchers.IO) {
+                    val clockMs = e.elapsedMs()
+                    val ok = e.stop()
+                    if (target == null) return@withContext
+                    if (discard || !ok || target.length() <= WavHeader.SIZE) {
+                        target.delete()
+                        if (!discard && notice == null) notice = "Nothing was recorded."
                     } else {
-                        mediaDurationMs(target) ?: clockMs
+                        val duration = if (usedPreset.format == RecFormat.WAV) {
+                            RecMath.pcmDurationMs(target.length() - WavHeader.SIZE, meta.sampleRate, meta.channels)
+                        } else {
+                            mediaDurationMs(target) ?: clockMs
+                        }
+                        val row = Recording(
+                            title = meta.title.ifBlank { RecNames.defaultTitle(Dates.formatDateTime(started)) }, fileName = target.name,
+                            durationMs = duration, format = usedPreset.format, sampleRate = meta.sampleRate,
+                            channels = meta.channels, sizeBytes = target.length(),
+                        )
+                        container.db.recordingDao().save(row)
+                        savedId = row.id
                     }
-                    val row = Recording(
-                        title = meta.title.ifBlank { RecNames.defaultTitle(Dates.formatDateTime(started)) }, fileName = target.name,
-                        durationMs = duration, format = usedPreset.format, sampleRate = meta.sampleRate,
-                        channels = meta.channels, sizeBytes = target.length(),
-                    )
-                    container.db.recordingDao().save(row)
-                    savedId = row.id
                 }
+            } catch (ex: kotlinx.coroutines.CancellationException) {
+                throw ex
+            } catch (ex: Throwable) {
+                // Finalising or listing the recording failed. The audio file is left where it is: the library
+                // adopts files without a row the next time it opens, so nothing recorded is thrown away.
+                if (!discard) notice = "The recording could not be added to the list just now. Reopen the recorder to recover it."
+            } finally {
+                // Always leave the "stopping" state, or the service would hold the microphone notification for ever
+                // and refuse every later recording.
+                _state.value = RecorderState(notice = notice, lastSavedId = savedId)
+                stopping = false
+                runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
+                stopSelf()
             }
-            _state.value = RecorderState(notice = notice, lastSavedId = savedId)
-            stopping = false
-            stopForeground(STOP_FOREGROUND_REMOVE)
-            stopSelf()
         }
     }
 
@@ -523,7 +554,7 @@ class RecorderService : Service() {
         return try {
             retriever.setDataSource(f.absolutePath)
             retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             null
         } finally {
             runCatching { retriever.release() }

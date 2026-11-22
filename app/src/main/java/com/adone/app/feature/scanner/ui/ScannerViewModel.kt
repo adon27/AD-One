@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.DocumentFile
 import com.adone.app.core.ui.stateInVm
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.scanner.data.PageSpec
 import com.adone.app.feature.scanner.data.PdfPages
 import com.adone.app.feature.scanner.data.SaveOptions
@@ -321,8 +322,8 @@ class ScannerViewModel(private val repo: ScannerRepository) : ViewModel() {
                 throw e
             } catch (e: OutOfMemoryError) {
                 notice = "Not enough memory to process this scan. Try fewer pages at a time."
-            } catch (e: Exception) {
-                notice = e.message?.takeIf { it.startsWith("Page ") } ?: "The scan could not be saved"
+            } catch (e: Throwable) {
+                notice = e.message?.takeIf { it.startsWith("Page ") && e is IllegalStateException } ?: e.userMessage("The scan could not be saved")
             } finally {
                 busy = null
             }

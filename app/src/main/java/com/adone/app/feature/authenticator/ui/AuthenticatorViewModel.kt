@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.adone.app.core.database.entity.TotpAccount
 import com.adone.app.core.security.AuthRequiredException
 import com.adone.app.core.security.KeyInvalidatedException
+import com.adone.app.core.util.userMessage
 import com.adone.app.feature.authenticator.data.AuthenticatorRepository
 import com.adone.app.feature.authenticator.domain.Base32
 import com.adone.app.feature.authenticator.domain.ImportCandidate
@@ -141,7 +142,7 @@ class AuthenticatorViewModel(private val repo: AuthenticatorRepository) : ViewMo
                 } catch (e: KeyInvalidatedException) {
                     keyInvalidated.value = true
                     return@transformLatest
-                } catch (e: Exception) {
+                } catch (e: Throwable) {
                     null // wrong key (lock screen was removed and set again) or a corrupt row
                 }
                 if (entry == null) {
@@ -268,7 +269,7 @@ class AuthenticatorViewModel(private val repo: AuthenticatorRepository) : ViewMo
                 authExpired("Unlock again to finish saving. Your entry has been kept.")
             } catch (e: KeyInvalidatedException) {
                 keyInvalidated.value = true
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 notice = "Could not save the account"
             } finally {
                 busy = false
@@ -364,7 +365,7 @@ class AuthenticatorViewModel(private val repo: AuthenticatorRepository) : ViewMo
                 authExpired("Unlock again to finish the import. Nothing was lost.")
             } catch (e: KeyInvalidatedException) {
                 keyInvalidated.value = true
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 notice = "Could not import the accounts"
             } finally {
                 busy = false
@@ -445,8 +446,9 @@ class AuthenticatorViewModel(private val repo: AuthenticatorRepository) : ViewMo
                 block()
             } catch (e: CancellationException) {
                 throw e
-            } catch (e: Exception) {
-                notice = "That did not work. Please try again."
+            } catch (e: Throwable) {
+                // Throwable, not Exception: a hostile file fails with StackOverflowError or OutOfMemoryError (P2SEC-04).
+                notice = e.userMessage("That did not work. Please try again.")
             } finally {
                 busy = false
             }
