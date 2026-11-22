@@ -1,63 +1,53 @@
-# AD ONE 1.1.0 — Release Notes
+# AD ONE 1.2.0 — Release Notes
 
-First delivered release. Android 14 or newer. Offline-first, no accounts, no analytics, no AI.
+Android 14 or newer, 64-bit phones. Offline-first, no accounts, no analytics. Installs over 1.1.0 and keeps your data.
 
 | | |
 |---|---|
 | File | `release/AD-ONE-release.apk` |
-| Version | 1.1.0 (versionCode 2) |
-| Size | 5,152,680 bytes |
-| SHA-256 | `2ef721c4571c268b412b8b7e858e127558102d9c4d2b830d87c8f07ee1aeb0f8` |
+| Version | 1.2.0 (versionCode 3) |
+| Size | 45,099,239 bytes (was 5 MB: text-recognition and PDF libraries) |
+| SHA-256 | `1dc383564ec4cc4b23af3b9d232fa6b58a5576609874097bae454f009fa4bb02` |
 | Signing certificate SHA-256 | `a0dc49c873fe69141c1f3af2a6ff49e27ed2344c274657c9736edfe7f002a948` |
-| Database schema | version 2 (migrates from 1) |
+| Database schema | version 3 (migrates from 1 and 2) |
 
-## What is in it
+## New: Tools tab (ten tools)
 
-1. **Dashboard** — today's tasks, events, habits, water, month income/spend, upcoming reminders, alerts.
-2. **Finance** — accounts with computed balances, income/expense/transfers, monthly budgets, categories.
-3. **Health & Fitness** — water, steps, sleep, weight, heart rate, blood pressure, workouts, goals, 7-day charts.
-4. **Habits** — schedules by weekday, daily targets, streaks, 5-week history, reminders.
-5. **Calendar & Tasks** — events (all-day, timed, recurring), reminders, month and agenda views, tasks with priorities.
-6. **Knowledge** — notes with tags, learning items with progress, flashcards with spaced repetition.
-7. **Journal** — dated entries with mood and tags, stats, optional privacy lock.
-8. **Vault** — encrypted logins, cards, identities and notes behind the device credential.
-9. **Relationships** — people, birthdays with yearly reminders, contact log, keep-in-touch flag.
-10. **Vehicles** — fuel logs with economy and cost per km, service records, document expiry reminders.
-11. **Shopping & Home** — shopping lists, home inventory with low-stock and expiry flags, recurring chores.
-12. **Travel** — trips, itinerary, packing lists, expenses with optional posting to Finance.
-13. **Assistant** — reminders, plain-text quick add ("in 45 min check oven"), inbox, daily briefing. Rule-based, no AI.
-14. **Safety** — emergency contacts, medical profile, SOS message with optional location, check-in timer.
-15. **Digital Wellbeing** — screen time, per-app limits (informational), focus timer.
-
-Across modules: global search, encrypted backup and restore, CSV export, optional end-to-end encrypted sync
-(WebDAV over HTTPS or a folder), app lock, exact-time reminders that survive reboot.
-
-## Changes since the internal 1.0.0 baseline
+Money
+- **Scan & Pay (UPI)** — scan a UPI QR (or type a UPI ID), confirm, pay in your own UPI app, and log the expense in Finance. AD ONE never sees your PIN.
+- **Receipts** — photograph a bill; merchant, GSTIN, bill number, date, items, taxes and total are read on the phone into an editable digital receipt, with the photo and raw text kept.
 
 Security
-- Backups and sync use a stronger key derivation (600,000 iterations); passphrases need at least 10 characters. Older backups still open.
-- Backup, restore, export, sync changes and "Erase all data" ask for the device credential.
-- "Erase all data" turns sync off first and removes stored secrets and keys.
-- App lock and vault timers cannot be bypassed by changing the clock; the app is hidden in the recents screen while app lock is on.
-- Deleted vault and journal entries no longer keep their content; reminder text is hidden on the lock screen.
+- **Authenticator** — two-factor codes behind the vault lock; import from Google Authenticator, `otpauth://` files, Aegis and 2FAS; export.
+- **ID Wallet** — encrypted copies of Aadhaar, PAN, licence, passport and other cards, with barcodes for memberships and expiry reminders.
+- **Vault as a password manager** — multiple websites, built-in 2FA code, custom fields, folders, favourites, password history and health; import/export for Bitwarden and browser CSV.
 
-Data safety
-- Resetting the vault no longer affects other synced devices.
-- A restore now wins the next sync instead of being reverted.
-- Repeating reminders no longer drift (for example monthly on the 31st, or 29 February).
-- The app refreshes itself when the date changes, so nothing is recorded against yesterday.
-- "12,50" is read as 12.50, not 1,250.00.
+Documents
+- **Document Scanner** — multi-page capture, edge correction, clean-up modes, PDF or JPEG output, optional text recognition for search.
+- **PDF Tools** — merge, split, rotate, delete, reorder, compress, images↔PDF, protect, remove password, page numbers, watermark, extract text.
+- **Image Tools** — resize, compress (also to a target size), convert, crop, rotate, remove metadata, watermark, adjust, batch.
 
-Usability and accessibility
-- Form buttons stay above the keyboard; option chips wrap instead of running off-screen.
-- Date, time and dropdown fields can be opened with a screen reader; switches announce on/off; selected chips are clearly marked.
-- Search covers more record types.
-- The app keeps your place when it locks and unlocks.
+Everyday
+- **Voice Recorder** — lossless WAV (48 kHz stereo) or high-quality AAC, keeps recording in the background.
+- **Weather** — forecast for any place (needs internet), last forecast kept for offline.
+- **Places & Navigation** — saved places handed to your maps app.
 
-## Before you rely on it
+## Upgraded
 
-Read `docs/KNOWN_ISSUES.md`. In short: tested on Android 14 emulators only, not on a physical phone; reminders due while
-the phone is still locked after a reboot arrive only after the first unlock; sync is whole-snapshot and last-writer-wins;
-removing the phone's screen lock makes existing vault items unreadable.
+- **Dashboard** — greeting, live clock, one-line summary of the day, tool shortcuts, and a "Running now" strip for an active focus session, safety check-in or voice recording.
+- **Notes** — full-screen editor with autosave, undo/redo, Markdown preview with tickable checklists, archive, tag manager, import/export.
+- **Tasks** — plain-text quick add, projects and sections, sub-tasks, repeating tasks, Today / Upcoming / Inbox / Completed views.
 
-Installation: `docs/INSTALL.md`.
+## What was verified, and what was not
+
+Verified on an Android 14 emulator: 785 unit tests; 24 on-device tests including the database migration; upgrade from signed 1.1.0
+with data kept; every tool opened and exercised in this signed release build by an independent tester (a PDF really produced and
+opened, PDF tools run, authenticator codes matched an independent calculation, background recording, live weather, receipt text
+read and parsed from an image). One major defect found in that pass (text recognition dead in the release build) was fixed and
+retested. Evidence: `qa/evidence/p2-*.csv`, `qa/defects-p2.md`.
+
+Not verified: anything on a physical phone — real QR scanning, receipt reading on real bills, edge detection on real paper,
+recording quality, hand-off to real UPI and maps apps, fingerprint/face. Three cosmetic fixes in this build (PDF merge size label,
+notes list preview, wallet form error) were not re-checked on a device. See `docs/KNOWN_ISSUES.md`, section "Added in 1.2.0".
+
+Not possible / not built: NFC tap-to-pay, Dolby Digital recording, official digital IDs, passkeys, autofill, and files in backup or sync.

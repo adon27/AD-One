@@ -201,7 +201,9 @@ class WalletViewModel(private val repo: WalletRepository) : ViewModel() {
     fun updateDraft(change: (WalletPayload) -> WalletPayload) {
         val d = draft ?: return
         repo.touch()
-        draft = WalletDraft(d.editingId, change(d.payload), d.original, d.addedFiles)
+        val updated = change(d.payload)
+        if (updated.kind != d.payload.kind) errors = WalletFormErrors()
+        draft = WalletDraft(d.editingId, updated, d.original, d.addedFiles)
     }
 
     fun cancelDraft() {

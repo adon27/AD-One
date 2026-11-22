@@ -168,7 +168,7 @@ internal fun NotesTab(state: KnowledgeUiState, vm: KnowledgeViewModel, view: Not
 private fun NoteRow(n: Note, query: String, onOpen: () -> Unit, onDelete: () -> Unit, onPin: () -> Unit, onArchive: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     val tags = Tags.parse(n.tags).joinToString(" ") { "#$it" }
-    val snippet = remember(n.content, query) { NoteQuery.snippet(n.content, query) }
+    val snippet = remember(n.content, query) { NoteQuery.snippet(plainPreview(n.content), query) }
     val progress = remember(n.content) { Markdown.checkProgress(n.content) }
     val meta = listOfNotNull(
         if (n.pinned) "Pinned" else null,
@@ -250,4 +250,11 @@ private fun TagManager(notes: List<Note>, vm: KnowledgeViewModel, onClose: () ->
             onConfirm = { vm.deleteTag(tag); removing = null }, onDismiss = { removing = null },
         )
     }
+}
+
+/** Strips the most common Markdown markers so the list preview reads as plain text (the note itself is unchanged). */
+private fun plainPreview(markdown: String): String = markdown.lineSequence().joinToString("\n") { line ->
+    line.replace(Regex("""^\s{0,3}(#{1,6}\s+|>\s?|[-*+]\s+\[[ xX]\]\s+|[-*+]\s+|\d+[.)]\s+)"""), "")
+        .replace(Regex("""(\*\*|__|~~|`)"""), "")
+        .replace(Regex("""\[([^\]]+)\]\([^)]*\)"""), "$1")
 }

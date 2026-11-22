@@ -312,7 +312,7 @@ internal fun ToolScreen(vm: PdfToolsViewModel, session: ToolSession, snackbar: S
             // ── results ──
             if (session.results.isNotEmpty()) {
                 item(key = "results_header") { SectionHeader(if (session.results.size == 1) "Result" else "Results (${session.results.size})") }
-                items(session.results, key = { "r" + it.id }) { doc -> ResultRow(doc, input?.sizeBytes?.takeIf { session.results.size == 1 && tool != PdfTool.PDF_TO_IMAGES }, actions) }
+                items(session.results, key = { "r" + it.id }) { doc -> ResultRow(doc, input?.sizeBytes?.takeIf { session.results.size == 1 && tool == PdfTool.COMPRESS }, actions) }
             }
             session.text?.let { text ->
                 item(key = "text") {
