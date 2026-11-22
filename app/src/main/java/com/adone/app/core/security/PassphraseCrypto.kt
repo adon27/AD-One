@@ -40,7 +40,7 @@ object PassphraseCrypto {
     /** Upper bound on decompressed size, so a crafted file cannot exhaust memory. */
     const val MAX_PLAINTEXT_BYTES = 256 * 1024 * 1024
 
-    private fun deriveKey(passphrase: CharArray, salt: ByteArray, iterations: Int): SecretKeySpec {
+    internal fun deriveKey(passphrase: CharArray, salt: ByteArray, iterations: Int): SecretKeySpec {
         val spec = PBEKeySpec(passphrase, salt, iterations, 256)
         try {
             val bytes = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).encoded

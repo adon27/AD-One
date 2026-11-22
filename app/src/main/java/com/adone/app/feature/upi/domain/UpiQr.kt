@@ -144,7 +144,7 @@ object UpiQr {
 
     /** Drops control characters and collapses whitespace so a QR cannot inject odd text into the screen. */
     private fun clean(value: String): String =
-        value.map { if (it.isWhitespace()) ' ' else it }.filter { !it.isISOControl() && it != '�' }
+        value.map { if (it.isWhitespace()) ' ' else it }.filter { Character.getType(it) != Character.FORMAT.toInt() && !it.isISOControl() && it != '�' }
             .joinToString("").replace(Regex(""" +"""), " ").trim()
 }
 

@@ -39,6 +39,10 @@ data class ImportResult(
     val rowsSkipped: Int,
     /** Vault rows present in the snapshot that could not be imported because the vault was locked. */
     val vaultRowsSkipped: Int,
+    /** Private files (documents, photos, recordings) put back by a restore; 0 for records-only backups. */
+    val filesRestored: Int = 0,
+    /** Whether the backup carried files at all. */
+    val filesIncluded: Boolean = false,
 )
 
 class SnapshotFormatException(message: String) : Exception(message)

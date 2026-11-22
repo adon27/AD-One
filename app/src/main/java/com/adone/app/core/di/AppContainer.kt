@@ -24,8 +24,9 @@ class AppContainer(context: Context, database: AppDatabase? = null) {
     val vaultSession = VaultSession(vaultCrypto)
     val reminderCenter = ReminderCenter(appContext, db.reminderDao(), db.safetyCheckinDao())
     val snapshotCodec = SnapshotCodec(db)
-    val backupManager = BackupManager(appContext, snapshotCodec, settings, reminderCenter)
+    val fileStore = com.adone.app.core.files.FileStore(appContext)
+    val fileJanitor = com.adone.app.core.files.FileJanitor(db, fileStore)
+    val backupManager = BackupManager(appContext, snapshotCodec, settings, reminderCenter, fileStore, fileJanitor)
     val syncEngine = SyncEngine(appContext, snapshotCodec, settings, prefsCrypto, reminderCenter)
     val workScheduler = WorkScheduler(appContext)
-    val fileStore = com.adone.app.core.files.FileStore(appContext)
 }

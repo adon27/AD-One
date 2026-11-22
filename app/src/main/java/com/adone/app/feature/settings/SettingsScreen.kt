@@ -71,11 +71,13 @@ fun SettingsScreen(nav: NavHostController) {
     }
 
     // Permission state is re-read every time the user comes back from system settings.
+    var fileStats by remember { mutableStateOf(vm.backupFileStats()) }
     var canNotify by remember { mutableStateOf(Notifier.canPost(context)) }
     var exactAlarms by remember { mutableStateOf(container.reminderCenter.canScheduleExact()) }
     LifecycleResumeEffect(Unit) {
         canNotify = Notifier.canPost(context)
         exactAlarms = container.reminderCenter.canScheduleExact()
+        fileStats = vm.backupFileStats()
         onPauseOrDispose { }
     }
 
@@ -89,9 +91,10 @@ fun SettingsScreen(nav: NavHostController) {
     var confirmErase2 by rememberSaveable { mutableStateOf(false) }
     var editCurrency by rememberSaveable { mutableStateOf(false) }
     var editSync by rememberSaveable { mutableStateOf(false) }
+    var includeFiles by rememberSaveable { mutableStateOf(true) }
 
     val createBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(BackupManager.MIME)) { uri ->
-        if (uri != null && pending == Pending.BACKUP) vm.backup(uri, passphrase)
+        if (uri != null && pending == Pending.BACKUP) vm.backup(uri, passphrase, includeFiles)
         pending = Pending.NONE; passphrase = ""
     }
     val openBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -200,6 +203,12 @@ fun SettingsScreen(nav: NavHostController) {
                         else "Vault is locked: open and unlock the Vault first if you want its items in the backup.",
                         color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 4.dp),
                     )
+                    SwitchRow(
+                        "Include documents, photos and recordings", includeFiles, { includeFiles = it },
+                        description = if (fileStats.first == 0) "No files stored yet"
+                        else "${fileStats.first} file${if (fileStats.first == 1) "" else "s"}, about ${"%.1f".format(fileStats.second / 1048576.0)} MB. Scans, PDFs, receipt photos, recordings and ID wallet pictures.",
+                        modifier = Modifier.testTag("switch_backup_files"),
+                    )
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { requireAuth("Back up data") { askPassphraseFor = Pending.BACKUP } }, enabled = !busy, modifier = Modifier.testTag("btn_backup")) { Text("Back up now") }
                         OutlinedButton(onClick = { requireAuth("Restore data") { openBackup.launch(arrayOf("*/*")) } }, enabled = !busy, modifier = Modifier.testTag("btn_restore")) { Text("Restore") }
@@ -211,7 +220,7 @@ fun SettingsScreen(nav: NavHostController) {
                     SwitchRow(
                         "Automatic daily backup", s.autoBackupEnabled,
                         onChange = { on -> if (on) askPassphraseFor = Pending.AUTO_BACKUP else vm.disableAutoBackup() },
-                        description = "Keeps the 7 most recent backups in a folder you choose",
+                        description = "Keeps the 7 most recent backups in a folder you choose. Records only: files and the vault are not included.",
                     )
                     if (s.lastBackupAt > 0) {
                         Text(

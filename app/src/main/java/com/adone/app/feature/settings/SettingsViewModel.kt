@@ -95,16 +95,29 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         c.workScheduler.scheduleBriefing(enabled, minute)
     }
 
-    fun backup(uri: Uri, passphrase: String) = task {
+    /** Count and total bytes of the private files (documents, photos, recordings) a backup can include. */
+    fun backupFileStats(): Pair<Int, Long> = c.backupManager.fileStats()
+
+    fun backup(uri: Uri, passphrase: String, includeFiles: Boolean) = task {
         val vault = c.vaultSession.bridgeOrNull()
-        c.backupManager.backupTo(uri, passphrase.toCharArray(), vault)
-        if (vault != null) "Backup saved, including the vault." else "Backup saved. The vault was locked, so vault items are not in this backup."
+        val files = c.backupManager.backupTo(uri, passphrase.toCharArray(), vault, includeFiles)
+        buildString {
+            append("Backup saved")
+            append(if (includeFiles) " with $files file${if (files == 1) "" else "s"}." else " (records only, no files).")
+            append(if (vault != null) " The vault, authenticator and ID wallet are included." else " The vault was locked, so vault, authenticator and ID wallet entries are not in this backup.")
+        }
     }
 
     fun restore(uri: Uri, passphrase: String) = task {
         val result = c.backupManager.restoreFrom(uri, passphrase.toCharArray(), c.vaultSession.bridgeOrNull())
         buildString {
-            append("Restored ${result.rowsApplied} records.")
+            append("Restored ${result.rowsApplied} records")
+            append(
+                when {
+                    result.filesIncluded -> " and ${result.filesRestored} file${if (result.filesRestored == 1) "" else "s"}."
+                    else -> ". This backup held records only, so documents, photos and recordings on this phone were left as they are."
+                }
+            )
             if (result.vaultRowsSkipped > 0) {
                 append(" ${result.vaultRowsSkipped} vault items were skipped because the vault is locked: unlock it and restore again to bring them in.")
             }
@@ -128,8 +141,14 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         c.settings.setSyncResult(0, "")
         c.settings.setAutoBackup(false, "", "")
         c.settings.setBackupResult(0, "")
+        // A recording in progress would otherwise write a new file and row right after the wipe.
+        runCatching { c.appContext.stopService(Intent().setClassName(c.appContext, "com.adone.app.feature.recorder.RecorderService")) }
+        kotlinx.coroutines.delay(500)
         withContext(Dispatchers.IO) {
             c.snapshotCodec.wipeAll(); c.fileStore.wipeAll()
+            java.io.File(c.appContext.filesDir, "restore_staging").deleteRecursively()
+            c.appContext.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+            runCatching { c.appContext.getSystemService(android.content.ClipboardManager::class.java)?.clearPrimaryClip() }
             // Per-feature private caches and preferences that live outside the database and FileStore.
             java.io.File(c.appContext.filesDir, "weather_cache").deleteRecursively()
             c.appContext.getSharedPreferences("weather_prefs", android.content.Context.MODE_PRIVATE).edit().clear().commit()
@@ -202,7 +221,7 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
 
     fun syncNow() = task {
         when (val outcome = c.syncEngine.sync(c.vaultSession.bridgeOrNull())) {
-            is SyncOutcome.Success -> "Sync complete. ${outcome.rowsPulled} changes received." +
+            is SyncOutcome.Success -> "Sync complete. ${outcome.rowsPulled} changes received.".also { runCatching { c.fileJanitor.clean() } } +
                 if (outcome.vaultRowsSkipped > 0) " Vault items were not merged because the vault is locked." else ""
             is SyncOutcome.Failure -> outcome.message
             SyncOutcome.NotConfigured -> "Set up sync first."

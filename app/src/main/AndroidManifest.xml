@@ -98,6 +98,21 @@
             </intent-filter>
         </receiver>
 
+        <!--
+          ML Kit (on-device text recognition) pulls in Google's "datatransport" telemetry uploader.
+          AD ONE must not send anything from text recognition, so the upload backend and both of its
+          schedulers are removed from the app. Recognition itself runs entirely on the device.
+        -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
+        <service
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+            tools:node="remove" />
+        <receiver
+            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+            tools:node="remove" />
+
         <!-- Keeps a voice recording running while the app is in the background. Started only by the user. -->
         <service
             android:name=".feature.recorder.RecorderService"

@@ -77,7 +77,8 @@ class MaintenanceWorker(ctx: Context, params: WorkerParameters) : CoroutineWorke
 class SyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result =
         when (val outcome = applicationContext.container.syncEngine.sync(vault = null)) {
-            is SyncOutcome.Success, SyncOutcome.NotConfigured -> Result.success()
+            is SyncOutcome.Success -> { runCatching { applicationContext.container.fileJanitor.clean() }; Result.success() }
+            SyncOutcome.NotConfigured -> Result.success()
             is SyncOutcome.Failure -> when {
                 outcome.retryable && runAttemptCount < 3 -> Result.retry()
                 else -> {

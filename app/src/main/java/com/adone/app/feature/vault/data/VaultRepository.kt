@@ -132,10 +132,17 @@ class VaultRepository(
     }
 
     /** Removes the empty document the system created when an export is cancelled afterwards. Best effort. */
+    /** True only for a document that holds nothing yet: never delete a file the user already had. */
+    private fun emptyDocument(uri: Uri): Boolean = try {
+        (resolver.openFileDescriptor(uri, "r")?.use { it.statSize } ?: -1L) == 0L
+    } catch (e: Exception) {
+        false
+    }
+
     suspend fun discardDocument(uri: Uri) {
         withContext(Dispatchers.IO) {
             try {
-                DocumentsContract.deleteDocument(resolver, uri)
+                if (emptyDocument(uri)) DocumentsContract.deleteDocument(resolver, uri) else false
             } catch (e: Exception) {
                 false
             }

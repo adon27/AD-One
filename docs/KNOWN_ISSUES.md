@@ -84,6 +84,10 @@ Needs checking on a real phone (emulator cannot prove these)
 - **Memory**: straightening a 12-megapixel scan page peaks around 100 MB; low-memory phones may struggle with many pages.
 
 Other
+- **Text recognition and telemetry.** The recognition library (Google ML Kit) bundles Google's telemetry uploader. Since 1.2.1
+  the uploader and both of its schedulers are removed from the app and are absent from the release manifest. Whether 1.2.0
+  transmitted anything was never measured; no network capture has been done on either version, so "nothing is sent" rests on
+  the removed components, not on a traffic test.
 - **Text recognition is the one machine-learning component** (on-device, no cloud). The original brief excluded AI; this was added
   at the owner's request for receipt and document reading. Everything built on it is plain rules.
 - **Weather needs the internet** and sends the searched place name or coordinates rounded to about 1 km to Open-Meteo. Nothing else leaves the phone.
@@ -92,3 +96,4 @@ Other
 - Opening a system file picker locks the vault, authenticator and wallet; import/export ask you to unlock again afterwards.
 - A photo taken for the ID wallet exists briefly as an unencrypted temporary file before it is encrypted and deleted.
 - Resetting the vault also removes authenticator accounts and ID wallet cards on that phone (they share one encryption key).
+

@@ -47,10 +47,13 @@ class FileStore(private val context: Context) {
 
     fun clearTemp() { dir(Area.TEMP).listFiles()?.forEach { it.delete() } }
 
+    /** Removes every copy made for sharing (decrypted wallet pictures included). Called at every app start. */
+    fun clearShare() { File(context.cacheDir, "share").deleteRecursively() }
+
     /** Removes every stored file. Used by "Erase all data". */
     fun wipeAll() {
         Area.entries.forEach { a -> dir(a).listFiles()?.forEach { it.delete() } }
-        File(context.cacheDir, "share").listFiles()?.forEach { it.delete() }
+        clearShare()
     }
 
     /**
@@ -58,9 +61,11 @@ class FileStore(private val context: Context) {
      * Only called for an explicit user action (Share / Open with).
      */
     fun shareUri(source: File, displayName: String): Uri {
-        val shareDir = File(context.cacheDir, "share").apply { mkdirs() }
-        // Keep the share folder from growing: it only ever needs the file being shared right now.
-        shareDir.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 60 * 60 * 1000 }?.forEach { it.delete() }
+        val root = File(context.cacheDir, "share").apply { mkdirs() }
+        // Copies from earlier shares are removed once they are an hour old (and all of them at every app start).
+        root.listFiles()?.filter { System.currentTimeMillis() - it.lastModified() > 60 * 60 * 1000 }?.forEach { it.deleteRecursively() }
+        // A fresh random folder per share: a URI granted for one share can never be reused to read a later file.
+        val shareDir = File(root, UUID.randomUUID().toString()).apply { mkdirs() }
         val safeName = displayName.replace(Regex("""[^\w.\- ]"""), "_").take(80).ifBlank { source.name }
         val target = File(shareDir, safeName)
         source.copyTo(target, overwrite = true)

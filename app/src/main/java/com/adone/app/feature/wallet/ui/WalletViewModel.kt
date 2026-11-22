@@ -213,7 +213,10 @@ class WalletViewModel(private val repo: WalletRepository) : ViewModel() {
 
     val captureDir: File get() = repo.captureDir()
 
-    fun attachCapture(front: Boolean, captured: File) = attach(front) { repo.encodeCapture(captured) }
+    fun attachCapture(front: Boolean, captured: File) {
+        if (draft == null || imageBusy) { runCatching { captured.delete() }; return }
+        attach(front) { repo.encodeCapture(captured) }
+    }
     fun attachPicked(front: Boolean, uri: Uri) = attach(front) { repo.encodePicked(uri) }
 
     private fun attach(front: Boolean, read: suspend () -> ByteArray?) {

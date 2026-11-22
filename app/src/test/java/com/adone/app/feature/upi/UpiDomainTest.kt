@@ -265,8 +265,10 @@ class UpiDomainTest {
 
     @Test fun successForADifferentReferenceIsNotTrusted() {
         assertEquals(UpiStatus.UNCONFIRMED, UpiResponse.parse("Status=SUCCESS&txnRef=OTHER", "AD1").status)
-        // Apps that omit the reference are still believed.
-        assertEquals(UpiStatus.SUCCESS, UpiResponse.parse("Status=SUCCESS", "AD1").status)
+        // A bare "SUCCESS" with no reference could come from any app answering the intent: the user is asked instead.
+        assertEquals(UpiStatus.UNCONFIRMED, UpiResponse.parse("Status=SUCCESS", "AD1").status)
+        // Our own reference echoed back (any case) is trusted.
+        assertEquals(UpiStatus.SUCCESS, UpiResponse.parse("Status=SUCCESS&txnRef=ad1", "AD1").status)
     }
 
     @Test fun nullAndUndefinedValuesBecomeEmpty() {

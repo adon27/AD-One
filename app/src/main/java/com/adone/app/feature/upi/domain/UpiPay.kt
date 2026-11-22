@@ -61,7 +61,9 @@ object UpiResponse {
         val reported = fields["status"].orEmpty().lowercase()
         val status = when {
             reported == "success" || reported == "successful" ->
-                if (expectedRef.isNotEmpty() && ref.isNotEmpty() && !ref.equals(expectedRef, ignoreCase = true)) UpiStatus.UNCONFIRMED
+                // Any app can answer the intent with the word SUCCESS. Only a reply that echoes the reference we
+                // generated for this payment is trusted; anything else is left for the user to confirm.
+                if (expectedRef.isNotEmpty() && !ref.equals(expectedRef, ignoreCase = true)) UpiStatus.UNCONFIRMED
                 else UpiStatus.SUCCESS
             reported.startsWith("fail") || reported == "declined" -> UpiStatus.FAILED
             else -> UpiStatus.UNCONFIRMED

@@ -1,4 +1,39 @@
-# AD ONE 1.2.0 — Release Notes
+# AD ONE 1.2.1 — Release Notes
+
+Android 14 or newer, 64-bit phones. Installs over 1.1.0 and 1.2.0 and keeps your data.
+
+| | |
+|---|---|
+| File | `release/AD-ONE-release.apk` |
+| Version | 1.2.1 (versionCode 4) |
+| Size | 45,099,047 bytes |
+| SHA-256 | `706e303b46b9a0844882495ccb90b1d8a08b5edf4268e3a43e52ffd7c8087bc4` |
+| Signing certificate SHA-256 | `a0dc49c873fe69141c1f3af2a6ff49e27ed2344c274657c9736edfe7f002a948` |
+| Database schema | version 3 (unchanged from 1.2.0) |
+
+## What changed since 1.2.0
+
+- **Backups can now include your files.** "Back up now" has a switch to include scanned documents, PDFs, processed images,
+  receipt photos, recordings and ID wallet pictures in the same encrypted file. A damaged, cut-off or wrong-passphrase backup
+  changes nothing on the phone. Backups from 1.1.0 and 1.2.0 still restore. Automatic daily backups and sync stay records-only.
+- **Text recognition fixed in the release build** (it returned nothing in the first 1.2.0 candidate) **and its telemetry uploader removed.**
+- **UPI:** a "success" reply is trusted only when it carries AD ONE's own payment reference; otherwise you are asked.
+  Invisible characters are stripped from payee names.
+- **ID wallet:** shared pictures no longer linger in a cache; a capture that cannot be attached is deleted.
+- **Erase all data** also stops a running recording and clears caches and the clipboard.
+- **Files whose records were deleted** by a restore or sync are removed from the phone.
+- Cancelling an authenticator or vault export never deletes a file you already had.
+- Cosmetic: PDF merge size label, notes list preview, wallet form error.
+
+## Verified for 1.2.1 (Android 14 emulator only)
+
+798 unit tests; 31 on-device tests including seven for backup with files; signed 1.2.1 installed over signed 1.2.0 with data
+kept; a receipt image read and fully parsed in the signed release; a backup with one file made and restored through the
+Settings screen. The full tool-by-tool pass was done on the 1.2.0 candidate, not repeated on 1.2.1.
+Not verified: anything on a physical phone, and no network traffic capture. See `docs/KNOWN_ISSUES.md`.
+
+---
+# Earlier: AD ONE 1.2.0
 
 Android 14 or newer, 64-bit phones. Offline-first, no accounts, no analytics. Installs over 1.1.0 and keeps your data.
 
