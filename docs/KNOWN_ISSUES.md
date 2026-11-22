@@ -67,9 +67,9 @@ Not possible by design
 
 Not built yet
 - **Passkeys and Android autofill** for the password manager.
-- **Files are not in backup or sync.** Scanned documents, PDFs, processed images, receipt photos, ID wallet pictures and
-  recordings are private files; the encrypted backup and sync cover database records only. Restoring on another phone brings
-  back the records (and wallet card details) but not those files.
+- **Files are in manual backups (since 1.2.1) but not in sync or automatic backups.** "Back up now" can include scanned
+  documents, PDFs, processed images, receipt photos, recordings and ID wallet pictures. Sync and the automatic daily backup
+  still carry database records only. ID wallet pictures are included, and restored, only while the vault is unlocked.
 - Steam and counter-based (HOTP) authenticator codes; encrypted exports from other authenticator / password apps
   (export unencrypted from the other app, import, then delete the file).
 - Scanned PDFs have no hidden text layer; recognised text is stored beside the file for search and copy.
