@@ -142,18 +142,27 @@ object QrDecoder {
     }
 
     /** Decodes a still image (for "pick from gallery"). */
+    /**
+     * Decodes a still image (for "pick from gallery"): screenshots, saved QR images, photos of stickers.
+     * Handles dark-mode (inverted) codes, coloured and stylised codes, transparent backgrounds, and a code that
+     * is only a small part of the picture. See [QrImageDecoder]. Call off the main thread.
+     */
     fun decodeBitmap(bitmap: Bitmap, qrOnly: Boolean = true): String? {
-        val scaled = if (maxOf(bitmap.width, bitmap.height) > 1600) {
-            val f = 1600f / maxOf(bitmap.width, bitmap.height)
-            Bitmap.createScaledBitmap(bitmap, (bitmap.width * f).toInt(), (bitmap.height * f).toInt(), true)
+        val longSide = maxOf(bitmap.width, bitmap.height)
+        val scaled = if (longSide > 2400) {
+            val f = 2400f / longSide
+            Bitmap.createScaledBitmap(bitmap, (bitmap.width * f).toInt().coerceAtLeast(1), (bitmap.height * f).toInt().coerceAtLeast(1), true)
         } else bitmap
-        val pixels = IntArray(scaled.width * scaled.height)
-        scaled.getPixels(pixels, 0, scaled.width, 0, 0, scaled.width, scaled.height)
-        val source = RGBLuminanceSource(scaled.width, scaled.height, pixels)
         return try {
-            reader(qrOnly).decodeWithState(BinaryBitmap(HybridBinarizer(source))).text
+            val pixels = IntArray(scaled.width * scaled.height)
+            scaled.getPixels(pixels, 0, scaled.width, 0, 0, scaled.width, scaled.height)
+            QrImageDecoder.decode(pixels, scaled.width, scaled.height, qrOnly)
         } catch (e: Exception) {
             null
+        } catch (e: OutOfMemoryError) {
+            null
+        } finally {
+            if (scaled !== bitmap) scaled.recycle()
         }
     }
 }
