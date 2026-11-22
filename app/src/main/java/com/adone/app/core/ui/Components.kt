@@ -4,6 +4,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -153,7 +155,11 @@ fun AdCard(
             )
         }
     } else if (onClick != null) {
-        Card(onClick = onClick, modifier = modifier.fillMaxWidth(), colors = colors, border = border) {
+        // Cards give a little under the finger so a tap feels acknowledged before the next screen appears.
+        val source = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+        val pressed by source.collectIsPressedAsState()
+        val scale by androidx.compose.animation.core.animateFloatAsState(if (pressed) 0.98f else 1f, label = "cardPress")
+        Card(onClick = onClick, modifier = modifier.fillMaxWidth().graphicsLayer { scaleX = scale; scaleY = scale }, colors = colors, border = border, interactionSource = source) {
             Column(Modifier.padding(16.dp), content = content)
         }
     } else {

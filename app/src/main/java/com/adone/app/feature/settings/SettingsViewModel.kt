@@ -40,6 +40,10 @@ object SettingsRules {
         if (url.isBlank()) "Enter the server address" else Validate.url(url, httpsOnly = !allowHttp)
 }
 
+/** Preference files and private folders, owned by individual features, that "Erase all data" must also remove. */
+private val ERASE_PREFS = listOf("vault_autofill_links", "news_prefs", "smscapture_prefs", "reading_prefs")
+private val ERASE_DIRS = listOf("news_cache", "nettools", "ittools", "webadmin")
+
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     val settings: StateFlow<Settings?> = c.settings.settings.let { flow ->
         MutableStateFlow<Settings?>(null).also { out -> viewModelScope.launch { flow.collect { out.value = it } } }
@@ -90,6 +94,7 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
         }
     }
 
+    fun setTheme(mode: String, accent: String) = viewModelScope.launch { c.settings.setTheme(mode, accent) }
     fun setCurrency(symbol: String) = viewModelScope.launch { c.settings.setCurrencySymbol(symbol) }
     fun setAppLock(enabled: Boolean) = viewModelScope.launch { c.settings.setAppLock(enabled) }
     fun setLockTimeout(seconds: Int) = viewModelScope.launch { c.settings.setLockTimeout(seconds) }
@@ -158,6 +163,11 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
             // Per-feature private caches and preferences that live outside the database and FileStore.
             java.io.File(c.appContext.filesDir, "weather_cache").deleteRecursively()
             c.appContext.getSharedPreferences("weather_prefs", android.content.Context.MODE_PRIVATE).edit().clear().commit()
+            // Every other feature's private preferences and caches (links, mappings, history, saved hosts).
+            for (name in ERASE_PREFS) runCatching { c.appContext.getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit() }
+            for (dir in ERASE_DIRS) runCatching { java.io.File(c.appContext.filesDir, dir).deleteRecursively() }
+            // The website monitor keeps its sites in memory and has a background job: forget both.
+            runCatching { com.adone.app.feature.webadmin.data.WebStore.forget(); com.adone.app.feature.webadmin.work.WebAdminMonitor.ensureScheduled(c.appContext) }
         }
         c.vaultSession.lock()
         runCatching { c.vaultCrypto.deleteKey() }

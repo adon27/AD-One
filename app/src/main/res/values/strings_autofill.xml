@@ -1,0 +1,4 @@
+<resources>
+    <!-- Name of the autofill service in Android's "Autofill service" list. -->
+    <string name="autofill_service_label">AD ONE vault</string>
+</resources>

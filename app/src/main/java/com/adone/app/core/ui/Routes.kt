@@ -1,6 +1,13 @@
 package com.adone.app.core.ui
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.material.icons.filled.NetworkCheck
+import androidx.compose.material.icons.filled.CleaningServices
+import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.filled.Sms
+import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.DocumentScanner
@@ -79,6 +86,13 @@ object Routes {
     const val RECORDER = "recorder"
     const val WEATHER = "weather"
     const val PLACES = "places"
+    const val WEBADMIN = "webadmin"
+    const val IT_TOOLS = "ittools"
+    const val NET_TOOLS = "nettools"
+    const val CLEANER = "cleaner"
+    const val READING = "reading"
+    const val SMS_CAPTURE = "smscapture"
+    const val NEWS = "news"
 }
 
 data class ModuleInfo(val route: String, val title: String, val tagline: String, val icon: ImageVector)
@@ -115,6 +129,13 @@ val TOOLS: List<ToolInfo> = listOf(
     ToolInfo(Routes.RECORDER, "Voice Recorder", "High-quality stereo recording", Icons.Filled.Mic, "Everyday"),
     ToolInfo(Routes.WEATHER, "Weather", "Forecast for any place", Icons.Filled.WbSunny, "Everyday"),
     ToolInfo(Routes.PLACES, "Places & Navigation", "Saved places, open in your maps app", Icons.Filled.Place, "Everyday"),
+    ToolInfo(Routes.NEWS, "Daily News", "Headlines for Kerala, India and the world", Icons.Filled.Newspaper, "Read"),
+    ToolInfo(Routes.SMS_CAPTURE, "Bank SMS", "Turn bank messages into Finance entries", Icons.Filled.Sms, "Money"),
+    ToolInfo(Routes.READING, "Reading Corner", "Five ideas a day from great books", Icons.Filled.AutoStories, "Read"),
+    ToolInfo(Routes.CLEANER, "Storage Cleaner", "Junk, duplicates, large files, folder sizes", Icons.Filled.CleaningServices, "Device"),
+    ToolInfo(Routes.NET_TOOLS, "Network Diagnostics", "Speed test, ping, DNS, Wi-Fi and more", Icons.Filled.NetworkCheck, "IT & Network"),
+    ToolInfo(Routes.IT_TOOLS, "IT Toolbox", "Hashes, JSON, JWT, regex, logs, SSH and more", Icons.Filled.Terminal, "IT & Network"),
+    ToolInfo(Routes.WEBADMIN, "Websites & Security", "Uptime, SSL, DNS, mail and security checks for your sites", Icons.Filled.Language, "IT & Network"),
 )
 /** Creates a ViewModel whose dependencies come from the [AppContainer]. */
 @Composable

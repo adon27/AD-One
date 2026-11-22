@@ -29,6 +29,22 @@ object DashboardText {
 
     private fun s(n: Int) = if (n == 1) "" else "s"
 
+    /** Label under a round quick-action button: short enough for one line. */
+    fun quickLabel(title: String): String = when {
+        title.startsWith("Scan & Pay") -> "Pay"
+        title.startsWith("Document Scanner") -> "Scan"
+        title.startsWith("Voice Recorder") -> "Record"
+        title.startsWith("Authenticator") -> "2FA"
+        else -> title.substringBefore(" (").substringBefore(" & ").split(' ').first()
+    }
+
+    /** What the header rings show, in words, for screen readers. */
+    fun ringsDescription(minuteOfDay: Int, habitsDone: Int, habitsScheduled: Int, waterMl: Int, waterGoalMl: Int): String = buildList {
+        add("${(minuteOfDay.coerceIn(0, 1440)) * 100 / 1440} percent of today has passed")
+        if (habitsScheduled > 0) add("$habitsDone of $habitsScheduled habits done")
+        if (waterGoalMl > 0 && waterMl > 0) add("$waterMl of $waterGoalMl millilitres of water")
+    }.joinToString(", ")
+
     fun clock(ms: Long): String {
         val total = (ms.coerceAtLeast(0) / 1000)
         val h = total / 3600; val m = (total % 3600) / 60; val sec = total % 60

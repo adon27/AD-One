@@ -2,12 +2,21 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Bank SMS capture: read on demand, only while its screen is open; nothing is sent anywhere. No receiver. -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <!-- Storage Cleaner: read and delete files in shared storage; granted by the user under Special app access > All files access. -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Wi-Fi analyser: read the current connection and scan results; CHANGE is needed only to ask for a scan. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission
@@ -82,6 +91,36 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Autofill: offers vault logins to other apps and browsers. Only the system can bind to it. -->
+        <service
+            android:name=".feature.vault.autofill.AdOneAutofillService"
+            android:exported="true"
+            android:label="@string/autofill_service_label"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.autofill"
+                android:resource="@xml/autofill_service" />
+        </service>
+
+        <!-- Opened only through AD ONE's own PendingIntents: choose a login to fill / save a new login. -->
+        <activity
+            android:name=".feature.vault.autofill.AutofillAuthActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AdOne.Autofill"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".feature.vault.autofill.AutofillSaveActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AdOne.Autofill"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Home-screen widget with direct buttons to tools and modules. Shows no personal data. -->
         <receiver

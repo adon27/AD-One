@@ -140,6 +140,9 @@ fun SettingsScreen(nav: NavHostController) {
         ) {
             if (busy) item { LinearProgressIndicator(Modifier.fillMaxWidth(), color = AdColors.Blue, trackColor = AdColors.Surface2) }
 
+            item { SectionHeader("Appearance") }
+            item { AppearanceCard(s.themeMode, s.accent) { mode, accent -> vm.setTheme(mode, accent) } }
+
             item { SectionHeader("General") }
             item {
                 AdCard(onClick = { editCurrency = true }, modifier = Modifier.testTag("setting_currency")) {
@@ -287,9 +290,10 @@ fun SettingsScreen(nav: NavHostController) {
             }
             item { SectionHeader("About") }
             item {
-                AdCard {
+                AdCard(onClick = { nav.navigate(ABOUT_ROUTE) { launchSingleTop = true } }, modifier = Modifier.testTag("btn_about")) {
                     Text("AD ONE ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-                    Text("Offline-first. No accounts, no analytics, no AI.", color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall)
+                    Text("Developer: $DEVELOPER_NAME", color = AdColors.Text, style = MaterialTheme.typography.bodyMedium)
+                    Text("Offline-first. No accounts, no ads, no analytics. Tap for more.", color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

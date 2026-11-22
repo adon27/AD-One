@@ -127,3 +127,57 @@ Other
 - Shortcut icons are generated letter icons, not the module icons.
 - "Add to home screen" depends on the launcher. Some launchers do not let apps request shortcuts or widgets; add the widget
   from the launcher's own widget list in that case. Tested with the stock Android 14 emulator launcher only.
+
+
+## Added in 1.4.0: limits and what is not verified
+
+All of 1.4.0 was built quickly and verified only by unit tests and a smoke test on the Android 14 emulator. None of it has run on a physical phone.
+
+Appearance
+- Light theme and accent colours are new. Screens were written for the dark look first; an individual screen may have a colour that reads poorly in light mode. Scanned documents, receipts, generated QR codes and the home-screen widget keep fixed colours on purpose.
+- The app's launch splash stays black in every theme.
+
+Password autofill
+- Usernames and passwords only. **No passkeys, no one-time codes, no keyboard (inline) suggestions**; Android shows its dropdown instead.
+- Chrome and Chromium browsers need "Autofill using another service" switched on in the browser's own settings. Apps that block autofill get nothing.
+- Websites are matched by registrable domain with a small built-in suffix list, not the full Public Suffix List. Browsers are recognised by package name. Native apps are never guessed: you pick the login once and confirm it.
+- Not tested in any real browser or app; the save prompt may appear at odd moments or not at all in some apps.
+
+Bank SMS capture
+- Parsing rules were written from knowledge of how Indian banks word their alerts, not from captured messages. Expect misses and occasional wrong counterparties; every entry is reviewed before it is added.
+- Any message mentioning an OTP, an offer or a future debit is ignored, even if it also reports a real transaction.
+- Foreign-currency amounts must be corrected by hand. Card-bill payments appear as two entries. The permission may need "Allow restricted settings" on phones that block it for sideloaded apps.
+- Messages are read only while the screen is open; nothing is stored except the transactions you add.
+
+Daily News
+- Needs the internet. Requests go to Google News and the listed publishers, which see your IP address and the section or search words, including a town you type. Only headlines are shown; stories open in your browser.
+- "+N more sources" and the Today digest use a similarity rule that can merge or miss stories. The Malayalam feed was not verified. No images, no background refresh, no notifications. Headlines older than three days are dropped from the offline copy.
+
+Reading Corner
+- 70 books, 392 idea cards written for this app in its own words; they introduce a book's ideas and are not a replacement for it. A few books' cards (Business Sutra, Sadhana, How I Taught My Grandmother to Read, Let's Talk Money, Wings of Fire) were written from memory and deserve a read-through. Some authors' claims (Why We Sleep, Breath) are disputed and are worded as the author's view.
+- Read marks and the streak are not in backups; saved ideas are (as notes).
+
+Storage Cleaner
+- Needs "All files access". Without root it **cannot** clear other apps' caches, read `Android/data` or `Android/obb`, find leftovers of uninstalled apps, clean system areas or freeze apps. It links to each app's storage page instead.
+- Deletion is permanent; there is no recycle bin. Protected: `Android/`, hidden files and folders, backup and key files; DCIM, Pictures and Documents are never treated as junk.
+- Never run against a real phone's storage.
+
+Network Diagnostics
+- Speed tests use Cloudflare's public endpoints (or your own LibreSpeed server). Long and stress tests use a lot of data; a cap (default 2 GB) and an extra confirmation on metered connections apply. Tests stop when you leave the screen.
+- Ping and traceroute use the phone's `ping` program, with a TCP fallback; some phones restrict it. Traceroute hop times are estimates. The Wi-Fi analyser needs location permission and location switched on, and Android limits how often it may scan.
+- The port checker tests one host you confirm you are authorised to test, at most 100 ports.
+
+Websites & Security
+- Background checks run at most every 15 minutes (Android's limit) and only while the phone allows background work; this is not a replacement for a hosted uptime monitor.
+- The security review is passive (configuration, headers, TLS, DNS, well-known exposed paths). It is **not a penetration test**.
+- Screenshot comparison is the least certain part and was not verified. Core Web Vitals depend on Google's PageSpeed API and its quota. Domain data depends on the registry offering RDAP. Monitoring notifications use the reminders channel.
+- Sites, history and alerts are stored in the app's private files and are **not in backups or sync**.
+
+IT Toolbox
+- The MAC vendor table (about 1,500 prefixes) was written from memory, not generated from the IEEE registry; treat a vendor name as a hint.
+- SSH and remote shortcuts hand off to other apps (`ssh://`, `rdp://`, `vnc://`); there is no built-in terminal and passwords or keys are never stored. Hand-offs and Wake-on-LAN were not tested.
+- A runaway regular expression is abandoned after 2 seconds but may keep one processor core busy until the app restarts.
+- Saved connections are not in backups or sync.
+
+Fixed in 1.4.0
+- Finance never created its default categories (present since 1.1.0).

@@ -12,7 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import com.adone.app.core.ui.enterStagger
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Construction
@@ -86,12 +91,25 @@ fun HomeShell(nav: NavHostController, tab: Int, onTab: (Int) -> Unit) {
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(bottom = padding.calculateBottomPadding())) {
-            when (tab) {
-                0 -> DashboardScreen(nav, onOpenTools = { onTab(2) })
-                1 -> ModulesScreen(nav)
-                2 -> ToolsScreen(nav)
-                3 -> SearchScreen(nav)
-                else -> SettingsScreen(nav)
+            // Tabs cross-fade with a small sideways move in the direction of travel.
+            val still = com.adone.app.core.ui.rememberReducedMotion()
+            androidx.compose.animation.AnimatedContent(
+                targetState = tab,
+                transitionSpec = {
+                    val ms = if (still) 0 else com.adone.app.core.ui.Motion.STANDARD
+                    val dir = if (targetState > initialState) 1 else -1
+                    (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms)) + androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(ms)) { dir * it / 12 })
+                        .togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(ms / 2)))
+                },
+                label = "tab",
+            ) { shown ->
+                when (shown) {
+                    0 -> DashboardScreen(nav, onOpenTools = { onTab(2) })
+                    1 -> ModulesScreen(nav)
+                    2 -> ToolsScreen(nav)
+                    3 -> SearchScreen(nav)
+                    else -> SettingsScreen(nav)
+                }
             }
         }
     }
@@ -108,9 +126,11 @@ private fun ModulesScreen(nav: NavHostController) {
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
-            items(MODULES, key = { it.route }) { m ->
-                AdCard(onClick = { nav.navigate(m.route) { launchSingleTop = true } }, onLongClick = { com.adone.app.core.shortcuts.Shortcuts.pin(pinContext, m.route) }, onLongClickLabel = "Add to home screen", modifier = Modifier.testTag("module_${m.route}")) {
-                    Icon(m.icon, contentDescription = null, tint = AdColors.Blue, modifier = Modifier.size(28.dp))
+            itemsIndexed(MODULES, key = { _, it -> it.route }) { index, m ->
+                AdCard(onClick = { nav.navigate(m.route) { launchSingleTop = true } }, onLongClick = { com.adone.app.core.shortcuts.Shortcuts.pin(pinContext, m.route) }, onLongClickLabel = "Add to home screen", modifier = Modifier.enterStagger(index, "modules").testTag("module_${m.route}")) {
+                    Box(Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(AdColors.Blue.copy(alpha = 0.14f)), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                        Icon(m.icon, contentDescription = null, tint = AdColors.Blue, modifier = Modifier.size(24.dp))
+                    }
                     Text(m.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(m.tagline, style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)
                 }

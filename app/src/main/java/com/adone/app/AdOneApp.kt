@@ -82,6 +82,8 @@ class AdOneApp : Application() {
                     // Alarms are derived state: rebuild them on every cold start (covers force-stop and updates).
                     "Reminders" to { c.reminderCenter.rescheduleAll(); "Alarms rebuilt from your records" },
                     "Scheduled jobs" to { c.workScheduler.ensureScheduled(); "In place" },
+                    // Website monitoring runs only when at least one site is being watched.
+                    "Website monitor" to { com.adone.app.feature.webadmin.work.WebAdminMonitor.ensureScheduled(this@AdOneApp); "In place" },
                 ),
             )
             if (report.steps.any { it.name == "Database opens" && !it.ok }) {

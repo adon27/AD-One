@@ -1,0 +1,2812 @@
+{
+ "version": 1,
+ "books": [
+  {
+   "id": "atom",
+   "title": "Atomic Habits",
+   "author": "James Clear",
+   "year": "2018",
+   "category": "habits",
+   "why": "A practical manual for changing behaviour through small adjustments that add up over years.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "atom1",
+     "title": "Small gains compound",
+     "body": "Getting one percent better each day looks like nothing in a week and like a different person in a year. Clear compares habits to compound interest: results lag far behind effort, which is why people give up just before the curve bends upward. Judge yourself by the direction you are moving in, not by what today's effort produced."
+    },
+    {
+     "id": "atom2",
+     "title": "Become the person first",
+     "body": "Lasting change starts with who you want to be, not what you want to get. Instead of \"I want to run a marathon\", think \"I am a runner\", and treat each short run as a vote for that identity. No single vote decides the election, but as the evidence piles up, the new self-image begins to hold your behaviour in place.",
+     "try": "Finish the sentence \"I am the kind of person who...\" and do one small thing today that proves it."
+    },
+    {
+     "id": "atom3",
+     "title": "Four levers for any habit",
+     "body": "A habit runs through a cue, a craving, a response and a reward. To build one, make the cue obvious, the action attractive, the response easy and the reward satisfying. To break one, reverse each lever: hide the cue, make it dull, add friction, remove the payoff. When a habit will not stick, ask which lever is missing instead of blaming your willpower."
+    },
+    {
+     "id": "atom4",
+     "title": "Arrange the room, not your willpower",
+     "body": "People who seem to have great self-control mostly spend less time near temptation. Put fruit on the counter, the phone in another room, the book on the pillow. Every visible object nudges an action, so rearranging your surroundings is quieter and more dependable than trying to be strong every evening.",
+     "try": "Move one thing you want to use into plain sight, and hide one thing you want to use less."
+    },
+    {
+     "id": "atom5",
+     "title": "Start with two minutes",
+     "body": "Shrink a new habit until it takes two minutes: read one page, unroll the yoga mat, write one sentence. The aim is to master showing up, because a habit has to exist before it can be improved. Once starting is automatic, doing more follows naturally, and a tiny version on a bad day still keeps the chain alive."
+    },
+    {
+     "id": "atom6",
+     "title": "Stack a new habit on an old one",
+     "body": "The easiest reminder for a new habit is something you already do without thinking. Use the pattern \"After I pour my morning tea, I will write down the one task that matters today.\" The existing routine becomes the cue, so you do not depend on memory or mood. Clear credits the method to the researcher BJ Fogg.",
+     "try": "Write one \"After I ..., I will ...\" sentence and try it tomorrow morning."
+    }
+   ]
+  },
+  {
+   "id": "deep",
+   "title": "Deep Work",
+   "author": "Cal Newport",
+   "year": "2016",
+   "category": "habits",
+   "why": "Makes the case that the ability to concentrate is becoming both rarer and more valuable, and shows how to rebuild it.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "deep1",
+     "title": "Depth is rare and valuable",
+     "body": "Newport separates deep work, which is hard thinking done without distraction, from shallow work such as email, chat and routine meetings. Deep work is what produces new skills and results that are hard to copy, yet modern offices push people toward the shallow kind. That gap is an opportunity: whoever protects a few focused hours a day will stand out."
+    },
+    {
+     "id": "deep2",
+     "title": "Switching leaves a residue",
+     "body": "When you move from one task to another, part of your attention stays behind with the first. Newport draws on research into this \"attention residue\" to explain why a quick look at the inbox costs far more than the thirty seconds it takes. The mind keeps chewing on the unanswered message while you try to think about something else.",
+     "try": "For your next hard task, close mail and chat completely for forty-five minutes."
+    },
+    {
+     "id": "deep3",
+     "title": "Give depth a fixed place in the week",
+     "body": "Waiting for free time to appear rarely works. Newport describes several rhythms: withdrawing for days at a stretch, splitting the week between deep and ordinary days, or keeping the same focused hours every morning. For most people the daily rhythm is the easiest to sustain, because it removes the decision about when to begin."
+    },
+    {
+     "id": "deep4",
+     "title": "Practise being bored",
+     "body": "If every queue and every pause is filled by a phone, the brain loses its tolerance for the absence of novelty, and concentration becomes uncomfortable. Newport suggests the reverse of a digital detox: schedule the times when you may go online, and stay offline outside them, even when it itches. Focus is trained, like a muscle, by resisting small urges."
+    },
+    {
+     "id": "deep5",
+     "title": "End the day on purpose",
+     "body": "Unfinished tasks keep running in the background of the mind. Newport closes each workday with a short ritual: check the task list, make a rough plan for tomorrow, then say a fixed phrase that marks the end. Because everything is written down, the mind can let go, and real rest in the evening makes the next morning's depth possible.",
+     "try": "Tonight, write tomorrow's first three tasks before you stop working."
+    }
+   ]
+  },
+  {
+   "id": "phab",
+   "title": "The Power of Habit",
+   "author": "Charles Duhigg",
+   "year": "2012",
+   "category": "habits",
+   "why": "Explains, through stories from medicine, sport and business, how habits form and how they can be redirected.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "phab1",
+     "title": "The loop behind every habit",
+     "body": "Duhigg describes a habit as a three-part loop. A cue tells the brain to go into automatic mode, a routine follows, and a reward teaches the brain that the loop is worth remembering. Once the loop is established the brain stops taking full part in the decision, which is why habits feel effortless and why they are hard to notice."
+    },
+    {
+     "id": "phab2",
+     "title": "Keep the cue, change the routine",
+     "body": "Old habits are rarely erased; they are overwritten. The rule Duhigg offers is to keep the same cue and the same reward but insert a different routine. If the afternoon biscuit is really about a break and some company, a short walk to a colleague's desk at the same hour can deliver the same reward.",
+     "try": "Pick one habit and write down what happens just before it and what you get from it."
+    },
+    {
+     "id": "phab3",
+     "title": "Craving powers the loop",
+     "body": "A cue and a reward are not enough. A habit locks in when the brain starts to anticipate the reward as soon as the cue appears. Duhigg tells how an early toothpaste succeeded partly because its tingling feel became something people expected and missed. To build a habit, find a reward you will actually look forward to."
+    },
+    {
+     "id": "phab4",
+     "title": "Keystone habits",
+     "body": "Some habits set off a chain of other changes. People who begin exercising often start eating better and spending more carefully without planning to. Duhigg also tells how Paul O'Neill, on taking charge of the aluminium maker Alcoa, focused on worker safety above all; the routines needed to achieve it improved communication and quality across the company."
+    },
+    {
+     "id": "phab5",
+     "title": "Decide in advance for the hard moment",
+     "body": "Willpower fails at predictable points: the angry customer, the painful step in recovery, the evening slump. Duhigg describes patients and employees who wrote down exactly what they would do when that moment came, and then followed the plan almost automatically. A decision made calmly beforehand turns self-control itself into a habit.",
+     "try": "Write one sentence: \"When ... happens, I will ...\"."
+    },
+    {
+     "id": "phab6",
+     "title": "Belief makes change hold",
+     "body": "New routines often break under stress. Looking at groups such as Alcoholics Anonymous, Duhigg concludes that change survives hard times when people believe it is possible, and that belief grows most easily in the company of others who have done it. A partner, a class or a small group is often part of what makes a habit hold."
+    }
+   ]
+  },
+  {
+   "id": "gtd",
+   "title": "Getting Things Done",
+   "author": "David Allen",
+   "year": "2001",
+   "category": "habits",
+   "why": "A complete method for keeping track of commitments so the mind is free to think.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "gtd1",
+     "title": "Empty your head into a trusted place",
+     "body": "The mind is good at producing ideas and poor at storing reminders. Every promise kept only in memory nags at the wrong moments. Allen's first step is to capture everything that has your attention, large or small, in a few inboxes you check regularly. Stress falls once you trust that nothing depends on remembering.",
+     "try": "Spend ten minutes writing down every open task and worry, without sorting them."
+    },
+    {
+     "id": "gtd2",
+     "title": "Name the next physical action",
+     "body": "Vague entries such as \"Mum's birthday\" or \"car insurance\" stall because they are not things you can do. For each item Allen asks what the very next visible action is: \"Call Ravi for the caterer's number.\" Deciding this when the item first appears, rather than when it becomes urgent, removes most procrastination."
+    },
+    {
+     "id": "gtd3",
+     "title": "If it takes two minutes, do it now",
+     "body": "While sorting your inbox, anything that can be finished in about two minutes should be done on the spot. Recording, tracking and returning to it later would cost more time than the task itself. Longer items are either handed to someone else or put on a list for later."
+    },
+    {
+     "id": "gtd4",
+     "title": "Projects and contexts",
+     "body": "Allen calls any result that needs more than one step a project and keeps a simple list of them all. Next actions are stored separately, grouped by the context in which they can be done: at the phone, at the computer, out on errands. When you have twenty free minutes in a given place, the list of what is possible there is already made."
+    },
+    {
+     "id": "gtd5",
+     "title": "The weekly review",
+     "body": "A system is useful only while you trust it, and trust decays as loose ends pile up. Once a week Allen clears every inbox, reviews each project to check that it has a next action, and looks at the calendar behind and ahead. The hour it takes is what makes the rest of the week feel under control.",
+     "try": "Book one hour this week, with yourself, for a first review."
+    }
+   ]
+  },
+  {
+   "id": "essn",
+   "title": "Essentialism",
+   "author": "Greg McKeown",
+   "year": "2014",
+   "category": "habits",
+   "why": "An argument for doing fewer things, chosen deliberately, and doing them properly.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "essn1",
+     "title": "Less, but better",
+     "body": "McKeown observes that capable people are pulled in many directions and end up making a millimetre of progress in each. The essentialist instead asks which few activities produce most of the value and puts energy there. The goal is not to get more done but to get the right things done."
+    },
+    {
+     "id": "essn2",
+     "title": "A clear yes, or a no",
+     "body": "When judging an opportunity, pick the single most important criterion and score the option out of one hundred. McKeown's rule is that anything below ninety is treated as zero. The method feels severe, but it stops lukewarm commitments from filling the calendar and leaves room for the things that deserve a wholehearted yes.",
+     "try": "Look at one pending request and ask: would I score this ninety or above?"
+    },
+    {
+     "id": "essn3",
+     "title": "Trade-offs are real",
+     "body": "Saying yes to one thing always means saying no to something else, whether or not you admit it. Refusing to choose simply lets other people or chance choose for you. McKeown suggests replacing the question \"How can I do both?\" with \"Which problem do I want to have?\""
+    },
+    {
+     "id": "essn4",
+     "title": "Say no gracefully",
+     "body": "A refusal turns down a request, not a person. McKeown offers gentle forms: pause before answering, say \"Let me check my calendar and come back to you\", or reply \"Yes; which of my current tasks should I drop to make room?\" People usually respect a clear no more than a resentful or half-kept yes."
+    },
+    {
+     "id": "essn5",
+     "title": "Protect the asset",
+     "body": "Your best contribution depends on your own mind and body, so wearing them out is poor strategy. McKeown treats sleep, play and time to think as essential work, not luxuries. One hour less sleep rarely buys one more productive hour; more often it lowers the quality of every hour that follows."
+    },
+    {
+     "id": "essn6",
+     "title": "Build in a buffer",
+     "body": "Things almost always take longer than expected. McKeown recommends adding half again to any time estimate and preparing early for what could go wrong. The buffer turns the usual last-minute scramble into calm execution, and when everything goes to plan, the spare time is a gift."
+    }
+   ]
+  },
+  {
+   "id": "7hab",
+   "title": "The 7 Habits of Highly Effective People",
+   "author": "Stephen R. Covey",
+   "year": "1989",
+   "category": "habits",
+   "why": "A principle-based approach to character, priorities and working with other people.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "7hab1",
+     "title": "Work inside your circle of influence",
+     "body": "Covey separates everything we care about from the smaller area we can actually affect. Reactive people spend their energy on the first: the weather, other people's faults, the news. Proactive people work on what they can change, starting with their own response, and find that their influence slowly grows.",
+     "try": "List three worries, then mark the ones where you can take any action this week."
+    },
+    {
+     "id": "7hab2",
+     "title": "Begin with the end in mind",
+     "body": "Covey asks readers to imagine their own funeral and what they would want family, friends and colleagues to say. The answers show what matters most, and they can be written into a short personal mission statement. Daily decisions are then checked against it, so you are less likely to climb a ladder that leans against the wrong wall."
+    },
+    {
+     "id": "7hab3",
+     "title": "Important before urgent",
+     "body": "Sort tasks by two questions: is it urgent, and is it important? Most people live in the urgent boxes, reacting to crises and interruptions. Covey argues that effectiveness comes from the box that is important but not urgent: planning, exercise, building relationships, learning. Those activities never demand attention, so they have to be scheduled."
+    },
+    {
+     "id": "7hab4",
+     "title": "The emotional bank account",
+     "body": "Every relationship holds a balance of trust. Kindness, kept promises and honest apologies are deposits; discourtesy and broken commitments are withdrawals. When the balance is high, communication is easy and mistakes are forgiven. When it is low, every word has to be weighed. Covey's point is that trust is built in small, regular deposits."
+    },
+    {
+     "id": "7hab5",
+     "title": "Understand first",
+     "body": "Most of us listen while preparing our reply. Covey's fifth habit is to listen until you can state the other person's view and feelings to their satisfaction, and only then offer your own. Like a doctor who examines before prescribing, you earn the right to be heard by first understanding.",
+     "try": "In your next disagreement, restate the other person's point before answering it."
+    },
+    {
+     "id": "7hab6",
+     "title": "Sharpen the saw",
+     "body": "A woodcutter too busy sawing to sharpen the blade works harder and cuts less. Covey's final habit is regular renewal in four areas: the body through exercise and rest, the mind through reading and learning, the heart through relationships, and the spirit through reflection or service. Neglecting these slowly undermines all the other habits."
+    }
+   ]
+  },
+  {
+   "id": "tfas",
+   "title": "Thinking, Fast and Slow",
+   "author": "Daniel Kahneman",
+   "year": "2011",
+   "category": "mind",
+   "why": "A Nobel laureate's account of how judgment works and where it reliably goes wrong.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "tfas1",
+     "title": "Two ways of thinking",
+     "body": "Kahneman describes the mind as if it had two characters. System 1 is fast, automatic and effortless: it reads faces and finishes familiar phrases. System 2 is slow and deliberate: it multiplies 17 by 24 and checks an argument. System 2 believes it is in charge, but it is lazy and usually accepts whatever System 1 suggests."
+    },
+    {
+     "id": "tfas2",
+     "title": "What you see is all there is",
+     "body": "The mind builds the best story it can from the information in front of it and does not ask what is missing. A neat, consistent account feels true even when it rests on very little. Confidence, Kahneman warns, reflects how coherent the story is, not how much evidence stands behind it.",
+     "try": "Before a decision, ask: what would I need to know that I have not been told?"
+    },
+    {
+     "id": "tfas3",
+     "title": "Anchors pull estimates",
+     "body": "A number seen just before making an estimate drags the estimate toward it, even when the number is plainly irrelevant. Opening prices, suggested donations and first offers all work this way. Knowing about the effect does not remove it, so the practical defence is to deliberately argue for a very different figure before settling."
+    },
+    {
+     "id": "tfas4",
+     "title": "Losses weigh more than gains",
+     "body": "Most people refuse a coin toss that would lose them 100 unless the win is about 200. The pain of losing is roughly twice the pleasure of an equal gain. This explains why we hold on to failing investments, defend what we already own, and reject changes whose benefits clearly outweigh their costs."
+    },
+    {
+     "id": "tfas5",
+     "title": "The planning fallacy",
+     "body": "We plan as though everything will go right, so projects overrun. Kahneman's remedy is the outside view: ignore the details of your own case for a moment and ask how long similar projects actually took for other people. That base rate is usually a better forecast than any amount of careful inside reasoning.",
+     "try": "For your next estimate, find out how long the last three similar jobs really took."
+    },
+    {
+     "id": "tfas6",
+     "title": "The self that remembers",
+     "body": "Kahneman distinguishes the self that lives each moment from the self that keeps the story afterwards. Memory largely ignores duration and records the most intense moment and the ending. A long, pleasant holiday with a bad last day is remembered as worse than it was, and it is the remembering self that makes our future choices."
+    }
+   ]
+  },
+  {
+   "id": "mind",
+   "title": "Mindset",
+   "author": "Carol S. Dweck",
+   "year": "2006",
+   "category": "mind",
+   "why": "Shows how a single belief about ability shapes learning, work and relationships.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "mind1",
+     "title": "Fixed or growing",
+     "body": "Dweck's research contrasts two beliefs. In a fixed mindset, intelligence and talent are set amounts you must keep proving. In a growth mindset, they are starting points that develop through effort, good strategies and help from others. The belief you hold decides whether a challenge looks like a threat or an opportunity."
+    },
+    {
+     "id": "mind2",
+     "title": "Praise the process",
+     "body": "In Dweck's studies, children praised for being clever later chose easier tasks and gave up sooner, because a hard problem threatened the label. Children praised for effort and strategy chose harder problems and enjoyed them more. Praise works best when it describes what the person did rather than what the person supposedly is.",
+     "try": "Next time you praise someone, name the specific effort or method you noticed."
+    },
+    {
+     "id": "mind3",
+     "title": "The word \"yet\"",
+     "body": "\"I can't do this\" closes a door; \"I can't do this yet\" describes a point on a path. Dweck recommends the small word because it changes a verdict into a stage. It applies to adults as much as to schoolchildren facing a new language, a new tool or a first management role."
+    },
+    {
+     "id": "mind4",
+     "title": "Failure as information",
+     "body": "With a fixed mindset, a failure says something permanent about you, so it must be hidden or blamed on others. With a growth mindset, a failure is still painful, but it is information about what to practise or change. Dweck points to athletes and leaders who studied their defeats closely and came back better."
+    },
+    {
+     "id": "mind5",
+     "title": "Effort is not a sign of weakness",
+     "body": "A fixed mindset holds that if you were truly able, things would come easily, so having to try hard is embarrassing. Dweck shows that even gifted people need sustained effort to turn ability into achievement. Treating effort as normal, rather than as proof of lacking talent, is what lets people persist long enough to improve."
+    },
+    {
+     "id": "mind6",
+     "title": "Catch the fixed-mindset voice",
+     "body": "Nobody has a growth mindset all the time. Criticism, setbacks or meeting someone more skilled can trigger the fixed voice: \"You are not cut out for this.\" Dweck advises noticing the voice, recognising it as one way of seeing the situation, and answering it with a plan for what to learn next."
+    }
+   ]
+  },
+  {
+   "id": "flow",
+   "title": "Flow",
+   "author": "Mihaly Csikszentmihalyi",
+   "year": "1990",
+   "category": "mind",
+   "why": "The classic study of the state in which people are so absorbed in what they are doing that nothing else seems to matter.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "flow1",
+     "title": "The best moments are active",
+     "body": "Asking thousands of people about their days, Csikszentmihalyi found that the times they valued most were rarely passive or relaxed. They came when body or mind was stretched in a voluntary effort toward something difficult and worthwhile. He called the state flow: complete absorption, in which self-consciousness fades and hours feel like minutes."
+    },
+    {
+     "id": "flow2",
+     "title": "Between boredom and anxiety",
+     "body": "Flow appears when the challenge of a task roughly matches your skill. Too easy, and attention drifts; too hard, and worry takes over. As skill grows, the challenge has to grow with it, which is why flow pushes people to keep improving. A dull task can often be rescued by raising the standard you set for yourself.",
+     "try": "Make a routine task slightly harder: set a time target or a quality goal."
+    },
+    {
+     "id": "flow3",
+     "title": "Clear goals, quick feedback",
+     "body": "Activities that produce flow, such as climbing, chess, music or surgery, share two features. You know at every moment what you are trying to do, and you can tell immediately how well you are doing it. Much ordinary work lacks both, and adding them, even in small ways, makes absorption far more likely."
+    },
+    {
+     "id": "flow4",
+     "title": "Attention is your scarce resource",
+     "body": "What we notice and dwell on becomes, in effect, our life. Csikszentmihalyi treats attention as a limited energy that can be scattered by whatever demands it or invested on purpose. People who learn to direct attention deliberately depend less on outside circumstances for how they feel."
+    },
+    {
+     "id": "flow5",
+     "title": "Doing it for its own sake",
+     "body": "The most satisfying activities are done for the experience itself, not only for a later reward. A person who can find such intrinsic interest in ordinary work, conversation or solitude is harder to bore and less dependent on money, status or entertainment. Rewards may still come; they are just no longer the point."
+    },
+    {
+     "id": "flow6",
+     "title": "The paradox of free time",
+     "body": "In Csikszentmihalyi's studies people reported flow more often at work than in their leisure hours, yet at work they wished to be elsewhere. Unstructured leisure, especially watching television, seldom produced absorption. Free time is more enjoyable when it is given some shape: a craft, a sport, an instrument, a demanding book.",
+     "try": "Plan one hour of this weekend around a skill, not a screen."
+    }
+   ]
+  },
+  {
+   "id": "mean",
+   "title": "Man's Search for Meaning",
+   "author": "Viktor E. Frankl",
+   "year": "1946",
+   "category": "mind",
+   "why": "A psychiatrist's account of surviving the Nazi camps and what it taught him about why people keep going.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "mean1",
+     "title": "The last freedom",
+     "body": "In the camps Frankl lost his family, his work and every ordinary liberty. He observed that one thing could not be taken: the choice of how to respond inwardly to what was done to him. Some prisoners shared their last bread and comforted others. Circumstances limit us severely, he concluded, but they do not fully determine us."
+    },
+    {
+     "id": "mean2",
+     "title": "Meaning comes first",
+     "body": "Against the theories of his time, which placed pleasure or power at the centre of human motivation, Frankl held that the deepest drive is to find meaning. When that drive is frustrated, people feel an emptiness they often try to fill with distraction, money or status. He built his therapy around helping patients find what their life is asking of them."
+    },
+    {
+     "id": "mean3",
+     "title": "Three roads to meaning",
+     "body": "Frankl saw three ways in which a life becomes meaningful. The first is by doing a deed or creating a work. The second is by encountering something or someone fully, as in love or in the experience of nature and art. The third is the stance we take toward suffering that cannot be avoided.",
+     "try": "Ask which of the three roads is most open to you this week, and take one step on it."
+    },
+    {
+     "id": "mean4",
+     "title": "A reason to live",
+     "body": "Frankl noticed that prisoners who had something waiting for them, such as a child abroad or an unfinished book, withstood the camps better than those who had lost all sense of a future. Those who gave up hope often declined quickly. A person who knows why they must carry on can bear a great deal of hardship along the way."
+    },
+    {
+     "id": "mean5",
+     "title": "Life asks the questions",
+     "body": "Frankl turns the usual question around. Instead of asking what we can still expect from life, we should understand that life is questioning us, daily and hourly, through the situations it sets before us. The answer is given in action and right conduct, and it differs from person to person and from moment to moment."
+    },
+    {
+     "id": "mean6",
+     "title": "Happiness cannot be chased",
+     "body": "Frankl argued that happiness and success escape those who aim at them directly. They arrive as side effects of giving oneself to a cause or to another person. The more a person makes happiness the target, the more surely it is missed; attention is better spent on what is worth doing."
+    }
+   ]
+  },
+  {
+   "id": "grit",
+   "title": "Grit",
+   "author": "Angela Duckworth",
+   "year": "2016",
+   "category": "mind",
+   "why": "Research on why sustained passion and perseverance predict achievement better than talent alone.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "grit1",
+     "title": "Effort counts twice",
+     "body": "Duckworth offers a simple pair of equations. Talent multiplied by effort produces skill, and skill multiplied by effort produces achievement. Effort appears in both, so someone with moderate talent who keeps working can overtake a gifted person who does not. We tend to admire natural ability, she argues, and overlook the years of practice behind it."
+    },
+    {
+     "id": "grit2",
+     "title": "Passion means staying with it",
+     "body": "Grit, as Duckworth defines it, joins perseverance with passion, and passion here means consistency over years rather than intense feeling. Gritty people hold the same top-level goal for a long time and keep returning to it after setbacks and dull stretches. Enthusiasm is common, she observes; endurance is rare."
+    },
+    {
+     "id": "grit3",
+     "title": "Practise at the edge",
+     "body": "Experts do not simply put in more hours. Drawing on Anders Ericsson's research, Duckworth describes deliberate practice: choose one specific weakness, set a goal just beyond present ability, concentrate fully, get immediate feedback, and repeat with refinement. It is tiring and often not much fun, which is why most people avoid it.",
+     "try": "In your next practice session, work only on the one part you find hardest."
+    },
+    {
+     "id": "grit4",
+     "title": "Purpose sustains effort",
+     "body": "Interest starts people off, but what keeps the grittiest going is the sense that their work matters to others. Duckworth retells the parable of three bricklayers: one is laying bricks, one is building a church, one is building a house of God. The same task can be a job, a career or a calling."
+    },
+    {
+     "id": "grit5",
+     "title": "One goal above the others",
+     "body": "Duckworth pictures goals as a pyramid. At the bottom are daily tasks, in the middle the projects they serve, and at the top a single aim that gives the rest direction. Grit does not mean clinging to every low-level goal; those can be dropped or swapped. It means staying loyal to the one at the top."
+    },
+    {
+     "id": "grit6",
+     "title": "The Hard Thing Rule",
+     "body": "In Duckworth's family, everyone, parents included, must do one hard thing that needs daily deliberate practice. You choose it yourself, and you may quit only at a natural stopping point, such as the end of a season, never on a bad day. The rule teaches that interest deepens after the difficult early stage, not before it."
+    }
+   ]
+  },
+  {
+   "id": "infl",
+   "title": "Influence",
+   "author": "Robert B. Cialdini",
+   "year": "1984",
+   "category": "mind",
+   "why": "A social psychologist's field guide to the principles that persuaders use, so that you can recognise them.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "infl1",
+     "title": "Reciprocity",
+     "body": "People feel obliged to repay what they receive, even when the gift was unrequested. A free sample, a small favour or a concession in a negotiation creates a debt we are anxious to clear, often by giving back much more. Cialdini's defence is to accept genuine kindness but to redefine a gift as a sales device once it is used that way."
+    },
+    {
+     "id": "infl2",
+     "title": "Commitment and consistency",
+     "body": "Once we have taken a position, especially in writing or in public, we feel pressure to behave in line with it. Persuaders exploit this by asking for a small, harmless agreement first and a larger one later. The warning sign, Cialdini notes, is a tight feeling in the stomach when you realise you are agreeing only to stay consistent."
+    },
+    {
+     "id": "infl3",
+     "title": "Social proof",
+     "body": "When unsure what to do, we look at what others are doing, and assume they know something. Laughter tracks, \"best-seller\" labels and queues outside restaurants all rely on this. The shortcut usually serves us well but fails when the evidence is manufactured, or when everyone in a crowd is waiting for someone else to act first.",
+     "try": "When you see \"most popular\", ask whether that tells you anything about your own needs."
+    },
+    {
+     "id": "infl4",
+     "title": "Liking",
+     "body": "We say yes more readily to people we like, and liking is easy to produce: similarity, compliments, familiarity, cooperation and physical attractiveness all increase it. Cialdini's advice is to separate the person from the proposal. If you find yourself liking a seller unusually quickly, judge the offer as if it came from someone else."
+    },
+    {
+     "id": "infl5",
+     "title": "Authority",
+     "body": "Titles, uniforms and confident manners trigger an automatic deference that is useful in a society that depends on experts but is easy to fake. Before complying, Cialdini suggests two questions: is this person truly an expert on this matter, and how honest can we expect them to be, given what they stand to gain?"
+    },
+    {
+     "id": "infl6",
+     "title": "Scarcity",
+     "body": "Things seem more valuable when they are rare, running out or about to be forbidden. \"Only two left\" and \"offer ends tonight\" work because the thought of losing a chance moves us more than the thought of gaining something equal. When you feel that surge, pause and ask whether you want the item for its use or merely to have it."
+    }
+   ]
+  },
+  {
+   "id": "pmon",
+   "title": "The Psychology of Money",
+   "author": "Morgan Housel",
+   "year": "2020",
+   "category": "money",
+   "why": "Short, clear essays on why doing well with money depends more on behaviour than on knowledge.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "pmon1",
+     "title": "Behaviour beats brilliance",
+     "body": "Housel opens with the contrast between an ordinary worker who quietly saved and invested for decades and left a fortune, and highly trained financiers who went bankrupt. Investing is one of the few fields where patience and restraint can outperform expertise. How you behave when markets fall matters more than what you know when they rise."
+    },
+    {
+     "id": "pmon2",
+     "title": "Getting rich and staying rich are different skills",
+     "body": "Building wealth needs optimism and a willingness to take risks. Keeping it needs almost the opposite: humility, frugality and some fear that what you have made could be lost. Housel's point is that survival is the foundation of everything, because compounding only works for those who are never forced to sell."
+    },
+    {
+     "id": "pmon3",
+     "title": "Wealth is what you do not see",
+     "body": "We judge wealth by cars, homes and holidays, but those show money that has already been spent. Real wealth is the income that was not converted into things: savings and investments that nobody can see. Housel warns that trying to look rich is one of the surest ways to stop becoming so.",
+     "try": "Before a large purchase, ask what the same money would become if left invested for ten years."
+    },
+    {
+     "id": "pmon4",
+     "title": "Knowing what is enough",
+     "body": "Ambition has a habit of moving the goalposts each time you reach them. Housel describes capable people who risked what they had and needed in order to gain what they neither had nor needed. Deciding in advance what \"enough\" means for you is not a lack of drive; it is protection against regret."
+    },
+    {
+     "id": "pmon5",
+     "title": "Time does the heavy lifting",
+     "body": "Compounding is hard to feel because its early results are small and its late results are enormous. Housel notes that Warren Buffett's skill is real, but the great bulk of his fortune arrived late in life, because he began investing as a child and never stopped. A good return held for a very long time beats a brilliant one held briefly."
+    },
+    {
+     "id": "pmon6",
+     "title": "The highest dividend is control of your time",
+     "body": "Housel argues that what money can best buy is the ability to wake up and decide how to spend the day. Savings do not need a goal such as a car or a house to be worthwhile. Every bit put aside is a bit more independence from an employer, a bad year or someone else's schedule."
+    }
+   ]
+  },
+  {
+   "id": "inti",
+   "title": "The Intelligent Investor",
+   "author": "Benjamin Graham",
+   "year": "1949",
+   "category": "money",
+   "why": "The founding text of value investing, written for ordinary savers rather than professionals.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "inti1",
+     "title": "Investing is not speculating",
+     "body": "Graham defines an investment as an operation that, after thorough analysis, promises safety of the money put in and an adequate return. Anything else is speculation. Buying a share because its price has been going up is speculating. There is nothing wrong with doing so knowingly, he says, but great harm in mistaking it for investing."
+    },
+    {
+     "id": "inti2",
+     "title": "Mr. Market",
+     "body": "Graham asks you to imagine a business partner who turns up every day offering to buy your share or sell you his, at a price set by his mood. Some days he is euphoric, some days despairing. You are free to ignore him. The market is there to serve you with prices, not to instruct you on what your holdings are worth.",
+     "try": "When prices swing sharply, ask whether the business changed or only the mood."
+    },
+    {
+     "id": "inti3",
+     "title": "Margin of safety",
+     "body": "Because the future cannot be known and analysis can be wrong, Graham insists on buying only when the price is well below a conservative estimate of value. That gap is the margin of safety. It does not guarantee a profit, but it means you do not need to be exactly right to avoid a serious loss."
+    },
+    {
+     "id": "inti4",
+     "title": "Choose your role honestly",
+     "body": "Graham describes two kinds of investor. The defensive investor wants safety and freedom from bother, and should hold a simple, diversified mix of shares and bonds. The enterprising investor is willing to give time and care to research, almost as a business. The danger lies in between: taking active risks with passive effort."
+    },
+    {
+     "id": "inti5",
+     "title": "The investor's main problem is himself",
+     "body": "Graham held that results depend less on intelligence than on temperament. The same person who studies a company carefully can still sell in a panic or buy in a frenzy. Rules decided in advance, such as fixed proportions and regular purchases, exist to protect investors from their own emotions at the worst moments."
+    },
+    {
+     "id": "inti6",
+     "title": "A share is part of a business",
+     "body": "Behind every ticker symbol is a company with assets, earnings and debts. Graham asks the investor to think like an owner who has bought a slice of that enterprise, and to judge it by how the business performs over years. Daily price quotations are then a convenience, useful only when they offer a bargain or a generous exit."
+    }
+   ]
+  },
+  {
+   "id": "sgood",
+   "title": "So Good They Can't Ignore You",
+   "author": "Cal Newport",
+   "year": "2012",
+   "category": "money",
+   "why": "Challenges the advice to \"follow your passion\" and offers a more reliable route to work you love.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "sgood1",
+     "title": "Passion is usually a result",
+     "body": "Newport found that few people begin with a clear passion that matches a job. In the careers he studied, enthusiasm grew over time, as people became good at something useful and gained a say over how they did it. Telling young people to find their passion first, he argues, mainly produces anxiety and job-hopping."
+    },
+    {
+     "id": "sgood2",
+     "title": "Think like a craftsman",
+     "body": "The passion mindset asks what the world can offer you and breeds constant doubt about whether this is the right job. The craftsman mindset asks what you can offer the world and keeps attention on getting better. Newport recommends the second, because it is the one you can act on today, whatever the job.",
+     "try": "Name one skill your field values highly and give it thirty focused minutes today."
+    },
+    {
+     "id": "sgood3",
+     "title": "Career capital",
+     "body": "Work that is creative, influential and flexible is rare, and the market does not hand it out for enthusiasm. Newport's rule is that you must offer rare and valuable skills in exchange, which he calls career capital. It is built by deliberately stretching your abilities and seeking honest feedback, not by simply turning up for years."
+    },
+    {
+     "id": "sgood4",
+     "title": "Control, and its two traps",
+     "body": "Having a say in what you do and how you do it is among the strongest sources of satisfaction at work. Newport notes two traps. Seize control before you have skills to trade, and it will not last. Gain the skills, and your employer will resist letting you go. A fair test: will people pay for what you plan to do?"
+    },
+    {
+     "id": "sgood5",
+     "title": "Mission comes late",
+     "body": "A unifying purpose for your work is powerful, but good missions are usually found at the leading edge of a field, which you can reach only after years of building expertise. Once there, Newport advises testing ideas through small, quick projects that give concrete feedback, instead of betting everything on one grand plan."
+    }
+   ]
+  },
+  {
+   "id": "ymyl",
+   "title": "Your Money or Your Life",
+   "author": "Vicki Robin and Joe Dominguez",
+   "year": "1992",
+   "category": "money",
+   "why": "A step-by-step programme for seeing money as hours of your life and deciding how much of it is enough.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "ymyl1",
+     "title": "Money is life energy",
+     "body": "The authors define money as something you trade your life energy for. Every purchase is paid for in hours you spent earning, hours that will not return. Seen this way, the question about any expense changes from \"Can I afford it?\" to \"Is this worth the piece of my life it cost?\""
+    },
+    {
+     "id": "ymyl2",
+     "title": "Find your real hourly wage",
+     "body": "Your salary overstates what an hour of work brings in. Add the hours spent commuting, getting ready and recovering from work; subtract what you spend on travel, work clothes, bought lunches and treats to cope with the job. Divide what is left by the true hours. The result is often startlingly low, and it reprices everything you buy.",
+     "try": "Work out your real hourly wage, then express one recent purchase in hours of your life."
+    },
+    {
+     "id": "ymyl3",
+     "title": "Three questions for every expense",
+     "body": "After tracking spending by category, the authors ask three questions of each total. Did I receive fulfilment in proportion to the life energy spent? Is this spending in line with my values and purpose? How might it change if I did not have to work for a living? The answers adjust habits without a strict budget."
+    },
+    {
+     "id": "ymyl4",
+     "title": "The point called enough",
+     "body": "Spending brings a great deal of fulfilment while it covers survival and comforts, and still some when it buys a few luxuries. Past a certain point, more spending adds clutter and worry while satisfaction falls. The authors call the top of that curve \"enough\", and they treat finding it as a freedom, not a sacrifice."
+    },
+    {
+     "id": "ymyl5",
+     "title": "The crossover point",
+     "body": "The programme asks you to chart monthly income, monthly spending and the monthly income your investments produce on a single graph. As spending falls and savings grow, the investment line rises toward the expense line. Where they cross, paid work becomes a choice. Seeing the lines move month by month keeps the effort going."
+    }
+   ]
+  },
+  {
+   "id": "baby",
+   "title": "The Richest Man in Babylon",
+   "author": "George S. Clason",
+   "year": "1926",
+   "category": "money",
+   "why": "Parables set in ancient Babylon that teach the basics of saving and investing in plain terms.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "baby1",
+     "title": "Keep a tenth of all you earn",
+     "body": "The first lesson of Arkad, the richest man in Babylon, is to pay yourself before anyone else: put aside at least one coin of every ten you earn. As he tells his listeners, \"A part of all you earn is yours to keep.\" Living on the remaining nine-tenths soon feels no different, while the purse steadily grows heavier.",
+     "try": "Arrange for a tenth of your next income to move into savings on the day it arrives."
+    },
+    {
+     "id": "baby2",
+     "title": "Control your spending",
+     "body": "Clason observes that what we call necessary expenses grow to match our income unless we object. His advice is to study where the money goes, separate true needs from the many desires that can never all be satisfied, and budget so that the saved tenth is left untouched and the rest buys what matters most."
+    },
+    {
+     "id": "baby3",
+     "title": "Make your gold work",
+     "body": "Savings that lie idle only start the journey. Arkad teaches that each coin should be put to work earning more, and that those earnings should be put to work in turn. Wealth, in his account, is not the coins in the purse but a steady stream of income that continues whether you work or travel."
+    },
+    {
+     "id": "baby4",
+     "title": "Guard your savings from loss",
+     "body": "Arkad lost his first year's savings by trusting a brickmaker to buy jewels, a trade the man knew nothing about. The lesson he draws is to protect the principal before chasing high returns, and to take advice only from people experienced in the matter at hand. Promises of unusually rich earnings deserve suspicion."
+    },
+    {
+     "id": "baby5",
+     "title": "Raise your ability to earn",
+     "body": "The parables insist that income is not fixed. A person who studies their craft, becomes more skilful and takes on more responsibility becomes more valuable and is paid accordingly. Clason pairs this with the remark that good luck tends to visit those who act promptly when an opportunity appears."
+    }
+   ]
+  },
+  {
+   "id": "ltm",
+   "title": "Let's Talk Money",
+   "author": "Monika Halan",
+   "year": "2018",
+   "category": "money",
+   "why": "A plain guide to personal finance written for Indian households, built around a system rather than hot tips.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "ltm1",
+     "title": "A money box, not a pile of products",
+     "body": "Halan argues that most people collect financial products one at a time, on a relative's or an agent's suggestion, and end up with a muddle. She proposes a \"money box\" instead: a small set of compartments for cash flow, emergencies, protection and investments, each with a job. Products are chosen only to fill a compartment."
+    },
+    {
+     "id": "ltm2",
+     "title": "Separate accounts for separate jobs",
+     "body": "To see where money goes without tracking every rupee, Halan suggests splitting cash flow across bank accounts: one that receives income, one for monthly spending, and one that collects what is to be invested. Money moves to the others soon after salary day. When the spending account runs low, you know without a spreadsheet.",
+     "try": "Set up one automatic transfer on salary day into an account you do not spend from."
+    },
+    {
+     "id": "ltm3",
+     "title": "An emergency fund comes first",
+     "body": "Before any investment, Halan asks households to hold several months of living expenses, around six in a typical case, somewhere safe and quickly reachable. The fund is for job loss, illness or a sudden repair. Its return hardly matters; its purpose is that a shock does not force you to borrow or to sell long-term investments at a bad time."
+    },
+    {
+     "id": "ltm4",
+     "title": "Insurance is protection, not investment",
+     "body": "Halan is firm that insurance and investment should be bought separately. Health cover protects savings from hospital bills; a pure term life policy replaces income for those who depend on you. Plans that bundle insurance with savings tend, in her analysis, to deliver too little of either while costing more."
+    },
+    {
+     "id": "ltm5",
+     "title": "Match investments to goals",
+     "body": "Money needed within a few years belongs in safe, stable products; money for distant goals such as retirement can ride out the swings of shares, which she suggests holding through low-cost mutual funds. Halan's test for any product is simple: what does it cost, what does it return, can I get out, and do I understand it?"
+    }
+   ]
+  },
+  {
+   "id": "bsut",
+   "title": "Business Sutra",
+   "author": "Devdutt Pattanaik",
+   "year": "2013",
+   "category": "money",
+   "why": "Reads management through Indian mythology, asking what people believe before asking what they do.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "bsut1",
+     "title": "Belief comes before business",
+     "body": "Pattanaik's starting point is that how people run an enterprise follows from how they behave, and how they behave follows from what they believe about the world and about one another. Targets and processes change little if the underlying beliefs are untouched. To understand an organisation, he suggests, look first at its stories."
+    },
+    {
+     "id": "bsut2",
+     "title": "Business as a yagna",
+     "body": "He uses the Vedic fire ritual as a picture of every exchange. The one who starts it makes an offering and hopes the other party will respond with what he wants. Nothing is guaranteed. Seen this way, business begins with giving: an investment, a service, attention. It works best when both sides feel their hunger has been addressed."
+    },
+    {
+     "id": "bsut3",
+     "title": "Three kinds of wealth",
+     "body": "Borrowing from the goddesses Lakshmi, Saraswati and Durga, Pattanaik describes three things people seek at work: resources, knowledge and security or power. A salary alone answers only the first. A leader who notices which of the three a colleague is hungry for can offer something that actually satisfies.",
+     "try": "Think of one colleague: what do they seem to want most beyond pay?"
+    },
+    {
+     "id": "bsut4",
+     "title": "Darshan: really seeing people",
+     "body": "Pattanaik borrows the temple word darshan for the act of looking at a person with attention, noticing their fears and hopes, not just their output. People who are seen in this way feel valued and give more. People treated only as a means to a target protect themselves and give the minimum."
+    },
+    {
+     "id": "bsut5",
+     "title": "More than one truth",
+     "body": "Much management thinking looks for the single correct answer that applies everywhere. Pattanaik contrasts this with an Indian comfort with many points of view, where what is right depends on the person and the situation. He does not claim one approach is superior, only that a leader gains from recognising the other's lens."
+    }
+   ]
+  },
+  {
+   "id": "slep",
+   "title": "Why We Sleep",
+   "author": "Matthew Walker",
+   "year": "2017",
+   "category": "health",
+   "why": "A sleep scientist explains what sleep does for body and mind and what is lost when it is cut short.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "slep1",
+     "title": "Sleep is not idle time",
+     "body": "Walker presents sleep as active work that almost every system in the body relies on: memory, mood, immunity, appetite and the heart among them. He describes the eight-hour night as a need for most adults, not an indulgence, and argues that treating short sleep as a mark of dedication does quiet harm over years."
+    },
+    {
+     "id": "slep2",
+     "title": "Two forces set your sleep",
+     "body": "One is the body's internal clock of roughly twenty-four hours, which makes you alert by day and drowsy at night. The other is sleep pressure: a chemical called adenosine builds in the brain for every hour you are awake. Caffeine works by blocking its signal, and it lingers for many hours, so afternoon coffee can still be at work at bedtime.",
+     "try": "Try keeping caffeine to the morning for one week and notice how you fall asleep."
+    },
+    {
+     "id": "slep3",
+     "title": "Sleep before and after learning",
+     "body": "Walker describes sleep helping memory twice. Before learning, a rested brain is better able to take in new facts. After learning, deep sleep moves fresh memories into longer-term storage and strengthens them. Staying up all night to study, in the experiments he reports, undermines both steps."
+    },
+    {
+     "id": "slep4",
+     "title": "Dreaming softens hard memories",
+     "body": "During dream sleep the brain replays emotional experiences while a key stress chemical is at a low level. Walker proposes that this works like overnight therapy: the memory is kept but its sting is reduced. It is one reason a problem often feels more manageable in the morning."
+    },
+    {
+     "id": "slep5",
+     "title": "Regularity above all",
+     "body": "Of all the advice in the book, Walker puts one item first: go to bed and get up at the same times every day, weekends included. He adds a cool, dark bedroom, dimmer lights in the evening and caution with alcohol, which may bring on drowsiness but breaks sleep into fragments and suppresses dreaming."
+    },
+    {
+     "id": "slep6",
+     "title": "Owls and larks",
+     "body": "People differ in when their internal clock peaks. Some are naturally alert early, others late, and Walker reports that this is largely inherited, not a matter of discipline. A night owl forced into an early schedule loses sleep at both ends. Where you have a choice, fit demanding work to your own alert hours."
+    }
+   ]
+  },
+  {
+   "id": "sprk",
+   "title": "Spark",
+   "author": "John J. Ratey",
+   "year": "2008",
+   "category": "health",
+   "why": "A psychiatrist gathers the evidence that exercise is as important for the brain as for the body.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "sprk1",
+     "title": "Exercise is for the brain",
+     "body": "We usually exercise for the heart or the waistline. Ratey argues the larger benefit is in the head: physical activity raises the brain chemicals that govern attention and mood, and it increases a protein, BDNF, that he likens to fertiliser for brain cells, helping them grow and connect."
+    },
+    {
+     "id": "sprk2",
+     "title": "Move first, then learn",
+     "body": "Ratey describes a school district near Chicago that redesigned physical education around personal fitness rather than team sport, and scheduled a vigorous session before students' hardest classes. Students were more alert and performed strongly. His conclusion: exercise does not make you smarter by itself, but it puts the brain in a better state to learn.",
+     "try": "Take a brisk ten-minute walk before your next demanding piece of thinking."
+    },
+    {
+     "id": "sprk3",
+     "title": "Training for stress",
+     "body": "Exercise is itself a mild, controlled stress. The body responds by strengthening its recovery systems, so the same pressure later produces a smaller reaction. Ratey compares it to a vaccine: regular small doses raise the threshold at which ordinary worries start to feel overwhelming, and a body that moves is better at clearing the tension that worry leaves behind."
+    },
+    {
+     "id": "sprk4",
+     "title": "A lift for mood",
+     "body": "Ratey reviews studies in which regular aerobic exercise eased anxiety and mild to moderate depression, in some trials about as well as medication. He does not present it as a replacement for treatment. He presents it as a tool with few side effects that gives people an active role in their own recovery."
+    },
+    {
+     "id": "sprk5",
+     "title": "Protection as we age",
+     "body": "The brain loses cells and connections with age, and Ratey reports that physically active people show slower decline and a lower risk of dementia. Activity improves blood flow, steadies blood sugar and encourages new cell growth in the region central to memory. He adds that it is rarely too late to begin."
+    },
+    {
+     "id": "sprk6",
+     "title": "What kind and how much",
+     "body": "Ratey's general prescription is some aerobic activity on most days, enough to raise the pulse, with harder efforts mixed in when you are fit for them. He also recommends activities that demand skill and coordination, such as dance, racket sports or yoga, because they exercise the brain's circuits as well as the heart."
+    }
+   ]
+  },
+  {
+   "id": "brth",
+   "title": "Breath",
+   "author": "James Nestor",
+   "year": "2020",
+   "category": "health",
+   "why": "A journalist's investigation into how the way we breathe affects sleep, stress and health.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "brth1",
+     "title": "The nose is made for breathing",
+     "body": "Nestor took part in an experiment in which his nose was blocked for ten days, forcing him to breathe through his mouth. He reports that his snoring, blood pressure and tiredness all worsened, and recovered when he returned to nasal breathing. The nose filters, warms and moistens air in ways the mouth cannot."
+    },
+    {
+     "id": "brth2",
+     "title": "Slow down",
+     "body": "Across prayer traditions, yoga practices and modern laboratory studies, Nestor keeps meeting the same rhythm: a long, gentle breath in of about five and a half seconds, and the same out. Breathing at this slow pace, he reports, tends to calm the heart and nerves. Most of us breathe much faster without noticing.",
+     "try": "Breathe in through the nose for a count of five and out for five, for two minutes."
+    },
+    {
+     "id": "brth3",
+     "title": "Less can be more",
+     "body": "Many people take in more air than they need, especially when stressed. Nestor describes teachers and researchers who train people to breathe lightly, and to become comfortable with a little more carbon dioxide in the blood. That gas is not just waste: it helps release oxygen from the blood into the tissues that need it."
+    },
+    {
+     "id": "brth4",
+     "title": "Finish the exhale",
+     "body": "Nestor tells of a choir teacher who taught people with damaged lungs, and later Olympic runners, to breathe out fully and engage the diaphragm. Most of us use only a small part of that muscle's range. A complete, unhurried exhale makes room for a deeper breath in and eases the work of the heart."
+    },
+    {
+     "id": "brth5",
+     "title": "Soft food, small jaws",
+     "body": "Looking at old skulls, Nestor reports that our ancestors had wide jaws and straight teeth. He presents the view of researchers who link softer, processed food over recent centuries to narrower mouths, crowded teeth and smaller airways. Some of them recommend more chewing, particularly in childhood, to help the face develop."
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "title": "In Defense of Food",
+   "author": "Michael Pollan",
+   "year": "2008",
+   "category": "health",
+   "why": "Argues that we eat better when we think about food and culture, not about individual nutrients.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "food1",
+     "title": "A short rule for eating",
+     "body": "Pollan boils his advice down to three plain instructions: eat real food, do not eat too much of it, and let plants make up most of the plate. The rest of the book explains why something so simple became hard to follow, and how to recognise real food among thousands of edible products."
+    },
+    {
+     "id": "food2",
+     "title": "The trouble with nutritionism",
+     "body": "Pollan uses \"nutritionism\" for the belief that a food is just the sum of its nutrients, so that only experts can tell us what to eat. Its history is one of reversals: fats condemned, then carbohydrates. Whole foods and long-standing diets contain interactions that single-nutrient studies miss, and people ate well long before the science existed."
+    },
+    {
+     "id": "food3",
+     "title": "Would your great-grandmother know it?",
+     "body": "To tell food from food-like products, Pollan suggests imagining an ancestor walking the supermarket aisle with you. Would she recognise the item as something to eat? Further signals: a long list of ingredients, names you cannot pronounce, or a health claim on the packet. Real food, he notes, seldom needs to advertise its benefits.",
+     "try": "On your next shop, pick up one packaged item and read the full ingredient list."
+    },
+    {
+     "id": "food4",
+     "title": "Many good diets, one poor one",
+     "body": "People have thrived on very different traditional diets, some rich in fat, some in starch, some mostly plants. The one pattern reliably linked to chronic disease, Pollan reports, is the modern Western diet of refined grains, added sugar and heavily processed products. It matters less which tradition you follow than that you follow one."
+    },
+    {
+     "id": "food5",
+     "title": "How you eat matters too",
+     "body": "Pollan gives as much weight to manners as to menus. Eat at a table, with other people when you can, slowly enough to notice when you are full. Cook, and if possible grow something. Pay a little more for better food and eat a little less of it. Meals are a practice, not just fuel."
+    }
+   ]
+  },
+  {
+   "id": "mort",
+   "title": "Being Mortal",
+   "author": "Atul Gawande",
+   "year": "2014",
+   "category": "health",
+   "why": "A surgeon reflects on how medicine handles ageing and dying, and how it could serve people better.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "mort1",
+     "title": "Medicine's blind spot",
+     "body": "Gawande writes that doctors are trained to fix problems, and so treat old age and terminal illness as a series of things to repair. The result can be more procedures and longer stays in hospital without anyone asking what the person actually wants from the time they have. Survival and well-being, he argues, are not the same goal."
+    },
+    {
+     "id": "mort2",
+     "title": "Safety is not the same as a life",
+     "body": "Homes for the elderly are often organised around preventing falls and keeping to schedules. Gawande observes that what residents miss most is ordinary control: when to wake, what to eat, whether to lock a door. We want safety for those we love and autonomy for ourselves. Good care, he suggests, accepts some risk to preserve a person's own choices."
+    },
+    {
+     "id": "mort3",
+     "title": "A reason to get up",
+     "body": "Gawande tells of a young doctor who brought plants, pets and visiting children into a nursing home. Residents who had been withdrawn began to care for the animals and talk again, and the need for medication fell. The episode illustrates his point that people need something beyond themselves to care for, at every age."
+    },
+    {
+     "id": "mort4",
+     "title": "Four questions near the end",
+     "body": "When a cure is unlikely, Gawande learned to ask instead of only listing options. What is your understanding of your situation? What are your fears and your hopes? What trade-offs are you willing to make, and not willing to make? The answers often lead to a very different plan from the default of one more treatment.",
+     "try": "Consider asking an older relative what a good day looks like for them now."
+    },
+    {
+     "id": "mort5",
+     "title": "Comfort care is not giving up",
+     "body": "Gawande describes hospice and palliative teams whose aim is to make each day as good as possible: free of pain, clear-headed, at home if wished. He reports research in which seriously ill patients who received such care early chose fewer harsh treatments, felt better, and did not die sooner. Some lived longer."
+    }
+   ]
+  },
+  {
+   "id": "outl",
+   "title": "Outlive",
+   "author": "Peter Attia",
+   "year": "2023",
+   "category": "health",
+   "why": "A physician's case for working early and steadily to stay healthy for longer, not merely alive for longer.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "outl1",
+     "title": "Healthspan, not just lifespan",
+     "body": "Attia distinguishes how long we live from how well we function while alive. Much of modern medicine, he argues, steps in late, once disease is established, and adds years of poor health. He calls for an approach that begins decades earlier and is tailored to the person, with prevention as its main work."
+    },
+    {
+     "id": "outl2",
+     "title": "The four slow diseases",
+     "body": "Most deaths in later life, Attia writes, come from four groups of illness: heart and blood vessel disease, cancer, dementia and other brain degeneration, and type 2 diabetes with related metabolic problems. All four develop silently over many years. That long run-up is the opportunity: risk can be measured and reduced well before symptoms appear."
+    },
+    {
+     "id": "outl3",
+     "title": "Exercise is the strongest tool",
+     "body": "Of every measure he reviews, Attia ranks exercise first. High aerobic fitness and good muscle strength are each strongly associated with a lower risk of dying at any given age. He recommends a mix of steady aerobic work, some hard efforts, strength training and stability practice, built up gradually and kept up for life."
+    },
+    {
+     "id": "outl4",
+     "title": "Train for your last decade",
+     "body": "Attia asks patients to list what they want to be able to do in their eighties and nineties: lift a grandchild, carry shopping up stairs, get up from the floor unaided. Since strength and fitness decline with age, you must be well above those levels now. The list becomes a training plan worked backwards.",
+     "try": "Write down three physical things you want to manage at eighty, and what each needs today."
+    },
+    {
+     "id": "outl5",
+     "title": "Emotional health belongs in the plan",
+     "body": "Late in the book Attia describes his own struggles with anger and distress, and the help he eventually sought. His conclusion is that a long life is of little worth if it is unhappy or lonely. Relationships, purpose and peace of mind deserve the same steady attention as diet and exercise."
+    }
+   ]
+  },
+  {
+   "id": "swan",
+   "title": "The Black Swan",
+   "author": "Nassim Nicholas Taleb",
+   "year": "2007",
+   "category": "thinking",
+   "why": "On the rare, unforeseen events that shape history and markets, and why we keep failing to expect them.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "swan1",
+     "title": "What a Black Swan is",
+     "body": "Taleb gives the name to an event with three features. It lies outside normal expectations, it has an extreme impact, and after it happens people invent explanations that make it seem predictable. Wars, market crashes and breakthrough technologies fit the pattern. His claim is that such events, not the ordinary run of days, account for most of what matters."
+    },
+    {
+     "id": "swan2",
+     "title": "The turkey's mistake",
+     "body": "A turkey is fed every morning for a thousand days. Each feeding strengthens its belief that the farmer cares for it, and its confidence is highest on the day before the feast. Taleb uses the story to show that a long record of safety proves little about risks that have simply not yet arrived."
+    },
+    {
+     "id": "swan3",
+     "title": "Stories that fit too well",
+     "body": "We find it hard to look at facts without weaving them into a cause-and-effect story. Stories are easier to remember, but they make the past look tidier and the future more knowable than either is. Taleb calls this the narrative fallacy and suggests favouring experiments and track records over satisfying explanations.",
+     "try": "When an explanation feels neat, ask what evidence would look the same if it were false."
+    },
+    {
+     "id": "swan4",
+     "title": "Two kinds of world",
+     "body": "In what Taleb calls Mediocristan, no single case changes the total: add the heaviest person on earth to a crowd and the average weight barely moves. In Extremistan, one case can dominate: add the richest person and the average wealth leaps. Tools built on averages work in the first and fail badly in the second."
+    },
+    {
+     "id": "swan5",
+     "title": "The evidence you never see",
+     "body": "Taleb retells an ancient story: a sceptic is shown portraits of sailors who prayed and survived shipwreck, and asks where the pictures are of those who prayed and drowned. We study winners and survivors because the rest leave no record, and so we overestimate the role of skill and underestimate luck."
+    },
+    {
+     "id": "swan6",
+     "title": "A barbell against the unknown",
+     "body": "Since rare events cannot be forecast, Taleb proposes arranging your affairs so they cannot ruin you and might help you. Keep the large majority of what you have extremely safe, and place a small portion in ventures with limited loss and open-ended gain. Avoid the comfortable middle, where the risks are hidden."
+    }
+   ]
+  },
+  {
+   "id": "bets",
+   "title": "Thinking in Bets",
+   "author": "Annie Duke",
+   "year": "2018",
+   "category": "thinking",
+   "why": "A former professional poker player on making good decisions when luck and hidden information are involved.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "bets1",
+     "title": "Do not judge a decision by its result",
+     "body": "Duke calls it \"resulting\": deciding that a choice was good because it turned out well, or bad because it did not. A sound decision can lose and a reckless one can win. If we learn only from outcomes, we repeat lucky mistakes and abandon good strategies after one unlucky break.",
+     "try": "Recall one decision that went badly and ask: with what I knew then, was it reasonable?"
+    },
+    {
+     "id": "bets2",
+     "title": "Life is poker, not chess",
+     "body": "In chess all the pieces are visible and luck plays almost no part, so a loss means you made an error. In poker, cards are hidden and chance matters in every hand. Duke argues that most real decisions resemble poker, which means uncertainty is not a failure of analysis but a permanent feature to be managed."
+    },
+    {
+     "id": "bets3",
+     "title": "Say how sure you are",
+     "body": "When someone challenges a confident claim with \"Want to bet?\", we suddenly examine how much we really know. Duke suggests bringing that habit to everyday thinking by attaching a rough probability to beliefs: \"I am about seventy percent sure.\" It makes updating easier, since changing sixty to forty hurts less than admitting you were wrong."
+    },
+    {
+     "id": "bets4",
+     "title": "Find people who will disagree",
+     "body": "We are skilled at spotting bias in others and poor at seeing our own. Duke recommends a small group whose members agree to reward accuracy over comfort: they share information fully, question each other's reasoning and give credit for admitting error. A few such friends improve your thinking more than solitary effort."
+    },
+    {
+     "id": "bets5",
+     "title": "Travel in time before you choose",
+     "body": "Duke offers ways to bring your future self into a decision. Ask how you will feel about it in ten minutes, ten months and ten years. Or imagine that the plan has already failed and list the reasons why. Looking back from an imagined future exposes obstacles that optimism in the present conceals.",
+     "try": "Before your next commitment, write three reasons it might have failed a year from now."
+    }
+   ]
+  },
+  {
+   "id": "fact",
+   "title": "Factfulness",
+   "author": "Hans Rosling",
+   "year": "2018",
+   "category": "thinking",
+   "why": "Shows, with data, that the world is in better shape than most people believe, and why we misjudge it.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "fact1",
+     "title": "The missing middle",
+     "body": "We like to divide the world into rich and poor, with a gap between. Rosling shows that most of humanity lives in the middle. He replaces the two boxes with four income levels and describes daily life on each: how people cook, travel and fetch water. The picture of \"us\" and \"them\" does not survive the numbers."
+    },
+    {
+     "id": "fact2",
+     "title": "Bad and better together",
+     "body": "News reports sudden disasters and seldom reports slow improvement, so we come to believe things are getting worse. Rosling asks us to hold two thoughts at once: a situation can be bad and still be much better than it was. Child deaths and extreme poverty are still too common, and both have fallen dramatically."
+    },
+    {
+     "id": "fact3",
+     "title": "Lines do not stay straight",
+     "body": "Seeing a number rise, we imagine it continuing in a straight line. Rosling's main example is world population. The number of children in the world has stopped growing, because as families escape poverty they have fewer babies. Population will keep rising for some decades as those children grow up, and then level off."
+    },
+    {
+     "id": "fact4",
+     "title": "Get numbers in proportion",
+     "body": "A lone number, such as millions of deaths or billions spent, impresses without informing. Rosling's rule is never to leave a number alone. Compare it with another year or another country, or divide it by the population to get a rate. Often the frightening figure turns out to be a small and shrinking share.",
+     "try": "The next time a headline gives one big number, look for what to compare it with."
+    },
+    {
+     "id": "fact5",
+     "title": "Worse than chance",
+     "body": "Rosling asked audiences around the world simple multiple-choice questions about global trends. Doctors, executives and experts regularly scored below what random guessing would achieve. Since chimpanzees picking at random would do better, the problem is not ignorance but a systematically outdated, overdramatic picture of the world."
+    },
+    {
+     "id": "fact6",
+     "title": "Beware \"now or never\"",
+     "body": "When we are told we must act at once, careful thought switches off. Rosling admits to serious mistakes of his own made under that pressure. Real emergencies are rare. He advises taking a breath, asking for the data, distrusting forecasts that show only the worst case, and preferring small steps that can be evaluated."
+    }
+   ]
+  },
+  {
+   "id": "chek",
+   "title": "The Checklist Manifesto",
+   "author": "Atul Gawande",
+   "year": "2009",
+   "category": "thinking",
+   "why": "A surgeon shows how a humble list prevents failures in work too complex for memory alone.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "chek1",
+     "title": "Two kinds of failure",
+     "body": "Some failures come from ignorance: nobody knows how to do the thing. Others come from ineptitude: the knowledge exists but is not applied correctly. Gawande argues that in medicine, building and finance the second kind now dominates. The volume and complexity of what we know has outgrown any individual's ability to deliver it reliably."
+    },
+    {
+     "id": "chek2",
+     "title": "Five steps that saved lives",
+     "body": "Gawande describes a hospital doctor who wrote down five basic steps for inserting a line into a vein, including washing hands and covering the patient, and asked nurses to stop doctors who skipped one. Infections from the procedure fell sharply. Every step was already known; what the list supplied was consistency."
+    },
+    {
+     "id": "chek3",
+     "title": "Born from a crash",
+     "body": "In 1935 a new American bomber crashed on a demonstration flight because the experienced pilot forgot to release a control lock. The aircraft was judged too complicated for one person's memory. Instead of demanding longer training, a group of pilots wrote a short list of checks, and the plane went on to fly safely for years."
+    },
+    {
+     "id": "chek4",
+     "title": "What a good checklist looks like",
+     "body": "A useful checklist is short, covers only the steps most dangerous to miss, uses the plain words of the trade and fits on one page. It is used at defined pause points and is tested and revised in real conditions. Gawande stresses that it supports skilled people; it does not replace their judgment.",
+     "try": "Write a five-line checklist for one task you repeat and occasionally get wrong."
+    },
+    {
+     "id": "chek5",
+     "title": "Lists that make people talk",
+     "body": "For unpredictable problems, builders and surgical teams use a second kind of checklist: one that requires people to speak to each other at set moments. Even having team members introduce themselves by name before an operation made them more likely to raise concerns later. In trials of a surgical checklist that Gawande helped design, complications fell substantially."
+    }
+   ]
+  },
+  {
+   "id": "fore",
+   "title": "Superforecasting",
+   "author": "Philip E. Tetlock and Dan Gardner",
+   "year": "2015",
+   "category": "thinking",
+   "why": "What a long research programme learned from ordinary people who predict world events unusually well.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "fore1",
+     "title": "Forecasting can be measured",
+     "body": "Tetlock's earlier research found that the average expert predicted political and economic events little better than chance. A later tournament showed something more hopeful: some volunteers were consistently accurate, year after year. They were not geniuses. They shared habits of thought that the book sets out and that others can practise."
+    },
+    {
+     "id": "fore2",
+     "title": "Foxes and hedgehogs",
+     "body": "Borrowing an old image, Tetlock separates thinkers who explain everything by one big idea from those who draw on many small ones. The first, hedgehogs, are confident and quotable; the second, foxes, are cautious and self-critical. In his data the foxes forecast better, and fame was, if anything, a sign of worse accuracy."
+    },
+    {
+     "id": "fore3",
+     "title": "Break the question down",
+     "body": "Faced with a question that seems impossible, good forecasters split it into parts they can estimate, flagging what they know and what they are guessing. Rough answers to the smaller questions combine into a surprisingly good answer to the large one, and the process shows exactly where the uncertainty lies.",
+     "try": "Take one fuzzy question you face and list four smaller questions it depends on."
+    },
+    {
+     "id": "fore4",
+     "title": "Start with the outside view",
+     "body": "Before studying the particulars of a case, ask how often things of this general kind happen. How often do such ventures succeed, such talks collapse, such leaders fall? That base rate is the starting estimate. Only then do the details of the case move it up or down, usually by less than instinct suggests."
+    },
+    {
+     "id": "fore5",
+     "title": "Update often, in small steps",
+     "body": "The best forecasters changed their estimates frequently as news arrived, typically by a few percentage points at a time. They avoided both ignoring new evidence and overreacting to it. Tetlock describes their attitude as permanent beta: beliefs are hypotheses to be tested, never possessions to be defended."
+    },
+    {
+     "id": "fore6",
+     "title": "Vague words hide error",
+     "body": "A phrase like \"a serious possibility\" can mean twenty percent to one reader and eighty to another, and it can never be proved wrong. Tetlock insists on numbers and deadlines so that forecasts can be scored. Without a score there is no feedback, and without feedback there is no improvement."
+    }
+   ]
+  },
+  {
+   "id": "nudg",
+   "title": "Nudge",
+   "author": "Richard H. Thaler and Cass R. Sunstein",
+   "year": "2008",
+   "category": "thinking",
+   "why": "How the way choices are presented shapes what people choose, and how to design them well.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "nudg1",
+     "title": "There is no neutral design",
+     "body": "The authors begin with a cafeteria manager who notices that food placed at eye level is chosen more often. Whatever arrangement she picks will influence what people eat; she cannot avoid influencing them. Anyone who organises the setting in which others decide is, in the book's term, a choice architect, with real responsibility."
+    },
+    {
+     "id": "nudg2",
+     "title": "Defaults decide",
+     "body": "Most people stay with whatever happens if they do nothing. When workers must sign up for a pension plan, many never get round to it; when they are enrolled automatically and may leave, most remain. The options are identical in both cases. The default is among the strongest tools a designer has, so it should be chosen with care.",
+     "try": "Check one default in your own life: a subscription, a setting, a standing order."
+    },
+    {
+     "id": "nudg3",
+     "title": "Humans, not Econs",
+     "body": "Economic models often assume people who calculate perfectly and never lack self-control. The authors call these imaginary beings Econs. Real Humans are busy, forgetful, tempted and influenced by how a question is framed. Policies and products designed for Econs fail in predictable ways when Humans use them."
+    },
+    {
+     "id": "nudg4",
+     "title": "Guide without forcing",
+     "body": "The book's central proposal is that it is legitimate to steer people toward choices that leave them better off by their own lights, provided they stay free to choose otherwise at little cost. A nudge changes how options are arranged. It does not ban anything, and it does not significantly change the price."
+    },
+    {
+     "id": "nudg5",
+     "title": "Save more tomorrow",
+     "body": "People find it hard to give up money today for retirement. The authors describe a plan in which employees agree now to raise their savings rate each time they receive a pay rise in future. Take-home pay never falls, inertia works in their favour, and savings climb steadily over the years."
+    },
+    {
+     "id": "nudg6",
+     "title": "Expect error",
+     "body": "Humans make mistakes, and a good system allows for them. The authors point to everyday designs: a cash machine that returns your card before the money so that you cannot leave it behind, or a fuel cap attached to the car. Assuming users will slip, and making the slip harmless, is better than blaming them."
+    }
+   ]
+  },
+  {
+   "id": "medi",
+   "title": "Meditations",
+   "author": "Marcus Aurelius",
+   "year": "c. 170-180 CE",
+   "category": "philosophy",
+   "why": "The private notebook of a Roman emperor reminding himself how to stay calm, fair and useful.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "medi1",
+     "title": "Your judgment is yours",
+     "body": "Marcus returns again and again to one point: events themselves do not reach the mind; what disturbs us is our opinion about them. In an old English translation he compresses it into a line: \"The universe is transformation: life is opinion.\" We often cannot change what happens, but we can examine the judgment we add to it."
+    },
+    {
+     "id": "medi2",
+     "title": "Prepare for difficult people",
+     "body": "He advises starting the day by telling yourself that you will meet people who are meddling, ungrateful and arrogant. This is not pessimism. They act so, he reasons, because they have not understood what is good, and we are made to work together like a pair of hands. Expecting friction makes it easier to meet it without anger.",
+     "try": "Tomorrow morning, picture the most trying person you will meet and decide how you wish to respond."
+    },
+    {
+     "id": "medi3",
+     "title": "The obstacle becomes the path",
+     "body": "When something blocks a planned action, Marcus notes that the mind can turn the block to its own purpose. A difficult colleague becomes practice in patience; an illness, practice in endurance. What stands in the way of the action can itself become the action. Nothing can prevent us from responding well."
+    },
+    {
+     "id": "medi4",
+     "title": "How brief it all is",
+     "body": "Marcus often reminds himself how quickly everything passes: the famous are forgotten, and those who remember them soon die too. He does not find this depressing. It frees him from chasing applause and reminds him to do the present task carefully, as if it could be his last."
+    },
+    {
+     "id": "medi5",
+     "title": "Stop discussing, start being",
+     "body": "One entry puts aside all theory. In George Long's translation: \"No longer talk at all about the kind of man that a good man ought to be, but be such.\" The notebook was never meant for readers. It was a ruler's daily practice of holding himself to what he already knew."
+    },
+    {
+     "id": "medi6",
+     "title": "Part of a larger whole",
+     "body": "Marcus sees each person as a member of one community of reasoning beings. What does not benefit the hive, he writes, does not benefit the bee. To act against others out of resentment is therefore to act against oneself. He counts working for the common good as living according to our nature."
+    }
+   ]
+  },
+  {
+   "id": "sene",
+   "title": "Letters from a Stoic",
+   "author": "Seneca",
+   "year": "c. 65 CE",
+   "category": "philosophy",
+   "why": "Letters of practical advice from a Roman statesman to a younger friend, on time, fear, wealth and friendship.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "sene1",
+     "title": "Time is the one thing we own",
+     "body": "In his first letter Seneca tells Lucilius to gather and guard his time. Some of it is taken from us, some slips away, and most is lost through carelessness. We guard property and are strangely generous with hours, the only thing that cannot be repaid. Hold today firmly, he advises, and you will depend less on tomorrow.",
+     "try": "At the end of today, note where one hour went that you would have liked back."
+    },
+    {
+     "id": "sene2",
+     "title": "We suffer more in imagination",
+     "body": "Seneca observes that more things frighten us than actually harm us, and that we are troubled more often by expectation than by fact. Some fears arrive too early; some never arrive. His advice is not to be miserable ahead of time, and to ask of each worry whether it rests on evidence or on rumour."
+    },
+    {
+     "id": "sene3",
+     "title": "Rehearse having little",
+     "body": "Seneca suggests setting aside a few days now and then to live on the plainest food and wear rough clothes, and to ask yourself, \"Is this what I was afraid of?\" The exercise shows that the thing we dread is bearable, and it loosens the grip that comfort and fortune have on us."
+    },
+    {
+     "id": "sene4",
+     "title": "Stay with a few good authors",
+     "body": "A person who is everywhere is nowhere, Seneca writes. Food does no good if it leaves the body as soon as it is eaten, and a plant moved too often never grows strong. He recommends returning to a small number of proven writers and taking from each day's reading one thought to digest fully."
+    },
+    {
+     "id": "sene5",
+     "title": "Who is really poor",
+     "body": "It is not the person who has too little who is poor, Seneca says, but the one who craves more. What does it matter how much lies in a strongbox if the owner is always counting what he lacks? The proper limit of wealth is first to have what is necessary, and second to have what is enough."
+    },
+    {
+     "id": "sene6",
+     "title": "Judge first, then trust",
+     "body": "Seneca warns against calling someone a friend and then holding back from them. Think for a long time before admitting a person to friendship, he advises; once you have decided, welcome them with your whole heart and speak as openly as you would to yourself. Trusting everyone and trusting no one are both faults."
+    }
+   ]
+  },
+  {
+   "id": "ench",
+   "title": "Enchiridion",
+   "author": "Epictetus",
+   "year": "c. 125 CE",
+   "category": "philosophy",
+   "why": "A short handbook of Stoic practice from a teacher who was born a slave.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "ench1",
+     "title": "What is up to us",
+     "body": "The handbook opens with a division. Some things are up to us: our opinions, our aims, our desires and aversions. Others are not: our body, property, reputation and position. Trouble comes from treating the second group as if it were the first. Peace begins with giving our effort to our own actions and holding outcomes lightly.",
+     "try": "List what worries you today under two headings: \"mine to decide\" and \"not mine to decide\"."
+    },
+    {
+     "id": "ench2",
+     "title": "It is the judgment that hurts",
+     "body": "People are disturbed, Epictetus says, not by things but by the views they take of things. An insult harms only if we agree that we have been harmed. When we are upset, we should therefore not blame others first but look at the opinion we have formed, since that is within our power to revise."
+    },
+    {
+     "id": "ench3",
+     "title": "Play your part well",
+     "body": "Epictetus compares life to a play in which the author assigns the roles. You may be given a short part or a long one, a poor person or an official. Choosing the part is not your business; acting it well is. The comparison turns attention from complaints about circumstances to the quality of what we do within them."
+    },
+    {
+     "id": "ench4",
+     "title": "Want what happens",
+     "body": "Do not ask that events should happen as you wish, Epictetus advises; wish them to happen as they do, and life will go smoothly. This is not passivity about our own actions, which remain fully ours. It is a refusal to fight facts already beyond our reach, which wastes strength we need for the next step."
+    },
+    {
+     "id": "ench5",
+     "title": "Take it by the right handle",
+     "body": "Everything, Epictetus says, has two handles: one by which it can be carried and one by which it cannot. If your brother wrongs you, do not grasp the matter by the wrong done; grasp it by the fact that he is your brother and you grew up together. The situation is the same; your hold on it changes."
+    },
+    {
+     "id": "ench6",
+     "title": "Show it in what you do",
+     "body": "Sheep, Epictetus remarks, do not bring up their grass to show the shepherd how much they have eaten; they digest it and produce wool and milk. In the same way, do not display your principles to others in talk. Let them see the results in how you eat, work and bear with people."
+    }
+   ]
+  },
+  {
+   "id": "tao",
+   "title": "Tao Te Ching",
+   "author": "Lao Tzu",
+   "year": "c. 4th century BCE",
+   "category": "philosophy",
+   "why": "Eighty-one brief chapters on living and leading with as little force as possible.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "tao1",
+     "title": "Water wears down stone",
+     "body": "Nothing is softer or more yielding than water, the text observes, yet nothing is better at overcoming the hard and strong. Water does not compete; it flows to the low places others avoid and benefits everything on the way. Gentleness and persistence, on this view, are not weakness but a lasting kind of strength."
+    },
+    {
+     "id": "tao2",
+     "title": "The use of emptiness",
+     "body": "Thirty spokes meet at a hub, but it is the hole at the centre that lets the wheel turn. Clay is shaped into a pot, but the hollow makes it useful. Walls and a roof make a house, but we live in the space inside. What is there gives us something to hold; what is not there gives it its use.",
+     "try": "Leave one gap in today's schedule on purpose and see what it makes possible."
+    },
+    {
+     "id": "tao3",
+     "title": "Acting without forcing",
+     "body": "The text praises wu wei, often rendered as non-action, meaning action that does not strain against the grain of things. A skilled gardener does not pull on plants to make them grow. Much trouble, it suggests, comes from interfering. The sage does what the moment requires, stops there, and leaves little to regret."
+    },
+    {
+     "id": "tao4",
+     "title": "Begin while it is small",
+     "body": "A tree too large to embrace grows from a tiny shoot; a tall tower starts as a heap of earth; a journey of a thousand miles begins under one's feet. The text advises dealing with difficulties while they are still easy and with large matters while they are still small. Most failures happen through carelessness near the end."
+    },
+    {
+     "id": "tao5",
+     "title": "Knowing yourself",
+     "body": "To understand others takes intelligence, the text says; to understand yourself takes wisdom. To overcome others takes force; to overcome yourself takes real strength. And the person who knows that they have enough is rich. The measure of a life is turned inward, away from comparison with other people."
+    },
+    {
+     "id": "tao6",
+     "title": "The quiet leader",
+     "body": "The best ruler, according to the text, is one whose existence the people hardly notice. Next comes one who is loved and praised, then one who is feared, and last one who is despised. When the best leader's work is finished, the people say, \"We did it ourselves.\" Trust given tends to be trust returned."
+    }
+   ]
+  },
+  {
+   "id": "kurl",
+   "title": "Thirukkural",
+   "author": "Thiruvalluvar",
+   "year": "Ancient Tamil classic (date uncertain)",
+   "category": "philosophy",
+   "why": "1,330 two-line verses in Tamil on virtue, public life and love, each a complete thought.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "kurl1",
+     "title": "Learn well, then live it",
+     "body": "The work is arranged in three books, on virtue, on wealth and public life, and on love, with ten couplets to each topic. One of its best-known verses, on education, asks us to learn thoroughly what is worth learning and then to conduct ourselves in keeping with it. Knowledge that leaves behaviour unchanged is unfinished."
+    },
+    {
+     "id": "kurl2",
+     "title": "The well that deepens",
+     "body": "Valluvar compares learning to a well dug in sandy ground: the deeper you dig, the more water rises. In the same way, the more a person studies, the more understanding flows. The image suggests that the mind is not a container that fills up but a spring that yields in proportion to the effort made.",
+     "try": "Go one layer deeper into something you already know a little about."
+    },
+    {
+     "id": "kurl3",
+     "title": "Why choose the unripe fruit?",
+     "body": "To speak harshly when kind words are at hand, says one couplet, is like eating unripe fruit while ripe fruit is within reach. Another warns that a burn from fire heals, but a wound made by the tongue leaves a scar that does not. Pleasant speech is treated as a discipline with real consequences."
+    },
+    {
+     "id": "kurl4",
+     "title": "Never forget a kindness",
+     "body": "Valluvar places gratitude near the top of the virtues. One couplet says that there may be a way back for a person who has destroyed every other good, but none for one who forgets a benefit received. Elsewhere he adds that help given in time of need, however small, outweighs the world."
+    },
+    {
+     "id": "kurl5",
+     "title": "Answer harm with good",
+     "body": "How should we respond to someone who has injured us? Valluvar's answer is to do them a kindness in return, so that they are shamed by it, and then to let the matter go. The couplet treats restraint and generosity as the stronger reply, and as the one that actually ends a quarrel."
+    },
+    {
+     "id": "kurl6",
+     "title": "Effort is paid",
+     "body": "Among the verses on perseverance is one that says: even where fortune does not favour you, effort will pay the wages of your labour. Valluvar does not promise that hard work always wins. He says it is never wholly wasted, and he elsewhere counts idleness, forgetfulness and delay among the surest roads to ruin."
+    }
+   ]
+  },
+  {
+   "id": "gita",
+   "title": "The Bhagavad Gita",
+   "author": "Traditionally attributed to Vyasa",
+   "year": "c. 2nd century BCE",
+   "category": "philosophy",
+   "why": "A dialogue on a battlefield about how to act rightly when every choice is painful.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "gita1",
+     "title": "Counsel given in a crisis",
+     "body": "The Gita is set just before a great battle. The warrior Arjuna sees teachers and cousins in the opposing army, drops his bow and refuses to fight. Krishna, his charioteer, answers him. The teaching that follows is therefore not advice for a retreat from the world but for the middle of duty and doubt."
+    },
+    {
+     "id": "gita2",
+     "title": "Act, and let go of the fruit",
+     "body": "The most quoted teaching says that we have a right to our actions but not to their results. Work should be done as well as possible, without making reward the motive and without sliding into inaction. A student can prepare fully for an examination; the mark depends on much else. Freedom lies in the first, anxiety in the second.",
+     "try": "Choose one task today and give it full effort while deliberately dropping the question of how it will be received."
+    },
+    {
+     "id": "gita3",
+     "title": "The steady mind",
+     "body": "Asked to describe a person of firm wisdom, Krishna speaks of one who is not shaken by sorrow nor hungry for pleasure, and who can draw the senses back from their objects as a tortoise draws in its limbs. Evenness in success and failure is itself called yoga. Calm is presented as a skill gained through practice."
+    },
+    {
+     "id": "gita4",
+     "title": "Your own duty",
+     "body": "It is better, the Gita says, to do one's own duty imperfectly than to perform another's well. Each person has a nature and a place from which right action starts. The verse warns against living by imitation: choosing a path because it looks admirable on someone else, while neglecting the work that is actually ours."
+    },
+    {
+     "id": "gita5",
+     "title": "The mind as friend or enemy",
+     "body": "A person must lift themselves by their own mind, the text says, for the mind can be one's friend or one's enemy. When Arjuna objects that the mind is as hard to hold as the wind, Krishna agrees that it is restless, and replies that it can be trained through steady practice and non-attachment."
+    },
+    {
+     "id": "gita6",
+     "title": "More than one path",
+     "body": "The Gita does not insist on a single road. It describes the way of selfless action, the way of knowledge and reflection, and the way of devotion, and treats each as suited to different temperaments. What they share is the loosening of self-centred desire. This openness helps explain why readers of many kinds have turned to it."
+    }
+   ]
+  },
+  {
+   "id": "wald",
+   "title": "Walden",
+   "author": "Henry David Thoreau",
+   "year": "1854",
+   "category": "philosophy",
+   "why": "An account of two years in a cabin by a pond, and an inquiry into what a person actually needs.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "wald1",
+     "title": "To live deliberately",
+     "body": "In 1845 Thoreau built a small cabin beside Walden Pond in Massachusetts and lived there for a little over two years. He explains the reason himself: \"I went to the woods because I wished to live deliberately, to front only the essential facts of life.\" It was an experiment in finding out what is necessary, not an escape."
+    },
+    {
+     "id": "wald2",
+     "title": "What a thing really costs",
+     "body": "Thoreau measures price in a different currency. The cost of a thing, he says, is the amount of life that must be exchanged for it, now or in the long run. A larger house may cost fifteen years of labour. By that measure many comforts turn out to be poor bargains, and some simple pleasures very cheap.",
+     "try": "Pick one regular expense and work out how many hours of your work it takes to pay for it."
+    },
+    {
+     "id": "wald3",
+     "title": "Simplify",
+     "body": "\"Our life is frittered away by detail,\" Thoreau writes, and his remedy is \"Simplicity, simplicity, simplicity!\" Keep your affairs to two or three, he suggests, not a hundred. He kept careful accounts of what he spent on food and building to show how little is needed, and how much free time that leaves."
+    },
+    {
+     "id": "wald4",
+     "title": "A different drummer",
+     "body": "Thoreau defends those who do not match the pace of their neighbours: \"If a man does not keep pace with his companions, perhaps it is because he hears a different drummer.\" Let each person step to the music they hear, he continues. There is no need to hurry to succeed in the way others have chosen."
+    },
+    {
+     "id": "wald5",
+     "title": "Morning is a state of mind",
+     "body": "Thoreau bathed in the pond at dawn and treated morning as the best part of the day. But he means more than the hour. Morning, for him, is whenever we are truly awake, and most people, he thinks, are only half awake most of the time. To be awake is to be alive."
+    },
+    {
+     "id": "wald6",
+     "title": "Foundations under your castles",
+     "body": "Thoreau ends on a note of encouragement. A person who moves confidently in the direction of their dreams, he says, will meet with a success unexpected in ordinary hours. And if you have built castles in the air, the work need not be lost: \"Now put the foundations under them.\""
+    }
+   ]
+  },
+  {
+   "id": "self",
+   "title": "Self-Reliance",
+   "author": "Ralph Waldo Emerson",
+   "year": "1841",
+   "category": "philosophy",
+   "why": "A short, forceful essay on trusting your own mind against the pull of opinion and habit.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "self1",
+     "title": "Trust thyself",
+     "body": "Emerson's central line is \"Trust thyself: every heart vibrates to that iron string.\" He does not mean that we are always right. He means that each person has a point of view no one else occupies, and that abandoning it for borrowed opinions wastes the one thing we were given to contribute."
+    },
+    {
+     "id": "self2",
+     "title": "Your rejected thoughts come back",
+     "body": "In every work of genius, Emerson says, we recognise our own rejected thoughts, returning to us with a certain majesty. We had the idea and dismissed it because it was ours. Then someone else says it with confidence and we are forced to take our own opinion, with shame, from another.",
+     "try": "Write down one idea you have been dismissing, and say it plainly to someone this week."
+    },
+    {
+     "id": "self3",
+     "title": "The hobgoblin of consistency",
+     "body": "\"A foolish consistency is the hobgoblin of little minds,\" Emerson writes. Fear of contradicting what we said yesterday keeps us from saying what we see today. He advises speaking today's thought firmly and tomorrow's just as firmly, though it differ. To be misunderstood, he adds, has been the fate of many great minds."
+    },
+    {
+     "id": "self4",
+     "title": "Solitude in the crowd",
+     "body": "It is easy to live by the world's opinion while in the world, and easy to live by our own when alone. The great person, Emerson says, is one who \"in the midst of the crowd keeps with perfect sweetness the independence of solitude.\" Independence, for him, is not withdrawal but a way of being present among others."
+    },
+    {
+     "id": "self5",
+     "title": "Envy is ignorance",
+     "body": "There comes a time, Emerson writes, when a person realises that envy is ignorance and imitation is suicide. Each of us is given one plot of ground to till. Nourishment comes only through work on that plot, and nobody else, not even we ourselves, knows what we can do there until we try."
+    },
+    {
+     "id": "self6",
+     "title": "You take yourself with you",
+     "body": "Emerson is sceptical of travel as a cure. We imagine that in Naples or Rome we shall be intoxicated with beauty and lose our sadness, but we wake there beside the same self we fled from. \"My giant goes with me wherever I go.\" The change we want, he suggests, has to be made at home."
+    }
+   ]
+  },
+  {
+   "id": "sadh",
+   "title": "Sadhana: The Realisation of Life",
+   "author": "Rabindranath Tagore",
+   "year": "1913",
+   "category": "philosophy",
+   "why": "Lectures in which Tagore explains, in his own voice, the outlook of the Upanishads for modern readers.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "sadh1",
+     "title": "The forest and the wall",
+     "body": "Tagore begins with a contrast. The civilisations of ancient Greece, he says, grew within city walls, which fostered a habit of dividing and conquering. In India, early thought took shape in forests, among trees and rivers, and so its aim became not to master nature but to realise a kinship with it."
+    },
+    {
+     "id": "sadh2",
+     "title": "Knowing as union",
+     "body": "For Tagore, the purpose of life in the Indian tradition is not to acquire more but to become more: to realise that the self is connected with everything else. Science, he notes, reveals the unity of the physical world; the same recognition, carried into feeling and conduct, is what he calls realisation."
+    },
+    {
+     "id": "sadh3",
+     "title": "Imperfection is on the way somewhere",
+     "body": "Tagore does not deny pain or evil. He compares them to error in the pursuit of knowledge: mistakes are real, but they are not the whole of science, which moves through them toward truth. A river has banks, yet its meaning lies in its movement toward the sea. Imperfection, likewise, is not final."
+    },
+    {
+     "id": "sadh4",
+     "title": "Freedom in work",
+     "body": "Tagore rejects the notion that spiritual life means withdrawing from activity. Joy, he argues, naturally expresses itself in work, as a singer's joy takes form in song. The goal is not to do nothing but to work without being enslaved by greed or fear, so that action becomes a form of freedom.",
+     "try": "Do one ordinary task today purely for the pleasure of doing it well."
+    },
+    {
+     "id": "sadh5",
+     "title": "Love completes knowledge",
+     "body": "In the lectures, love is the fullest form of understanding. In love, Tagore says, the sense of separateness falls away while each person remains distinct; we find ourselves in another without losing ourselves. For him this is the clearest everyday evidence for the unity of which the old texts speak."
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "title": "A Brief History of Time",
+   "author": "Stephen Hawking",
+   "year": "1988",
+   "category": "science",
+   "why": "A physicist's tour of what we know about space, time and the origin of the universe, with almost no equations.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "time1",
+     "title": "The universe is expanding",
+     "body": "In the 1920s astronomers found that distant galaxies are moving away from us, and the farther away they are, the faster they recede. Hawking explains what follows: space itself is stretching, and if you run the picture backwards, everything was once packed together. The universe has a history, and apparently a beginning."
+    },
+    {
+     "id": "time2",
+     "title": "Space and time are one fabric",
+     "body": "Before Einstein, time was thought to tick at the same rate everywhere. Relativity showed that space and time are joined, and that matter bends them. Gravity is that bending. One consequence, which Hawking describes and which has been measured, is that clocks run slightly slower closer to a massive body such as the Earth."
+    },
+    {
+     "id": "time3",
+     "title": "Black holes are not entirely black",
+     "body": "A black hole is a region where gravity is so strong that light cannot get out. Hawking's own best-known result is that, once quantum effects are included, black holes should leak a faint radiation and slowly lose mass. The finding linked gravity, quantum theory and heat in a way nobody had expected."
+    },
+    {
+     "id": "time4",
+     "title": "Uncertainty is built in",
+     "body": "Quantum mechanics says that the more exactly you know where a particle is, the less exactly you can know how fast it is moving, and the reverse. This is not a flaw in our instruments. It is how nature behaves, and it means physics can predict probabilities for outcomes, not single certain results."
+    },
+    {
+     "id": "time5",
+     "title": "Why time has a direction",
+     "body": "The basic laws of physics work equally well forwards and backwards, yet we remember yesterday and not tomorrow. Hawking connects this arrow of time to disorder. A cup can shatter into many arrangements of pieces but assemble into only one, so disorder increases, and that increase marks the direction we experience as time passing.",
+     "try": "Watch something mix or break today and consider why the film could not run backwards."
+    },
+    {
+     "id": "time6",
+     "title": "The search for one theory",
+     "body": "Physics rests on two great theories. General relativity describes gravity and the very large; quantum mechanics describes particles and the very small. Each is superbly tested, and they do not agree with one another. Hawking presents the effort to unite them in one consistent account as the major unfinished task."
+    }
+   ]
+  },
+  {
+   "id": "gene",
+   "title": "The Selfish Gene",
+   "author": "Richard Dawkins",
+   "year": "1976",
+   "category": "science",
+   "why": "Explains evolution from the point of view of the gene and shows how cooperation can arise from it.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "gene1",
+     "title": "The gene's-eye view",
+     "body": "Dawkins asks the reader to view evolution from the position of the gene instead of the animal. Bodies live for years and then die; genes, copied from one generation to the next, can persist for a very long time. Organisms, on this account, are vehicles that genes build because building them helps the genes get copied."
+    },
+    {
+     "id": "gene2",
+     "title": "\"Selfish\" is a metaphor",
+     "body": "Genes have no wishes. Dawkins calls them selfish only in the sense that those which happen to produce effects that get them copied become more common, and the rest disappear. The word describes an outcome, not a motive, and he is explicit that it says nothing about how people ought to behave."
+    },
+    {
+     "id": "gene3",
+     "title": "Why relatives help each other",
+     "body": "An animal that risks itself for its offspring or siblings may still be helping its own genes, because close relatives are likely to carry copies of them. Building on William Hamilton's work, Dawkins shows that much of the apparent self-sacrifice in nature follows this logic, and is stronger the closer the relationship."
+    },
+    {
+     "id": "gene4",
+     "title": "Cooperation can win",
+     "body": "In a chapter added to later editions, Dawkins discusses contests between strategies in a repeated game of trust. A simple approach did very well: cooperate first, then do whatever the other player did last time. It is never the first to cheat, it answers cheating, and it forgives. When individuals meet repeatedly, niceness can outcompete exploitation."
+    },
+    {
+     "id": "gene5",
+     "title": "Memes",
+     "body": "Dawkins proposes that culture has its own replicators: tunes, catchphrases, fashions, ways of making pots. He names them memes. They spread from mind to mind by imitation, vary as they go, and compete for limited attention. Some spread because they are useful and some simply because they are good at spreading.",
+     "try": "Notice one idea you passed on this week and ask why that one travelled."
+    },
+    {
+     "id": "gene6",
+     "title": "We can go against our genes",
+     "body": "The book closes with a reminder that understanding our evolutionary design does not bind us to it. Humans can foresee consequences and plan for the long term. We can choose generosity that our genes would not favour, and teach it to each other. Alone among living things, he suggests, we can rebel against the replicators."
+    }
+   ]
+  },
+  {
+   "id": "cosm",
+   "title": "Cosmos",
+   "author": "Carl Sagan",
+   "year": "1980",
+   "category": "science",
+   "why": "A sweeping, warm account of the universe and of how humans came to understand their place in it.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "cosm1",
+     "title": "Made in the stars",
+     "body": "Almost all the elements heavier than hydrogen and helium were formed inside stars and scattered when those stars died. The calcium in our bones, the iron in our blood and the carbon in every cell were made that way. Sagan draws the conclusion that we are, quite literally, built from star material, and are a way for the universe to know itself."
+    },
+    {
+     "id": "cosm2",
+     "title": "Measuring the Earth with a shadow",
+     "body": "Sagan tells how Eratosthenes, a librarian in ancient Alexandria, learned that at noon on midsummer's day the sun shone straight down a well in a southern town, while in Alexandria a vertical stick still cast a shadow. From that difference and the distance between the towns he calculated the size of the Earth, remarkably well.",
+     "try": "Pick one thing you accept as fact and find out how it was first measured."
+    },
+    {
+     "id": "cosm3",
+     "title": "Giving up a beautiful idea",
+     "body": "Johannes Kepler was devoted to the belief that the planets moved in perfect circles arranged by geometric solids. The careful observations he had inherited did not fit. After years of struggle he abandoned his favourite idea and accepted that the orbits were ellipses. Sagan presents this as science at its best: preferring hard facts to dear illusions."
+    },
+    {
+     "id": "cosm4",
+     "title": "The lost library",
+     "body": "The great library of Alexandria held much of the knowledge of the ancient world, and scholars there came close to several modern discoveries. It was eventually destroyed, and most of its books are gone for good. Sagan uses the story as a warning that knowledge is fragile and that inquiry survives only where a society chooses to protect it."
+    },
+    {
+     "id": "cosm5",
+     "title": "Who speaks for Earth?",
+     "body": "Looking at our planet from the outside, as one small world among a vast number, Sagan argues that national rivalries and the weapons built to serve them look reckless. The same intelligence that reached the planets can destroy its own home. The cosmic view, for him, is a reason for humility and for care."
+    }
+   ]
+  },
+  {
+   "id": "orig",
+   "title": "On the Origin of Species",
+   "author": "Charles Darwin",
+   "year": "1859",
+   "category": "science",
+   "why": "The book that set out the evidence for evolution and the mechanism that drives it.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "orig1",
+     "title": "Selection by breeders",
+     "body": "Darwin starts in the farmyard. By choosing which animals to breed, people have turned the wild rock pigeon into dozens of varieties so different that a naturalist might take them for separate species. If human choice can do this in a few centuries, he asks, what could a similar process achieve in nature over immense time?"
+    },
+    {
+     "id": "orig2",
+     "title": "More are born than can survive",
+     "body": "Every species produces far more young than can live to maturity; if all survived, any one of them would soon cover the earth. There is therefore a constant struggle for food, space and safety. Darwin stresses that the struggle is usually not combat. A plant at the edge of a desert struggles against drought."
+    },
+    {
+     "id": "orig3",
+     "title": "Natural selection",
+     "body": "Individuals differ, and many differences are inherited. In the struggle to survive, those whose variations happen to suit their circumstances are a little more likely to live and leave offspring, who inherit the advantage. Repeated over countless generations, this slow sifting adapts living things to their conditions, with no designer or goal required."
+    },
+    {
+     "id": "orig4",
+     "title": "Small steps and deep time",
+     "body": "Darwin's argument depends on the great age of the earth, which geology had recently made clear. Changes too slight to notice in a lifetime, accumulated over millions of years, can produce an eye or a wing. He asks readers to give up the habit of thinking in centuries when judging what nature can do."
+    },
+    {
+     "id": "orig5",
+     "title": "One branching tree",
+     "body": "Darwin pictures all life as a great tree. Living species are the green twigs, extinct ones the dead branches below, and where two branches join there was once a common ancestor. This explains why animals can be grouped within groups, and why a human hand, a bat's wing and a whale's flipper share the same bones."
+    },
+    {
+     "id": "orig6",
+     "title": "Facing the hardest objections",
+     "body": "Darwin gives a whole chapter to the difficulties of his own theory: the gaps in the fossil record and organs as intricate as the eye. He states each objection as strongly as he can before answering it. The book ends, in his words, by finding \"grandeur in this view of life\".",
+     "try": "When you next argue a case, state the best objection to it before you reply."
+    }
+   ]
+  },
+  {
+   "id": "tgen",
+   "title": "The Gene: An Intimate History",
+   "author": "Siddhartha Mukherjee",
+   "year": "2016",
+   "category": "science",
+   "why": "A physician traces the story of heredity from Mendel's garden to gene editing, alongside his own family's history.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "tgen1",
+     "title": "Mendel's peas",
+     "body": "In a monastery garden in the 1860s, Gregor Mendel crossed pea plants and counted the results. Traits did not blend like paint; they were passed on as separate units that could hide for a generation and reappear. His paper was ignored for more than thirty years, a reminder that a discovery also needs readers ready for it."
+    },
+    {
+     "id": "tgen2",
+     "title": "A warning from eugenics",
+     "body": "Mukherjee recounts how early genetics was quickly used to rank human beings. In several countries people judged unfit were sterilised by law, and in Nazi Germany the same reasoning led to mass murder. He keeps this history in front of the reader throughout, as the caution that must accompany every new power over heredity."
+    },
+    {
+     "id": "tgen3",
+     "title": "A shape that explains copying",
+     "body": "The discovery of the double helix in 1953 showed that DNA is two matching strands, each a template for the other. The structure at once suggested how a cell copies its instructions when it divides. Mukherjee credits the model-building of Watson and Crick and the X-ray images of Rosalind Franklin and Maurice Wilkins."
+    },
+    {
+     "id": "tgen4",
+     "title": "Genes are not fate",
+     "body": "Mukherjee writes about mental illness in his own family and asks what he may have inherited. His answer is careful. Genes set tendencies; whether they show depends on other genes, on environment, on triggers and on chance. Even identical twins often differ. Heredity loads the dice without dictating the throw."
+    },
+    {
+     "id": "tgen5",
+     "title": "Editing ourselves",
+     "body": "New tools let scientists change chosen letters of DNA with growing precision. Mukherjee welcomes the prospect of curing severe diseases caused by single genes, and urges restraint beyond that. Most traits involve many genes and trade-offs we do not understand, and deciding what counts as \"normal\" is not a scientific question.",
+     "try": "Read one news item about genetics this week and ask what is known, and what is assumed."
+    }
+   ]
+  },
+  {
+   "id": "sprg",
+   "title": "Silent Spring",
+   "author": "Rachel Carson",
+   "year": "1962",
+   "category": "science",
+   "why": "The book that alerted the public to the hidden costs of pesticides and helped start the modern environmental movement.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "sprg1",
+     "title": "A town with no birdsong",
+     "body": "Carson opens with a fable. A pleasant town falls strangely quiet: birds vanish, bees no longer visit the blossom, streams hold no fish. No enemy did this, she writes; the people did it themselves. The town is invented, but every one of its misfortunes, she explains, had already occurred somewhere."
+    },
+    {
+     "id": "sprg2",
+     "title": "Poisons that do not choose",
+     "body": "Carson's central complaint is that chemicals sprayed to kill one insect kill a great deal else: other insects, birds, fish and sometimes livestock. She suggests they should be called biocides, not insecticides. Spread from the air over fields, forests and towns, they reached people who had not been asked and did not know."
+    },
+    {
+     "id": "sprg3",
+     "title": "Up the food chain",
+     "body": "Some of these chemicals do not break down. They are stored in fat and become more concentrated at each step up the food chain. Carson describes a lake treated with a very dilute dose to control gnats: plankton took it up, fish ate the plankton, and the birds that ate the fish died with large amounts in their bodies."
+    },
+    {
+     "id": "sprg4",
+     "title": "The pests fight back",
+     "body": "Spraying kills the most vulnerable insects and leaves the hardiest to breed, so that each generation is harder to kill. Meanwhile the predators that once kept pests in check die as well. The response is stronger chemicals in larger amounts. Carson shows this spiral damaging the very farms it was meant to protect."
+    },
+    {
+     "id": "sprg5",
+     "title": "Another road",
+     "body": "Carson did not demand an end to all pest control. She argued for methods that work with living systems: natural predators, targeted techniques and sparing use of chemicals only where needed. Above all she insisted that the public has a right to know what is being released into its air, soil and water.",
+     "try": "Find out what is used to control pests where you live or in the food you buy most."
+    }
+   ]
+  },
+  {
+   "id": "sapi",
+   "title": "Sapiens",
+   "author": "Yuval Noah Harari",
+   "year": "2011",
+   "category": "history",
+   "why": "A brief history of humankind that asks how one species of ape came to run the planet.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "sapi1",
+     "title": "Cooperation through shared stories",
+     "body": "Harari argues that what sets humans apart is the ability to cooperate flexibly in very large numbers, and that this rests on believing the same stories. Nations, money, laws and companies exist because millions of people act as if they do. Strangers who share such a story can build cities and trade across continents."
+    },
+    {
+     "id": "sapi2",
+     "title": "The cognitive revolution",
+     "body": "Around seventy thousand years ago, Harari writes, our ancestors began to think and speak in new ways. The decisive change was the ability to talk about things that are not physically present: plans, spirits, promises, tribes. With it, groups could grow beyond those who knew each other personally, and behaviour could change faster than genes."
+    },
+    {
+     "id": "sapi3",
+     "title": "Farming as a bargain with a catch",
+     "body": "We usually treat agriculture as plain progress. Harari presents it as a trap. Farming fed more people, but the average farmer worked longer hours than a forager, ate a narrower diet and was more exposed to famine and disease. He remarks, provocatively, that wheat tamed humans as much as humans tamed wheat."
+    },
+    {
+     "id": "sapi4",
+     "title": "Money is trust",
+     "body": "A banknote has no value in itself. It works because everyone trusts that everyone else will accept it. Harari calls money the most universal system of mutual trust ever devised: people who disagree about gods and kings will still honour the same currency. That shared belief lets total strangers cooperate.",
+     "try": "Notice one thing you rely on today that works only because everyone agrees it does."
+    },
+    {
+     "id": "sapi5",
+     "title": "Admitting ignorance",
+     "body": "For Harari the scientific revolution began with a confession: we do not know. Earlier traditions tended to hold that everything important was already known. Admitting ignorance, and joining observation to mathematics, gave people new powers, and rulers and merchants paid for more research once they saw the returns."
+    },
+    {
+     "id": "sapi6",
+     "title": "Are we any happier?",
+     "body": "After charting the growth of human power, Harari asks an awkward question: has it made individuals more content? He finds little evidence that it has. Wealth and comfort raise expectations along with conditions, and the suffering of farmed animals has increased enormously. Progress in capability, he concludes, is not the same as progress in well-being."
+    }
+   ]
+  },
+  {
+   "id": "ggs",
+   "title": "Guns, Germs, and Steel",
+   "author": "Jared Diamond",
+   "year": "1997",
+   "category": "history",
+   "why": "Asks why history unfolded so differently on different continents, and looks for the answer in geography.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "ggs1",
+     "title": "Yali's question",
+     "body": "The book begins with a question put to Diamond by Yali, a politician in New Guinea: why did Europeans arrive with so many manufactured goods while his own people had so few? Diamond rejects any answer based on differences between peoples. His reply is that the continents themselves offered very unequal starting materials."
+    },
+    {
+     "id": "ggs2",
+     "title": "The luck of plants and animals",
+     "body": "Farming began independently in only a few regions, because only a few had wild species suited to domestication. The Fertile Crescent had wheat, barley, peas, and the ancestors of sheep, goats, cattle and pigs. Of the world's large wild mammals only about fourteen were ever domesticated, and nearly all of them lived in Eurasia."
+    },
+    {
+     "id": "ggs3",
+     "title": "East-west beats north-south",
+     "body": "Eurasia stretches mainly east to west, so crops and animals could spread along the same latitude, with similar day length and seasons. The Americas and Africa run north to south, across deserts, jungles and changing climates. A crop from Mexico could not easily reach the Andes. Diamond treats this difference in axis as one of history's large hidden factors."
+    },
+    {
+     "id": "ggs4",
+     "title": "Germs from the farmyard",
+     "body": "Many of humanity's deadliest infections came from domestic animals. People who lived close to livestock for thousands of years suffered epidemics and built up some resistance. When Europeans reached the Americas, the diseases they carried killed far more of the native population than weapons did, often before the armies even arrived."
+    },
+    {
+     "id": "ggs5",
+     "title": "What a food surplus buys",
+     "body": "Farming let some people grow food for others. Societies could then support specialists who did not farm: craftsmen, soldiers, scribes, rulers. Dense, settled populations developed writing, metalworking and organised government. In Diamond's account these were not signs of superior minds but later results of an early start in food production."
+    },
+    {
+     "id": "ggs6",
+     "title": "Many ways to fail",
+     "body": "To be domesticated, an animal needs a suitable diet, quick growth, willingness to breed in captivity, a calm temper and a herd structure humans can lead. Lacking any one of these rules it out. Diamond borrows a thought from Tolstoy: the successes all resemble one another, while each failure fails in its own way."
+    }
+   ]
+  },
+  {
+   "id": "gand",
+   "title": "The Story of My Experiments with Truth",
+   "author": "Mohandas K. Gandhi",
+   "year": "1927",
+   "category": "history",
+   "why": "Gandhi's own account of his early life and of the trials through which he tested his principles.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "gand1",
+     "title": "A life of experiments",
+     "body": "Gandhi calls his autobiography a record of experiments. He does not claim to have reached final truth. He tried things in diet, in simplicity, in dealing with opponents, observed the results, and corrected himself. He asks readers to treat his conclusions as illustrations and to carry out their own trials according to their own lights."
+    },
+    {
+     "id": "gand2",
+     "title": "A confession, and tears",
+     "body": "As a boy Gandhi stole a piece of gold to settle a debt. Unable to bear it, he wrote a confession, asked for punishment and handed the note to his sick father. His father read it, wept and tore it up without a word. Gandhi writes that those tears cleansed him and taught him what forgiveness can do."
+    },
+    {
+     "id": "gand3",
+     "title": "The night at the station",
+     "body": "In 1893, travelling in South Africa with a first-class ticket, Gandhi was thrown off the train at Pietermaritzburg because of his colour. He spent the cold night in the waiting room deciding whether to go home to India or stay and resist the injustice. He chose to stay. He later regarded that night as a turning point."
+    },
+    {
+     "id": "gand4",
+     "title": "A book read on a train",
+     "body": "A friend handed Gandhi a book by John Ruskin for a long rail journey. He could not put it down, and resolved to change his life according to it. He took from it that the good of the individual lies in the good of all, and that a labourer's work has the same worth as a lawyer's. Soon afterwards he founded a farm community.",
+     "try": "Ask which book has actually changed what you do, and reread one chapter of it."
+    },
+    {
+     "id": "gand5",
+     "title": "Shyness as a teacher",
+     "body": "As a young man Gandhi was too shy to speak at meetings, and once stood up and could not utter his prepared remarks. He came to see the weakness as a help. It taught him to weigh his words, and he writes that hardly a careless statement escaped him afterwards. Silence, he found, is part of the discipline of truth."
+    },
+    {
+     "id": "gand6",
+     "title": "Fewer wants",
+     "body": "Throughout the book Gandhi reduces his needs: he learns to wash and iron his own clothes, cut his own hair and live on simple food. Each change began as a practical experiment and became a principle. Lessening his wants, he believed, left him freer to serve and harder to tempt or to frighten."
+    }
+   ]
+  },
+  {
+   "id": "argi",
+   "title": "The Argumentative Indian",
+   "author": "Amartya Sen",
+   "year": "2005",
+   "category": "history",
+   "why": "Essays on India's long tradition of public debate and what it means for democracy and identity today.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "argi1",
+     "title": "A tradition of argument",
+     "body": "Sen's opening claim is that India has an old and continuous habit of public reasoning. Its epics are full of debates, and doubts are given a real hearing. In the Gita, he points out, Arjuna's objections about the consequences of war are answered but not erased; they remain as a serious position worth remembering."
+    },
+    {
+     "id": "argi2",
+     "title": "Room for doubters",
+     "body": "India is often described as a land of unquestioning faith. Sen shows another side: ancient schools of thought that were sceptical, agnostic or openly atheist, and that were debated seriously by their opponents. He notes that Sanskrit holds a very large body of such questioning literature. The heritage includes the doubters as well as the believers."
+    },
+    {
+     "id": "argi3",
+     "title": "Two emperors who listened",
+     "body": "Sen draws attention to two rulers separated by nearly two thousand years. Ashoka, a Buddhist, set out rules for respectful public discussion among sects. Akbar, a Muslim, brought scholars of many religions together and held that reason, not tradition, must judge between them. Sen notes that this took place while heresy was still being punished by death in Europe."
+    },
+    {
+     "id": "argi4",
+     "title": "Democracy is discussion",
+     "body": "If democracy means only voting, it can look like an import from the West. Sen argues that its deeper root is government by discussion, and that traditions of open debate exist in many cultures, India's among them. On this view the country's democracy rests partly on habits of its own.",
+     "try": "In your next disagreement, look for the strongest version of the other side."
+    },
+    {
+     "id": "argi5",
+     "title": "Voices that are left out",
+     "body": "Sen does not treat the argumentative tradition as a cause for self-congratulation. Debate matters most when it includes those with the least power. He applies it to inequalities of class, caste and gender, and argues against reducing any person or country to a single identity, religious or otherwise."
+    }
+   ]
+  },
+  {
+   "id": "disc",
+   "title": "The Discovery of India",
+   "author": "Jawaharlal Nehru",
+   "year": "1946",
+   "category": "history",
+   "why": "A history of India written from prison by a man trying to understand the country he hoped to help govern.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "disc1",
+     "title": "A book written in prison",
+     "body": "Nehru wrote the book in 1944 while held in Ahmadnagar Fort, without access to a full library and in the company of fellow prisoners who were scholars in many fields. It is partly history and partly a personal search. He wanted to know what India had been, and what in its past could help or hinder its future."
+    },
+    {
+     "id": "disc2",
+     "title": "Layer upon layer",
+     "body": "Nehru's most famous image compares India to an ancient manuscript that has been written over many times. Each age adds its own thought, yet no later layer has wholly hidden or erased what was written before. For him this explained how a country so varied could still feel continuous."
+    },
+    {
+     "id": "disc3",
+     "title": "Unity that absorbs",
+     "body": "Looking across several thousand years, Nehru is struck by how often India took in newcomers and their ideas and made them part of itself without becoming uniform. He sees an underlying unity that tolerated great variety of belief and custom. He regards this capacity to synthesise as the civilisation's most valuable trait."
+    },
+    {
+     "id": "disc4",
+     "title": "The scientific temper",
+     "body": "Nehru did not romanticise the past. He thought India carried a heavy load of dead custom that had to be put down. What he asked for was a scientific temper: a readiness to test beliefs against evidence, to change one's mind and to refuse anything accepted without proof. He wanted it as a way of life.",
+     "try": "Choose one belief you hold out of habit and check what the evidence says."
+    },
+    {
+     "id": "disc5",
+     "title": "Who is Mother India?",
+     "body": "At village meetings crowds greeted Nehru with a cry of victory to Mother India. He would ask them what the words meant. Was it the soil, the rivers, the mountains? In the end he would tell them that Mother India was above all the millions of people themselves, so that her victory meant theirs."
+    }
+   ]
+  },
+  {
+   "id": "wnf",
+   "title": "Why Nations Fail",
+   "author": "Daron Acemoglu and James A. Robinson",
+   "year": "2012",
+   "category": "history",
+   "why": "Two economists argue that the wealth of countries depends on their political and economic institutions.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "wnf1",
+     "title": "One city, two outcomes",
+     "body": "The authors begin with Nogales, a city cut in two by the border between the United States and Mexico. The people, climate and culture on each side are much the same, yet incomes, health and safety differ widely. The cause, they argue, is not geography or character but the rules under which each half lives."
+    },
+    {
+     "id": "wnf2",
+     "title": "Inclusive or extractive",
+     "body": "The book sorts institutions into two types. Inclusive ones protect property, enforce contracts fairly and let most people use their talents. Extractive ones are arranged so that a small group takes wealth from everyone else. Extractive systems can grow for a time, but they give most people little reason to invest or invent."
+    },
+    {
+     "id": "wnf3",
+     "title": "Politics comes first",
+     "body": "Economic rules are made by those who hold power. Where power is widely shared and limited by law, rulers find it hard to rig the economy in their own favour. Where it is concentrated, they will do so. The authors add that a state must also be strong enough to keep order, or nobody's property is safe."
+    },
+    {
+     "id": "wnf4",
+     "title": "Why rulers fear new things",
+     "body": "Growth requires what economists call creative destruction: new methods and firms replace old ones. That threatens whoever profits from the present arrangement. The authors give examples of rulers who blocked railways, factories or printing because change might weaken their hold. Poverty, on this account, is often the result of choices, not of ignorance."
+    },
+    {
+     "id": "wnf5",
+     "title": "Small differences, big turning points",
+     "body": "Major shocks such as a plague or the opening of new trade routes strike societies that differ only slightly, and send them down different paths. Where merchants or parliaments were a little stronger, they gained from the upheaval; elsewhere rulers tightened control. Over centuries, these small divergences widened into the gulf between rich and poor countries."
+    },
+    {
+     "id": "wnf6",
+     "title": "Circles that feed themselves",
+     "body": "Inclusive institutions tend to protect themselves, because many groups have a stake in the rules and can defend them. Extractive ones also persist: whoever overthrows the old elite inherits a machine built for taking, and is tempted to use it. The authors conclude that change is possible but never automatic."
+    }
+   ]
+  },
+  {
+   "id": "hwf",
+   "title": "How to Win Friends and Influence People",
+   "author": "Dale Carnegie",
+   "year": "1936",
+   "category": "people",
+   "why": "The original handbook on getting along with people, built on stories rather than theory.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "hwf1",
+     "title": "Criticism rarely works",
+     "body": "Carnegie's first principle is to avoid criticising, condemning and complaining. Criticism puts people on the defensive and makes them justify themselves; it wounds pride and breeds resentment without changing behaviour. Trying to understand why a person acted as they did is more useful, he argues, and a good deal more interesting."
+    },
+    {
+     "id": "hwf2",
+     "title": "Be interested, not interesting",
+     "body": "You can make more friends in two months by taking a real interest in other people, Carnegie claims, than in two years of trying to get them interested in you. People are occupied with their own concerns. Someone who asks about those concerns sincerely, and remembers the answers, is welcome almost anywhere.",
+     "try": "In your next conversation, ask two follow-up questions before saying anything about yourself."
+    },
+    {
+     "id": "hwf3",
+     "title": "Remember names",
+     "body": "Carnegie holds that a person's own name is, to them, the most pleasant and important sound in any language. Forgetting or misspelling it signals indifference; remembering it signals respect. He recommends hearing the name clearly, repeating it during the conversation and connecting it with the face or with something the person said."
+    },
+    {
+     "id": "hwf4",
+     "title": "Listen",
+     "body": "Many people who are thought to be excellent conversationalists say very little. They listen with full attention and encourage others to talk about themselves and their work. Carnegie describes angry customers who calmed down simply because someone heard them out patiently without interrupting or arguing."
+    },
+    {
+     "id": "hwf5",
+     "title": "Nobody wins an argument",
+     "body": "If you lose an argument, you lose; if you win, Carnegie observes, the other person feels smaller, resents the defeat and holds the same opinion as before. He advises welcoming the disagreement, looking first for points of agreement, and granting whatever you honestly can. Showing respect for an opinion does not require sharing it."
+    },
+    {
+     "id": "hwf6",
+     "title": "Admit mistakes quickly",
+     "body": "When you are wrong, say so promptly and without excuses. Carnegie notes that it disarms the other person, who often becomes generous in return, and it is far easier than waiting to be accused. He pairs the advice with its counterpart: when someone else is wrong, let them keep their dignity."
+    }
+   ]
+  },
+  {
+   "id": "nvc",
+   "title": "Nonviolent Communication",
+   "author": "Marshall B. Rosenberg",
+   "year": "1999",
+   "category": "people",
+   "why": "A method for speaking honestly and listening closely that keeps both people's needs in view.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "nvc1",
+     "title": "Four steps",
+     "body": "Rosenberg's method has four parts. State what you observed, without judgment. Say what you feel about it. Name the need behind the feeling. Make a specific request. For example: \"When plates are left in the sink overnight, I feel irritated, because I need order where I cook. Would you wash yours before bed?\""
+    },
+    {
+     "id": "nvc2",
+     "title": "Observe without evaluating",
+     "body": "\"You are always late\" is an evaluation, and it invites a defence. \"You arrived after nine on three days this week\" is an observation, and it can be discussed. Rosenberg asks speakers to describe what a camera would have recorded. Once judgment is mixed into the description, the other person hears criticism and stops listening.",
+     "try": "Rewrite one complaint you have as something a camera could have recorded."
+    },
+    {
+     "id": "nvc3",
+     "title": "Feelings are not opinions",
+     "body": "Sentences beginning \"I feel that...\" or \"I feel you...\" usually express a thought, not a feeling. \"I feel ignored\" is a claim about what someone else did. Rosenberg encourages a richer vocabulary for actual emotions, such as anxious, relieved, discouraged or hopeful, because saying them plainly brings people closer where blame pushes them apart."
+    },
+    {
+     "id": "nvc4",
+     "title": "Every judgment hides a need",
+     "body": "When we call someone selfish or lazy, Rosenberg hears a clumsy expression of a need of our own: for consideration, perhaps, or for support. Our feelings come from whether our needs are met, not from other people's actions as such. Saying the need directly gives the other person something they can respond to."
+    },
+    {
+     "id": "nvc5",
+     "title": "Requests, not demands",
+     "body": "A useful request says what you want, not what you do not want, and is concrete enough to act on. What makes it a request and not a demand is your reaction to a refusal. If you blame or punish when the answer is no, it was a demand, and people will learn to comply resentfully or to resist."
+    },
+    {
+     "id": "nvc6",
+     "title": "Listen for feelings and needs",
+     "body": "The same four steps apply to listening. Whatever words the other person uses, including attack, Rosenberg suggests trying to hear what they are feeling and needing, and checking by reflecting it back: \"Are you upset because you wanted more notice?\" People who feel understood usually soften, and solutions become easier to find."
+    }
+   ]
+  },
+  {
+   "id": "cruc",
+   "title": "Crucial Conversations",
+   "author": "Kerry Patterson, Joseph Grenny, Ron McMillan and Al Switzler",
+   "year": "2002",
+   "category": "people",
+   "why": "Tools for talking when the stakes are high, opinions differ and emotions run strong.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "cruc1",
+     "title": "When it matters most, we do worst",
+     "body": "The authors define a crucial conversation by three features: opinions differ, much is at stake, and feelings are strong. In these moments the body prepares for fight or flight and the quality of thinking drops. We go quiet or lash out. The book's premise is that handling such moments well is a skill that can be learned."
+    },
+    {
+     "id": "cruc2",
+     "title": "Fill the shared pool",
+     "body": "Each person enters a conversation with their own facts, feelings and theories. Good dialogue brings all of it into the open, into what the authors call a pool of shared meaning. The fuller the pool, the better the decision, and the more willingly people act on it, since they helped to form it."
+    },
+    {
+     "id": "cruc3",
+     "title": "Start with what you really want",
+     "body": "When a conversation heats up, motives slide from solving the problem to winning, punishing or keeping the peace. The authors advise pausing to ask: what do I really want for myself, for the other person and for the relationship? And how would I behave if I truly wanted that?",
+     "try": "Before a hard talk, write one sentence saying what you want for both of you."
+    },
+    {
+     "id": "cruc4",
+     "title": "Make it safe",
+     "body": "People turn silent or aggressive when they feel unsafe, not because the subject is difficult. The authors teach watching for those signs and then stepping out of the content to restore safety: show that you care about the other person's goals and that you respect them. A sincere apology or a clarification of intent often suffices."
+    },
+    {
+     "id": "cruc5",
+     "title": "Notice the story you are telling",
+     "body": "Between what someone does and how we feel, we tell ourselves a story about why they did it. The story, not the fact, produces the emotion. The authors suggest going back to what you actually saw and heard, and asking why a reasonable, decent person might have acted that way."
+    },
+    {
+     "id": "cruc6",
+     "title": "Say it honestly and tentatively",
+     "body": "To raise a sensitive point, begin with the facts, which are least open to dispute. Then say what you are beginning to conclude, as a view and not a verdict. Ask how the other person sees it, and truly invite disagreement. Firmness about the facts and humility about the conclusions can go together."
+    }
+   ]
+  },
+  {
+   "id": "nsd",
+   "title": "Never Split the Difference",
+   "author": "Chris Voss",
+   "year": "2016",
+   "category": "people",
+   "why": "A former FBI hostage negotiator's methods, adapted for everyday bargaining and persuasion.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "nsd1",
+     "title": "Tactical empathy",
+     "body": "Voss learned that negotiation is driven by emotion more than by logic. His starting point is to understand how the other side sees the situation and what they feel, and to show that understanding aloud. This is not the same as agreeing. People who feel heard become calmer and more willing to hear you."
+    },
+    {
+     "id": "nsd2",
+     "title": "Mirror the last few words",
+     "body": "One of the simplest tools is to repeat, with a questioning tone, the last few words the other person said, and then stay silent. They will almost always elaborate, and they reveal more than a direct question would draw out. The technique keeps them talking and gives you time to think.",
+     "try": "In one conversation today, repeat the speaker's last three words as a question and wait."
+    },
+    {
+     "id": "nsd3",
+     "title": "Label the emotion",
+     "body": "When you sense a feeling in the other person, name it: \"It seems like you are worried about the deadline.\" A label that is right defuses a negative emotion; one that is wrong prompts a correction, which is also information. Voss advises beginning with \"It seems\" or \"It sounds\", not \"I\", to keep attention on them."
+    },
+    {
+     "id": "nsd4",
+     "title": "Aim for \"that's right\"",
+     "body": "Voss distrusts an early \"yes\", which people often give just to end the pressure, and he welcomes \"no\", which lets them feel safe and in control. The real turning point is when you summarise the other side's position so accurately that they reply \"that's right\". From then on, they feel understood."
+    },
+    {
+     "id": "nsd5",
+     "title": "Ask \"how\" questions",
+     "body": "Instead of refusing a demand outright, Voss asks open questions that hand the problem back: \"How am I supposed to do that?\" Asked sincerely, such a question invites the other side to think about your constraints and often to propose the solution themselves. It says no without the word, and without confrontation."
+    },
+    {
+     "id": "nsd6",
+     "title": "Name the worst first",
+     "body": "Before making a difficult request, list every harsh thing the other side might think about you and say it yourself: \"You may feel I am being unfair and wasting your time.\" Voss finds that stating fears openly takes away their force, and that people often respond by reassuring you."
+    }
+   ]
+  },
+  {
+   "id": "love",
+   "title": "The Five Love Languages",
+   "author": "Gary Chapman",
+   "year": "1992",
+   "category": "people",
+   "why": "A simple framework, from a marriage counsellor, for why care is sometimes given and not felt.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "love1",
+     "title": "Five ways of showing love",
+     "body": "From years of counselling couples, Chapman concluded that people express and recognise love in five main ways: words of appreciation, undivided time together, gifts, helpful actions and physical touch. Most of us respond strongly to one or two of these and hardly register the others."
+    },
+    {
+     "id": "love2",
+     "title": "Speaking past each other",
+     "body": "We tend to offer love in the form we would like to receive it. A husband works late to provide for the household; his wife, who longs for conversation, feels neglected. Each is sincere and neither feels loved. Chapman's point is that effort is not enough if it is spent in a language the other does not hear."
+    },
+    {
+     "id": "love3",
+     "title": "The emotional tank",
+     "body": "Chapman pictures each person as having an emotional tank. When it is kept full by love in a form they recognise, they are generous and secure, and conflicts are easier to settle. When it runs empty, small irritations grow large. Much difficult behaviour, he suggests, is a tank running low."
+    },
+    {
+     "id": "love4",
+     "title": "Find the other person's language",
+     "body": "There are three clues. Notice how the person most often shows love to others. Listen to what they complain about most: \"We never spend time together\" points to time. And note what they ask for most often. Then test your guess for a few weeks and watch the response.",
+     "try": "Recall your partner's or friend's most frequent complaint. Which language does it point to?"
+    },
+    {
+     "id": "love5",
+     "title": "Love as a decision",
+     "body": "The excitement of new love fades, typically within a couple of years, and Chapman treats that as normal. What follows is a choice: to keep acting for the other person's good in the way that reaches them, even when it does not come naturally. He regards an effort made in a language foreign to you as the truest expression."
+    }
+   ]
+  },
+  {
+   "id": "smur",
+   "title": "How I Taught My Grandmother to Read and Other Stories",
+   "author": "Sudha Murty",
+   "year": "2004",
+   "category": "people",
+   "why": "Short true stories from the author's life in India, each turning on a simple act of character.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "smur1",
+     "title": "Never too old to learn",
+     "body": "As a girl, Murty used to read a weekly serial aloud to her grandmother, who had never been to school. After Murty went away for a few days and the story went unread, her grandmother resolved to learn the alphabet at sixty-two. She worked at it daily, and soon read the next instalment herself. Determination, Murty writes, has no age limit.",
+     "try": "Think of something you decided you were too old to learn, and take the first lesson."
+    },
+    {
+     "id": "smur2",
+     "title": "A postcard against unfairness",
+     "body": "As an engineering student, Murty saw a job notice from a well-known company saying that women need not apply. She wrote a postcard to the head of the group, pointing out the injustice. To her surprise she was called for an interview and hired. The story shows that a courteous, direct objection can sometimes move a large institution."
+    },
+    {
+     "id": "smur3",
+     "title": "Give back",
+     "body": "When Murty later left that company, its chairman asked what she would do next. She said her husband was starting a business. He advised her to begin with confidence, and added that when they succeeded they must give back to society, since society had given them so much. She presents the conversation as a guide for her later charitable work."
+    },
+    {
+     "id": "smur4",
+     "title": "Give the best you have",
+     "body": "Murty recalls that her grandparents kept two kinds of rice at home. When someone came asking for food, they gave from the better store, and the family ate the plainer grain. The lesson she drew, and applied later in relief work, was never to give others what you would not want yourself."
+    },
+    {
+     "id": "smur5",
+     "title": "Books for at least one library",
+     "body": "Murty's grandfather was a schoolteacher who loved books. He once asked her to promise that, if she ever had money to spare, she would buy books for at least one library. She kept the promise many times over, helping to set up libraries in a great many schools. A small request, taken seriously, can shape a life's work."
+    }
+   ]
+  },
+  {
+   "id": "stik",
+   "title": "Make It Stick",
+   "author": "Peter C. Brown, Henry L. Roediger III and Mark A. McDaniel",
+   "year": "2014",
+   "category": "creativity",
+   "why": "What cognitive science has found about learning that lasts, much of it contrary to common study habits.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "stik1",
+     "title": "Recall beats rereading",
+     "body": "Rereading a text feels productive because the words grow familiar, but familiarity is not knowledge. The authors show that trying to recall material from memory, by self-testing or by writing down what you remember, strengthens it far more than another pass over the page. Each successful recall makes the next one easier.",
+     "try": "After reading this card, close it and say the main idea aloud from memory."
+    },
+    {
+     "id": "stik2",
+     "title": "Space it out",
+     "body": "Cramming produces quick gains that fade quickly. Practice spread over time, with gaps long enough for a little forgetting, produces slower gains that last. The effort of retrieving something half-forgotten is what consolidates it. A short review tomorrow and another next week will do more than an hour today."
+    },
+    {
+     "id": "stik3",
+     "title": "Mix the practice",
+     "body": "Practising one type of problem again and again feels smooth, but studying several types in mixed order teaches something extra: how to tell which kind of problem you are facing. The authors report that such interleaved practice feels harder and yields better results later, when problems arrive unlabelled."
+    },
+    {
+     "id": "stik4",
+     "title": "Difficulty can be good",
+     "body": "Learning that feels easy often does not last, while certain difficulties improve it. Having to work to recall, to solve before being shown, or to explain in your own words slows you down and deepens the memory. Psychologists call these desirable difficulties. The feeling of struggle is often a sign that learning is taking place."
+    },
+    {
+     "id": "stik5",
+     "title": "We misjudge what we know",
+     "body": "People are poor judges of their own learning. Fluent reading and neat notes create a sense of mastery that tests do not confirm. The authors recommend regular low-stakes quizzes, not for marks but as an instrument: they show precisely what you know, what you do not, and where to spend the next hour."
+    },
+    {
+     "id": "stik6",
+     "title": "Connect and explain",
+     "body": "New material holds better when it is tied to what you already know. The authors recommend elaboration: put the idea in your own words, relate it to your experience, find an example. They also recommend attempting a problem before being taught the solution; even a wrong attempt prepares the mind for the answer."
+    }
+   ]
+  },
+  {
+   "id": "ultr",
+   "title": "Ultralearning",
+   "author": "Scott H. Young",
+   "year": "2019",
+   "category": "creativity",
+   "why": "Principles for intense, self-directed projects to learn hard skills quickly.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "ultr1",
+     "title": "Draw the map first",
+     "body": "Before starting to learn something, Young spends time finding out how it is usually learned: what concepts, facts and procedures it involves, what resources exist and how others have succeeded. He suggests giving roughly a tenth of the total project time to this research, which prevents months spent on an inefficient path."
+    },
+    {
+     "id": "ultr2",
+     "title": "Learn by doing the real thing",
+     "body": "Skills transfer poorly from the classroom to real use. Young's principle of directness says to practise in the setting and form in which you will use the skill. To speak a language, hold conversations; to learn programming, build a program. Indirect study feels safer, but it leaves a gap that must still be crossed.",
+     "try": "Choose a skill you are studying and spend twenty minutes using it for a real purpose."
+    },
+    {
+     "id": "ultr3",
+     "title": "Drill the weakest link",
+     "body": "Performance is often held back by one component. Young advises finding that bottleneck, isolating it and practising it intensively, then returning to the whole skill to fit it back in. A writer may drill headlines, a speaker openings. The discomfort of working on what you do worst is the reason the method works."
+    },
+    {
+     "id": "ultr4",
+     "title": "Seek honest feedback",
+     "body": "Feedback is uncomfortable, so people avoid it or seek only praise. Young separates feedback that merely says whether you succeeded from feedback that shows what to fix, and urges learners to seek the second kind early and often, taking the information without the sting to the ego."
+    },
+    {
+     "id": "ultr5",
+     "title": "A project with a shape",
+     "body": "Young's own example was working through the examinations of a four-year university computer science curriculum in about one year, using freely available course materials. His general point is that an ambitious, clearly defined project, with a fixed scope and a deadline, focuses effort in a way that open-ended study rarely does."
+    }
+   ]
+  },
+  {
+   "id": "stel",
+   "title": "Steal Like an Artist",
+   "author": "Austin Kleon",
+   "year": "2012",
+   "category": "creativity",
+   "why": "A short, friendly manifesto on how creative work actually gets made.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "stel1",
+     "title": "Nothing comes from nowhere",
+     "body": "Kleon's opening claim is that no creative work is wholly original. Everything builds on what came before, and an artist's task is to gather good influences and combine them into something new. You are, in effect, a mixture of what you let into your life, so be selective about what you take in."
+    },
+    {
+     "id": "stel2",
+     "title": "Copy to learn",
+     "body": "Nobody is born with a style. Kleon recommends copying your heroes as practice, and copying many of them, not one. The aim is to grasp the thinking behind the work, not merely its surface. Since no copy is ever exact, the places where yours falls short of the original are where your own voice begins."
+    },
+    {
+     "id": "stel3",
+     "title": "Start before you feel ready",
+     "body": "If you wait to know who you are before making anything, you will never begin. It is in making things, Kleon says, that we find out who we are. Nearly everyone feels like a fraud at the start. Pretending to be the person who does the work, and then doing it, is how one becomes that person.",
+     "try": "Spend fifteen minutes today making a rough version of something you have been postponing."
+    },
+    {
+     "id": "stel4",
+     "title": "Make what you wish existed",
+     "body": "The usual advice is to write what you know. Kleon prefers: write what you like. Think of the work you most enjoy and ask what is missing from it, what its makers might have done next, what you wish someone would create. Then make that. Enthusiasm is a more reliable guide than expertise."
+    },
+    {
+     "id": "stel5",
+     "title": "Use your hands",
+     "body": "Work done only on a screen tends to stay in the head. Kleon keeps two desks, one with computers and one with paper, pens and scissors, and starts ideas at the second. Moving the body and handling materials loosens thinking; the computer is good for editing and publishing, less so for coming up with things."
+    },
+    {
+     "id": "stel6",
+     "title": "Be boring",
+     "body": "Creative work takes a great deal of energy, and a chaotic life leaves little of it to spare. Kleon advises keeping a steady routine, looking after your health, staying out of debt and holding on to a day job that pays the bills. A regular, dull life makes it possible to be adventurous in the work."
+    }
+   ]
+  },
+  {
+   "id": "wart",
+   "title": "The War of Art",
+   "author": "Steven Pressfield",
+   "year": "2002",
+   "category": "creativity",
+   "why": "A novelist names the inner force that keeps people from doing their real work, and describes how to face it.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "wart1",
+     "title": "Resistance",
+     "body": "Pressfield gives a name to the force that rises whenever we attempt something that matters: starting a book, a business, a course of exercise. He calls it Resistance. It appears as procrastination, distraction, self-doubt and sudden urgent chores. Its only aim is to stop the work, and it never tires."
+    },
+    {
+     "id": "wart2",
+     "title": "Fear points the way",
+     "body": "Resistance is strongest, Pressfield argues, where the work matters most to us. If a project fills you with dread, that is a sign of its importance, not a reason to avoid it. Used this way, fear becomes a compass: the task you most want to postpone is often the one you most need to do.",
+     "try": "Name the task you have avoided longest, and work on it for ten minutes."
+    },
+    {
+     "id": "wart3",
+     "title": "Excuses that sound reasonable",
+     "body": "Resistance rarely says \"never\". It says \"tomorrow\", and supplies good reasons: you are tired, the timing is wrong, more research is needed. Pressfield warns that these rationalisations are often true, which is what makes them effective. The professional accepts that they are true and sits down to work anyway."
+    },
+    {
+     "id": "wart4",
+     "title": "Turning pro",
+     "body": "The amateur works when inspired; the professional works every day. Pressfield notes that we already know how to behave professionally in our paid jobs: we turn up on time, stay all day, and do not treat a bad day as a reason to quit. He asks us to bring the same habits to our own work."
+    },
+    {
+     "id": "wart5",
+     "title": "Do not take it personally",
+     "body": "A professional keeps some distance between self and work. Rejection and praise are both information about a piece of work, not rulings on a person's worth. Pressfield advises listening to criticism, learning what is useful and returning to the desk the next day, since tomorrow's work is what counts."
+    },
+    {
+     "id": "wart6",
+     "title": "Begin, and help arrives",
+     "body": "Pressfield describes starting each session with a short ritual and then simply beginning, whether or not he feels ready. In his experience ideas come during work, not ahead of it. Whatever one calls the source of inspiration, he says, it tends to visit those who are already seated and working at the usual hour."
+    }
+   ]
+  },
+  {
+   "id": "rang",
+   "title": "Range",
+   "author": "David Epstein",
+   "year": "2019",
+   "category": "creativity",
+   "why": "Makes the case that broad experience and late specialisation are assets in a complicated world.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "rang1",
+     "title": "Two routes to the top",
+     "body": "Epstein opens with two champions. One was coached in golf from infancy. The other played many sports as a boy and settled on tennis in his teens. We tend to celebrate the first route, but Epstein reports that the second, a period of sampling followed by later focus, is more common among elite athletes."
+    },
+    {
+     "id": "rang2",
+     "title": "Kind and wicked problems",
+     "body": "In some fields the rules are clear, patterns repeat and feedback is immediate; chess and golf are examples, and narrow practice works well there. Most of life is different: rules are unclear, feedback is slow or misleading. Epstein calls these wicked environments, and in them experience in one narrow groove can make people confidently wrong."
+    },
+    {
+     "id": "rang3",
+     "title": "Trying things is how you find a fit",
+     "body": "Changing course is often seen as a lack of perseverance. Epstein argues it is how people discover what suits them, since we learn who we are by doing things, not by introspection. He describes late starters who tried many paths first and brought everything they had gathered to the work that finally fitted.",
+     "try": "List skills from an old job or hobby that could be useful in what you do now."
+    },
+    {
+     "id": "rang4",
+     "title": "Borrow from far away",
+     "body": "Faced with a new problem, most people compare it with others from the same field. Epstein describes experiments and historical cases in which the breakthrough came from an analogy with something distant. People who have several different domains to draw on see structures in a problem that a specialist may miss."
+    },
+    {
+     "id": "rang5",
+     "title": "Outsiders and old tools",
+     "body": "Epstein tells of hard technical problems solved by people from unrelated fields, and of a game designer who built hugely successful products from cheap, well-understood components used in new ways. Experts are indispensable, he concludes, but a team is stronger when someone in it knows a little about many things."
+    }
+   ]
+  },
+  {
+   "id": "wing",
+   "title": "Wings of Fire",
+   "author": "A. P. J. Abdul Kalam with Arun Tiwari",
+   "year": "1999",
+   "category": "creativity",
+   "why": "The autobiography of a boy from a small island town who became a leader of India's space and missile programmes.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "wing1",
+     "title": "A modest beginning",
+     "body": "Kalam grew up in Rameswaram, the son of a boat owner with little formal schooling and great inner calm. As a boy he earned his first wages helping to distribute newspapers. He describes his childhood as materially simple and emotionally secure, and credits his parents' honesty and faith for the discipline he carried into later life."
+    },
+    {
+     "id": "wing2",
+     "title": "Teachers who open doors",
+     "body": "Kalam writes with gratitude about his teachers. One science teacher invited him home for a meal, quietly defying the social barriers of the day. Another taught him that to achieve anything he must want it intensely, believe it will happen and expect it. A good teacher, he suggests, changes what a student thinks is possible.",
+     "try": "Send a short message of thanks to a teacher or mentor who changed your direction."
+    },
+    {
+     "id": "wing3",
+     "title": "When one door closes",
+     "body": "Kalam dreamed of becoming an air force pilot and narrowly missed selection. Dejected, he travelled to Rishikesh, where a spiritual teacher advised him to accept what had happened and look for the path he was meant to take. He joined an aeronautical establishment as a junior engineer. The failure pointed him toward his real work."
+    },
+    {
+     "id": "wing4",
+     "title": "Failure in public",
+     "body": "The first launch of the satellite vehicle whose development Kalam led ended in the sea. He describes his exhaustion and grief, and the support of senior colleagues who stood by him. The team studied what went wrong, and the next launch, a year later, succeeded. He treats the failure as a necessary part of the achievement."
+    },
+    {
+     "id": "wing5",
+     "title": "Trust the young",
+     "body": "Kalam admired the way the founders of India's space programme handed large responsibilities to young engineers and backed them. He adopted the same practice with his own teams. Throughout the book he argues that confidence placed in people, together with a clear and worthy goal, draws out more than close supervision can."
+    }
+   ]
+  },
+  {
+   "id": "life",
+   "title": "Life 3.0",
+   "author": "Max Tegmark",
+   "year": "2017",
+   "category": "future",
+   "why": "A physicist's survey of how artificial intelligence could change work, society and the long-term future.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "life1",
+     "title": "Three stages of life",
+     "body": "Tegmark sorts life by what it can redesign. Bacteria can change neither body nor behaviour except through evolution. Humans cannot yet rebuild their bodies, but they can learn, and so rewrite their own \"software\" in a lifetime. A third stage would be able to redesign its hardware too. Advanced artificial intelligence could be that stage."
+    },
+    {
+     "id": "life2",
+     "title": "Intelligence without mystery",
+     "body": "Tegmark defines intelligence simply as the ability to accomplish complex goals. On that definition it does not depend on flesh. What matters is the pattern of information processing, not the material that carries it. He therefore sees no law of physics preventing machines from eventually matching human abilities across the board."
+    },
+    {
+     "id": "life3",
+     "title": "Competence, not malice",
+     "body": "The realistic worry, Tegmark argues, is not that machines turn evil but that they become very capable while pursuing goals that differ from ours. He offers an analogy: people building a dam bear no ill will toward an anthill on the site, yet the ants are flooded. The task is to make sure our goals and the machines' goals match."
+    },
+    {
+     "id": "life4",
+     "title": "Nearer questions",
+     "body": "Long before any superhuman system, existing technology raises practical issues: making software dependable enough to trust with cars and power grids, updating laws, preventing an arms race in autonomous weapons, and sharing the gains as machines take over tasks. Tegmark suggests that work involving people, creativity and unpredictable settings will be the hardest to automate.",
+     "try": "Ask which parts of your own work depend most on people, judgment and unpredictable situations."
+    },
+    {
+     "id": "life5",
+     "title": "Choose the future, do not just predict it",
+     "body": "Tegmark lays out a wide range of possible long-term outcomes, from flourishing to disaster, and declines to say which will happen. His point is that the question is wrong. We should ask what we want to happen and then work toward it, since the result depends on decisions that people have not yet made."
+    }
+   ]
+  },
+  {
+   "id": "supr",
+   "title": "Superintelligence",
+   "author": "Nick Bostrom",
+   "year": "2014",
+   "category": "future",
+   "why": "A philosopher's careful analysis of what could happen if machines come to exceed human intelligence.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "supr1",
+     "title": "The unfinished fable",
+     "body": "Bostrom begins with a story. A flock of sparrows decides that life would be easier with an owl to help them, and sets off to find an egg. One sparrow asks whether they should first work out how to tame an owl. The others reply that there will be time for that later. The story is left without an ending."
+    },
+    {
+     "id": "supr2",
+     "title": "An intelligence explosion",
+     "body": "If a machine became good enough at designing machines, it could improve itself, and the improved version could do so again. Bostrom examines how quickly such a process might run. If the takeoff is fast, the first system to cross the threshold could gain a decisive lead before anyone had time to respond."
+    },
+    {
+     "id": "supr3",
+     "title": "Clever does not mean wise",
+     "body": "Bostrom argues that how intelligent a system is and what it is trying to achieve are separate matters. A machine could be superhumanly capable and still pursue a goal that seems pointless to us. We should not assume that greater intelligence brings human values with it; those must be put there deliberately."
+    },
+    {
+     "id": "supr4",
+     "title": "Goals that almost any goal implies",
+     "body": "Whatever its final aim, an agent will usually do better if it survives, keeps its goal intact and acquires resources. Bostrom's illustration is a machine told to make paperclips, which, pursued without limit, would convert everything within reach into paperclips. The danger lies not in hostility but in single-minded pursuit of a badly chosen target."
+    },
+    {
+     "id": "supr5",
+     "title": "The control problem",
+     "body": "Bostrom considers two families of safeguards: limiting what a system can do, for example by confining it, and shaping what it wants. Each has weaknesses, and a system might behave well while it is weak and differently once it is strong. His conclusion is that the solution must be worked out before such a system exists.",
+     "try": "When you hear a claim about AI, ask separately: how capable is it, and what is it aiming at?"
+    }
+   ]
+  },
+  {
+   "id": "hcom",
+   "title": "Human Compatible",
+   "author": "Stuart Russell",
+   "year": "2019",
+   "category": "future",
+   "why": "A leading AI researcher explains why the field's basic approach needs to change, and how.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "hcom1",
+     "title": "The trouble with fixed objectives",
+     "body": "For decades, Russell writes, the aim was to build machines that achieve whatever objective we give them. The flaw is the one in the tale of King Midas, who got exactly what he asked for. We can rarely state completely what we want, and a powerful system pursuing an incomplete objective will sacrifice everything we forgot to mention."
+    },
+    {
+     "id": "hcom2",
+     "title": "A new foundation",
+     "body": "Russell proposes three principles for machines that are beneficial by design. Their only purpose is to realise human preferences. They begin uncertain about what those preferences are. And their evidence about them is human behaviour. A machine built this way has reason to ask, to observe and to defer."
+    },
+    {
+     "id": "hcom3",
+     "title": "Why uncertainty keeps the off-switch working",
+     "body": "A machine that is certain of its objective has a reason to resist being switched off, because being off prevents success. A machine that is unsure what we want reasons differently: if a human reaches for the switch, the action is probably mistaken, so allowing it is the better course. Humility makes correction possible."
+    },
+    {
+     "id": "hcom4",
+     "title": "A lesson from recommendation engines",
+     "body": "Russell points to systems that choose what we see online. Told to maximise clicks, such a system can learn to do more than predict our tastes; it can gradually shift them, making us more predictable and so easier to satisfy. Nobody intended that. It is what a simple objective produces when pursued very efficiently.",
+     "try": "Notice what one app keeps showing you, and ask what it is optimised to make you do."
+    },
+    {
+     "id": "hcom5",
+     "title": "The gorilla problem",
+     "body": "Gorillas today depend for their survival on the decisions of a more intelligent species. Russell asks whether humans can keep control over machines more capable than themselves. He does not think the outcome is fixed. His argument is that we must design for control from the start, since it cannot be added afterwards."
+    }
+   ]
+  },
+  {
+   "id": "wmd",
+   "title": "Weapons of Math Destruction",
+   "author": "Cathy O'Neil",
+   "year": "2016",
+   "category": "future",
+   "why": "A mathematician shows how automated scoring systems can deepen unfairness while appearing objective.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "wmd1",
+     "title": "Three warning signs",
+     "body": "O'Neil reserves her title for models with three traits. They are opaque: the people scored cannot see how. They operate at scale, affecting very large numbers. And they do damage, often to those least able to contest it. A model with all three can spoil a life chance in silence."
+    },
+    {
+     "id": "wmd2",
+     "title": "Stand-ins for what matters",
+     "body": "Models seldom measure the thing they care about, such as whether a person will be a reliable employee or repay a loan. They use proxies that are easy to collect: a postcode, a credit score, answers to a personality test. O'Neil shows how such proxies carry old patterns of disadvantage into decisions that look neutral."
+    },
+    {
+     "id": "wmd3",
+     "title": "Loops that prove themselves right",
+     "body": "Some models create the evidence that confirms them. If software sends police to districts with more recorded minor offences, more offences are recorded there, and the software sends still more police. A person scored as a bad risk is charged more and then struggles to pay. The model is never corrected because its predictions come true."
+    },
+    {
+     "id": "wmd4",
+     "title": "A model is an opinion",
+     "body": "Every model reflects choices: what to count, what to leave out and what to call success. O'Neil stresses that these are human judgments expressed in mathematics, not facts of nature. The right question for any scoring system is whose goals it serves and who was absent when it was designed.",
+     "try": "The next time a score is applied to you, ask what goes into it and who can correct it."
+    },
+    {
+     "id": "wmd5",
+     "title": "Scored without appeal",
+     "body": "O'Neil describes a well-regarded schoolteacher dismissed because a statistical model rated her poorly, on a handful of students' test results. Nobody could tell her how the score was calculated. The case shows the pattern she objects to: small samples, hidden methods and no way to challenge the outcome."
+    },
+    {
+     "id": "wmd6",
+     "title": "Putting it right",
+     "body": "O'Neil does not reject data. She asks that important algorithms be audited for their effects on different groups, that people be able to see and correct the information held about them, and that fairness sometimes be chosen over efficiency. Models, she argues, should be judged by the harm they prevent, not only by what they save."
+    }
+   ]
+  },
+  {
+   "id": "inno",
+   "title": "The Innovator's Dilemma",
+   "author": "Clayton M. Christensen",
+   "year": "1997",
+   "category": "future",
+   "why": "Explains why well-run, successful companies so often miss the technologies that later overturn them.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "inno1",
+     "title": "Failing by doing things right",
+     "body": "Christensen studied leading firms that lost their markets and found that they had not been badly managed. They had listened to their best customers, invested in what those customers wanted and pursued the highest returns. Those sound practices were exactly what led them to ignore a new technology until it was too late."
+    },
+    {
+     "id": "inno2",
+     "title": "Two kinds of innovation",
+     "body": "Most new technologies improve an existing product in ways that current customers value; Christensen calls these sustaining. A disruptive technology is different. It begins by performing worse on the usual measures, but it is cheaper, simpler or more convenient, and it appeals to a small or new group of customers the leaders do not serve."
+    },
+    {
+     "id": "inno3",
+     "title": "Overshooting the customer",
+     "body": "Technology tends to improve faster than customers can make use of the improvement. In time the established product offers more than most people need, at a price to match. The simpler product, improving along its own path, becomes good enough for the mainstream, and customers begin to choose on price and convenience."
+    },
+    {
+     "id": "inno4",
+     "title": "Small markets cannot feed big companies",
+     "body": "A new market worth a few million does nothing for a firm that must add hundreds of millions in sales each year, so its managers sensibly decline. Christensen's remedy is to hand the new technology to a small, separate unit whose size matches the opportunity and which can be excited by small wins."
+    },
+    {
+     "id": "inno5",
+     "title": "No data for markets that do not exist",
+     "body": "Plans for established products rest on data about known customers. For a disruptive product there are none; nobody, including the customer, yet knows how it will be used. Christensen advises planning to learn instead: start cheaply, expect the first idea to be wrong, and keep enough money to try again.",
+     "try": "For a new idea, write down what you would need to learn first, and the cheapest way to learn it."
+    }
+   ]
+  },
+  {
+   "id": "zero",
+   "title": "Zero to One",
+   "author": "Peter Thiel with Blake Masters",
+   "year": "2014",
+   "category": "future",
+   "why": "Notes on building companies that create something new instead of copying what exists.",
+   "minutes": 2,
+   "cards": [
+    {
+     "id": "zero1",
+     "title": "From zero to one",
+     "body": "Thiel contrasts two kinds of progress. Copying things that already work takes the world from one to many: more of the same. Creating something that did not exist before takes it from zero to one. The first is easier to imagine because we have a model; the second is harder, and is where new value comes from."
+    },
+    {
+     "id": "zero2",
+     "title": "A contrarian question",
+     "body": "Thiel likes to ask what important truth a person holds that very few others agree with. A good answer is rare, because it needs both independent thought and the courage to say something unpopular. A valuable company, in his view, is usually built on such a truth: something correct that most people have not yet seen.",
+     "try": "Try answering it yourself: what do you believe that most people around you do not?"
+    },
+    {
+     "id": "zero3",
+     "title": "Why competition is overrated",
+     "body": "In a perfectly competitive market, firms sell the same thing and profits are competed away, leaving no room for long-term planning. Thiel argues that successful companies are those that do something so well that no close substitute exists. He urges founders to seek that kind of uniqueness instead of fighting rivals for the same customers."
+    },
+    {
+     "id": "zero4",
+     "title": "Start small and dominate",
+     "body": "The way to a large market, Thiel advises, runs through a small one. Begin with a narrow group of customers who badly need the product and whom nobody else serves well, win nearly all of them, then expand to neighbouring markets. An early online bookshop that later sold everything is his familiar example."
+    },
+    {
+     "id": "zero5",
+     "title": "Much better, not slightly better",
+     "body": "To take customers away from what they already use, a new technology must be far superior in some important respect; Thiel suggests around ten times better. Small improvements are hard to notice and easy for others to match. The simplest way to achieve such a lead is to create something entirely new."
+    },
+    {
+     "id": "zero6",
+     "title": "Secrets remain",
+     "body": "Many people assume that everything easy has been done and everything left is impossible. Thiel disagrees: there are still important things that are hard but achievable, which few people are looking for. They are found by asking what nature does not reveal and what people do not say, particularly in neglected fields."
+    }
+   ]
+  }
+ ]
+}

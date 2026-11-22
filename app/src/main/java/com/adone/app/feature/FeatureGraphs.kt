@@ -26,6 +26,13 @@ import com.adone.app.feature.imagetools.imagetoolsGraph
 import com.adone.app.feature.recorder.recorderGraph
 import com.adone.app.feature.weather.weatherGraph
 import com.adone.app.feature.places.placesGraph
+import com.adone.app.feature.webadmin.webAdminGraph
+import com.adone.app.feature.ittools.itToolsGraph
+import com.adone.app.feature.nettools.netToolsGraph
+import com.adone.app.feature.cleaner.cleanerGraph
+import com.adone.app.feature.reading.readingGraph
+import com.adone.app.feature.smscapture.smsCaptureGraph
+import com.adone.app.feature.news.newsGraph
 
 /** Registers the navigation graph of every feature module. */
 fun NavGraphBuilder.featureGraphs(nav: NavHostController) {
@@ -53,4 +60,11 @@ fun NavGraphBuilder.featureGraphs(nav: NavHostController) {
     recorderGraph(nav)
     weatherGraph(nav)
     placesGraph(nav)
+    webAdminGraph(nav)
+    itToolsGraph(nav)
+    netToolsGraph(nav)
+    cleanerGraph(nav)
+    readingGraph(nav)
+    smsCaptureGraph(nav)
+    newsGraph(nav)
 }

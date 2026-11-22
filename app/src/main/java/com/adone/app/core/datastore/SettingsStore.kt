@@ -55,6 +55,10 @@ data class Settings(
     val backupPassphraseEnc: String = "",
     val lastBackupAt: Long = 0,
     val lastBackupStatus: String = "",
+    /** "system", "dark" or "light". Dark is the default look. */
+    val themeMode: String = "dark",
+    /** Key of the accent colour (see core.ui.Accent). */
+    val accent: String = "blue",
 )
 
 class SettingsStore(private val context: Context) {
@@ -84,6 +88,8 @@ class SettingsStore(private val context: Context) {
         val backupPassphraseEnc = stringPreferencesKey("backup_passphrase_enc")
         val lastBackupAt = longPreferencesKey("last_backup_at")
         val lastBackupStatus = stringPreferencesKey("last_backup_status")
+        val themeMode = stringPreferencesKey("theme_mode")
+        val accent = stringPreferencesKey("accent")
     }
 
     val settings: Flow<Settings> = context.dataStore.data
@@ -117,6 +123,8 @@ class SettingsStore(private val context: Context) {
             backupPassphraseEnc = p[K.backupPassphraseEnc] ?: "",
             lastBackupAt = p[K.lastBackupAt] ?: 0,
             lastBackupStatus = p[K.lastBackupStatus] ?: "",
+            themeMode = p[K.themeMode] ?: d.themeMode,
+            accent = p[K.accent] ?: d.accent,
         )
     }
 
@@ -130,6 +138,7 @@ class SettingsStore(private val context: Context) {
         return current().deviceId
     }
 
+    suspend fun setTheme(mode: String, accent: String) = context.dataStore.edit { it[K.themeMode] = mode.take(12); it[K.accent] = accent.take(16) }
     suspend fun setCurrencySymbol(v: String) = context.dataStore.edit { it[K.currency] = v.trim().take(4) }
     suspend fun setAppLock(v: Boolean) = context.dataStore.edit { it[K.appLock] = v }
     suspend fun setLockTimeout(seconds: Int) = context.dataStore.edit { it[K.lockTimeout] = seconds.coerceIn(0, 3600) }

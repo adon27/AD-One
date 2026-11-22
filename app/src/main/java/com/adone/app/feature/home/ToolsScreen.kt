@@ -1,5 +1,7 @@
 package com.adone.app.feature.home
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -43,8 +45,11 @@ fun ToolsScreen(nav: NavHostController) {
                 items(tools, key = { it.route }) { tool ->
                     AdCard(onClick = { nav.navigate(tool.route) { launchSingleTop = true } }, onLongClick = { com.adone.app.core.shortcuts.Shortcuts.pin(pinContext, tool.route) }, onLongClickLabel = "Add to home screen", modifier = Modifier.testTag("tool_${tool.route}")) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(tool.icon, contentDescription = null, tint = AdColors.Blue, modifier = Modifier.size(28.dp))
-                            Spacer(Modifier.width(16.dp))
+                            androidx.compose.foundation.layout.Box(
+                                Modifier.size(44.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(14.dp)).background(AdColors.Blue.copy(alpha = 0.14f)),
+                                contentAlignment = Alignment.Center,
+                            ) { Icon(tool.icon, contentDescription = null, tint = AdColors.Blue, modifier = Modifier.size(24.dp)) }
+                            Spacer(Modifier.width(14.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(tool.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 Text(tool.tagline, style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 2, overflow = TextOverflow.Ellipsis)

@@ -1,4 +1,62 @@
-# AD ONE 1.3.0 — Release Notes
+# AD ONE 1.4.0 — Release Notes
+
+Android 14 or newer, 64-bit phones. Installs over earlier versions and keeps your data.
+
+| | |
+|---|---|
+| File | `release/AD-ONE-release.apk` |
+| Version | 1.4.0 (versionCode 6) |
+| Size | 46,757,314 bytes |
+| SHA-256 | `cf7a9c44014485c4d168c0ac352ff7f80169e144468fa16222f11c7063411bb8` |
+| Signing certificate SHA-256 | `a0dc49c873fe69141c1f3af2a6ff49e27ed2344c274657c9736edfe7f002a948` |
+| Database schema | version 3 (unchanged) |
+| Developer | ADON DOMINIC |
+
+## What changed since 1.3.0
+
+**Look and feel**
+- **Dark and light themes** (or follow the phone) and **seven accent colours**, applied at once. Settings > Appearance.
+- **Redesigned dashboard**: moving glow header, rolling clock, progress rings for the day, habits and water, count-up tiles, an agenda timeline, an income-against-spending bar, round quick actions, and "Running now" cards that slide in.
+- **Motion throughout**: screens slide in, tabs cross-fade, lists arrive in sequence, cards respond to touch. Everything stands still when the phone's "Remove animations" setting is on.
+- **About screen** with version and developer (ADON DOMINIC).
+
+**New in Tools**
+- **Password autofill**: fill and save vault logins in other apps and browsers (turn it on from the Vault).
+- **Bank SMS**: turn bank, card and UPI messages into Finance entries after you review them. Read on demand, on the phone only.
+- **Daily News**: a five-minute "Today" digest plus Kerala, your town, India, World, Business, Technology, AI, Science, Health, Sports and your own topics; works from the last copy when offline.
+- **Reading Corner**: five ideas a day from 70 books (392 original cards), with a streak, categories, search and save-to-notes.
+- **Storage Cleaner**: storage overview, folder analyser, duplicates, large and old files, junk, with a review step before anything is deleted.
+- **Network Diagnostics**: speed test (standard, 5-minute, 15-minute, stress), ping, multi-ping, traceroute, DNS lookup, WHOIS, IP checker, subnet calculator, port checker, Wi-Fi analyser, network monitor, packet-loss test.
+- **Websites & Security**: watch several sites for uptime, status, response time, SSL and domain expiry, content changes and missing security headers, with alerts; SSL/TLS inspection, DNS, SPF/DKIM/DMARC, security headers, SEO audit, broken links, Core Web Vitals, screenshot comparison, authorised port audit and a passive security review.
+- **IT Toolbox**: IP and MAC lookup, DNS compare, file hashes, password and QR generators, JSON formatter, Base64/URL/hex, JWT decoder, regex tester, log analyser, timestamp and cron converter, SSH connection manager, remote-admin shortcuts and Wake-on-LAN.
+
+**Fixed**
+- Finance never created its default categories (since 1.1.0).
+
+## Verified for 1.4.0 (Android 14 emulator only)
+
+- 1,437 unit tests pass (was 852). The new ones cover the pure logic of every new tool: bank SMS parsing, news feed parsing and
+  de-duplication, the reading library and daily selection, storage-cleaner safety rules on real temporary files, network
+  maths and ping parsing, DNS, mail-authentication, certificate and header rules, an HTTP client against a loopback server,
+  and the IT toolbox converters with known test vectors.
+- Smoke test on the debug build, 29 of 29 (`qa/tests/v14-smoke.ps1`, `qa/evidence/v14-smoke.csv`): themes and accents, About,
+  every new tool opening, reading and save-to-notes, live and offline news, no entries in the problem journal.
+- By hand on the emulator: a 10-probe ICMP ping, a standard speed test (ping, jitter, loss, data used, live graph) and a
+  TLS inspection of example.com.
+- The signed release, 28 of 28 (`qa/tests/release-1.4.0.ps1`, `qa/evidence/release-1.4.0-verification.csv`): signature,
+  version and permissions; installed over signed 1.3.0 with a record kept; self-check in order; every new tool opening after
+  code shrinking; reading library, live news, ping and TLS inspection working in the release build.
+
+Not verified: anything on a physical phone. Not exercised at all, beyond opening the screen and unit tests: password autofill
+in a real app or browser, reading real bank messages, deleting files with the storage cleaner, the Wi-Fi analyser, traceroute,
+5-minute, 15-minute and stress speed tests, background website monitoring and its alerts, screenshot comparison, Core Web
+Vitals, the port audit and passive review against a real site, SSH and remote hand-offs, Wake-on-LAN. The 41 on-device tests
+and the fault-injection and shortcut scripts from 1.3.0 were not re-run on 1.4.0.
+
+Read `docs/KNOWN_ISSUES.md` ("Added in 1.4.0") before relying on the new tools: most of them were verified by unit tests and a smoke test only.
+
+---
+# Earlier: AD ONE 1.3.0
 
 Android 14 or newer, 64-bit phones. Installs over 1.1.0, 1.2.0 and 1.2.1 and keeps your data.
 

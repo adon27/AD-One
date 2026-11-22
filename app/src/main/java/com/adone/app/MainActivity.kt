@@ -82,7 +82,7 @@ class MainActivity : FragmentActivity() {
 
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
-            AdOneTheme(container, settings?.currencySymbol ?: "₹") {
+            AdOneTheme(container, settings?.currencySymbol ?: "₹", settings?.themeMode ?: "dark", settings?.accent ?: "blue") {
                 Box(
                     Modifier.fillMaxSize().background(AdColors.Black).semantics { testTagsAsResourceId = true }
                 ) {
@@ -171,10 +171,21 @@ class MainActivity : FragmentActivity() {
     }
     @Composable
     private fun AppNavHost(nav: NavHostController, homeTab: Int, onHomeTab: (Int) -> Unit) {
-        NavHost(navController = nav, startDestination = Routes.HOME, modifier = Modifier.fillMaxSize()) {
+        // A screen opened from the home tabs slides in from the right over a fading home; Back reverses it.
+        // With animations switched off on the phone, screens simply swap.
+        val still = com.adone.app.core.ui.rememberReducedMotion()
+        val ms = if (still) 0 else com.adone.app.core.ui.Motion.STANDARD
+        NavHost(
+            navController = nav, startDestination = Routes.HOME, modifier = Modifier.fillMaxSize(),
+            enterTransition = { androidx.compose.animation.slideInHorizontally(androidx.compose.animation.core.tween(ms)) { it / 5 } + androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms)) },
+            exitTransition = { androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(ms / 2)) },
+            popEnterTransition = { androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(ms)) },
+            popExitTransition = { androidx.compose.animation.slideOutHorizontally(androidx.compose.animation.core.tween(ms)) { it / 5 } + androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(ms)) },
+        ) {
             composable(Routes.HOME) { HomeShell(nav, homeTab, onHomeTab) }
             featureGraphs(nav)
             composable(com.adone.app.core.shortcuts.SHORTCUTS_ROUTE) { com.adone.app.core.shortcuts.ShortcutsScreen(onBack = { nav.popBackStack() }) }
+            composable(com.adone.app.feature.settings.ABOUT_ROUTE) { com.adone.app.feature.settings.AboutScreen(onBack = { nav.popBackStack() }) }
             composable(DIAGNOSTICS_ROUTE) { DiagnosticsScreen(onBack = { nav.popBackStack() }) }
         }
     }
