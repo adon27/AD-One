@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown only in the launcher's widget picker: sample amounts, no real records. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/widget_bg" android:padding="14dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"
+        android:text="@string/widget_money_title" android:textColor="#FF0A84FF" android:textSize="13sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:orientation="vertical" android:gravity="center_vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_money_month_plain" android:textColor="#FF9FB0C3" android:textSize="12sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_sample_month_amount" android:textColor="#FFFFFFFF" android:textSize="22sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+            android:paddingTop="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+                android:text="@string/widget_money_today" android:textColor="#FF9FB0C3" android:textSize="12sp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"
+                android:text="@string/widget_sample_today_amount" android:textColor="#FFFFFFFF" android:textSize="14sp" android:textStyle="bold" />
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp"
+            android:maxLines="2" android:ellipsize="end" android:text="@string/widget_sample_bill"
+            android:textColor="#FFFFFFFF" android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -42,7 +42,7 @@ object SettingsRules {
 
 /** Preference files and private folders, owned by individual features, that "Erase all data" must also remove. */
 private val ERASE_PREFS = listOf("vault_autofill_links", "vault_passkey_index", "news_prefs", "smscapture_prefs", "reading_prefs")
-private val ERASE_DIRS = listOf("news_cache", "nettools", "ittools", "webadmin")
+private val ERASE_DIRS = listOf("news_cache", "nettools", "ittools", "webadmin", "bills", "lend", "expiry", "snippets", "worklog", "clients", "runbooks")
 
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     val settings: StateFlow<Settings?> = c.settings.settings.let { flow ->
@@ -106,12 +106,38 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     /** Count and total bytes of the private files (documents, photos, recordings) a backup can include. */
     fun backupFileStats(): Pair<Int, Long> = c.backupManager.fileStats()
 
+    /** The same for automatic backups, which never carry ID wallet pictures (the vault is locked when they run). */
+    fun autoBackupFileStats(): Pair<Int, Long> = c.backupManager.fileStats(includeWallet = false)
+
+    /** Count and total bytes of the tools' own stores (saved sites, hosts, lists) that travel with every backup. */
+    fun backupToolStats(): Pair<Int, Long> = c.backupManager.toolDataStats()
+
+    /** Saves the automatic backup options held in [s] and, when it is on, updates the running schedule. */
+    fun saveAutoBackupOptions(s: Settings) = viewModelScope.launch {
+        c.settings.setAutoBackupOptions(
+            s.autoBackupFrequency, s.autoBackupToolData, s.autoBackupFiles, s.autoBackupKeep,
+            s.autoBackupUnmeteredOnly, s.autoBackupChargingOnly,
+        )
+        if (s.autoBackupEnabled) {
+            c.workScheduler.scheduleAutoBackup(
+                true,
+                com.adone.app.core.backup.AutoBackupRules.plan(s.autoBackupFrequency, s.autoBackupUnmeteredOnly, s.autoBackupChargingOnly),
+                replace = true,
+            )
+        }
+    }
+
+    /** Runs the automatic backup right now, with the stored folder, passphrase and options. */
+    fun autoBackupNow() = task { c.backupManager.runAutoBackup().message }
+
     fun backup(uri: Uri, passphrase: String, includeFiles: Boolean) = task {
         val vault = c.vaultSession.bridgeOrNull()
-        val files = c.backupManager.backupTo(uri, passphrase.toCharArray(), vault, includeFiles)
+        val report = c.backupManager.backupWithReport(uri, passphrase.toCharArray(), vault, includeFiles)
+        val files = report.files
         buildString {
             append("Backup saved")
-            append(if (includeFiles) " with $files file${if (files == 1) "" else "s"}." else " (records only, no files).")
+            append(if (includeFiles) " with $files file${if (files == 1) "" else "s"}" else " (records, no files)")
+            append(if (report.toolSkipped > 0) " and tool data (${report.toolSkipped} item${if (report.toolSkipped == 1) "" else "s"} too large or unreadable left out)." else " and tool data.")
             append(if (vault != null) " The vault, authenticator and ID wallet are included." else " The vault was locked, so vault, authenticator and ID wallet entries are not in this backup.")
         }
     }
@@ -128,6 +154,13 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
             )
             if (result.vaultRowsSkipped > 0) {
                 append(" ${result.vaultRowsSkipped} vault items were skipped because the vault is locked: unlock it and restore again to bring them in.")
+            }
+            if (result.toolDataIncluded) {
+                append(" Tool data (saved sites, hosts, lists and tool preferences) was replaced by the backup's copy")
+                if (result.toolItemsSkipped > 0) append("; ${result.toolItemsSkipped} item${if (result.toolItemsSkipped == 1) " was" else "s were"} skipped (unknown to this version, or too large)")
+                append(". Close AD ONE and open it again so every tool shows it.")
+            } else {
+                append(" This backup holds no tool data, so saved sites, hosts and other tool lists were left as they are.")
             }
         }
     }
@@ -168,6 +201,15 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
             for (dir in ERASE_DIRS) runCatching { java.io.File(c.appContext.filesDir, dir).deleteRecursively() }
             // The website monitor keeps its sites in memory and has a background job: forget both.
             runCatching { com.adone.app.feature.webadmin.data.WebStore.forget(); com.adone.app.feature.webadmin.work.WebAdminMonitor.ensureScheduled(c.appContext) }
+            // The newer tools cache their lists in memory too.
+            runCatching { com.adone.app.feature.bills.data.BillsStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.lend.data.LendStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.expiry.data.ExpiryStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.snippets.data.SnippetStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.worklog.data.WorkStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.clients.data.ClientsStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.runbooks.data.RunbooksStore.forget(c.appContext) }
+            com.adone.app.core.widgets.WidgetUpdater.refreshAll(c.appContext)
         }
         c.vaultSession.lock()
         runCatching { c.vaultCrypto.deleteKey() }
@@ -201,8 +243,13 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     fun enableAutoBackup(folder: Uri, passphrase: String) = task {
         persistFolder(folder)
         c.settings.setAutoBackup(true, folder.toString(), c.prefsCrypto.encryptString(passphrase))
-        c.workScheduler.scheduleAutoBackup(true)
-        "Automatic daily backup is on. The vault is not included in automatic backups."
+        val s = c.settings.current()
+        c.workScheduler.scheduleAutoBackup(
+            true,
+            com.adone.app.core.backup.AutoBackupRules.plan(s.autoBackupFrequency, s.autoBackupUnmeteredOnly, s.autoBackupChargingOnly),
+            replace = true,
+        )
+        "Automatic backup is on. The vault is locked when it runs, so vault, authenticator and ID wallet entries are not in automatic backups."
     }
 
     fun disableAutoBackup() = viewModelScope.launch {

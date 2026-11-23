@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown only in the launcher's widget picker: sample habits, no real records. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/widget_bg" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:paddingBottom="4dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+            android:text="@string/widget_habits_title" android:textColor="#FF0A84FF" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_sample_habits_summary" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:text="@string/widget_sample_habit_1" android:textColor="#FF30D158" android:textSize="14sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:text="@string/widget_sample_habit_2" android:textColor="#FF30D158" android:textSize="14sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:text="@string/widget_sample_habit_3" android:textColor="#FFFFFFFF" android:textSize="14sp" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:text="@string/widget_sample_habit_4" android:textColor="#FFFFFFFF" android:textSize="14sp" />
+</LinearLayout>

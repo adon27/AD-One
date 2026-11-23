@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/habits_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/widget_bg" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:paddingBottom="4dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+            android:text="@string/widget_habits_title" android:textColor="#FF0A84FF" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:id="@+id/habits_summary" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:maxLines="1" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+    </LinearLayout>
+    <TextView android:id="@+id/habit_1" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="14sp" android:visibility="gone" />
+    <TextView android:id="@+id/habit_2" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="14sp" android:visibility="gone" />
+    <TextView android:id="@+id/habit_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="14sp" android:visibility="gone" />
+    <TextView android:id="@+id/habit_4" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="14sp" android:visibility="gone" />
+    <TextView android:id="@+id/habit_5" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="14sp" android:visibility="gone" />
+    <TextView android:id="@+id/habit_6" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="26dp"
+        android:gravity="center_vertical" android:paddingHorizontal="6dp" android:maxLines="1" android:ellipsize="end"
+        android:textColor="#FFFFFFFF" android:textSize="14sp" android:visibility="gone" />
+    <TextView android:id="@+id/habits_more" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="6dp" android:paddingTop="2dp" android:maxLines="1"
+        android:textColor="#FF9FB0C3" android:textSize="12sp" android:visibility="gone" />
+    <TextView android:id="@+id/habits_message" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:gravity="center" android:padding="8dp" android:text="@string/widget_msg_open"
+        android:textColor="#FF9FB0C3" android:textSize="13sp" />
+</LinearLayout>

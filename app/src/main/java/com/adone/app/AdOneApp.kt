@@ -62,6 +62,8 @@ class AdOneApp : Application() {
                 backgroundedAt.value = android.os.SystemClock.elapsedRealtime()
                 // The vault never stays open while the app is not visible.
                 containerOrNull?.vaultSession?.lock()
+                // Home-screen widgets show what was just edited.
+                com.adone.app.core.widgets.WidgetUpdater.refreshAll(this@AdOneApp)
             }
         })
 
@@ -70,6 +72,24 @@ class AdOneApp : Application() {
 
         val c = containerOrNull ?: return
         if (safeMode) return // only the safe-mode screen runs; alarms already set keep firing
+
+        // Features with their own storage feed the briefing, search, "expiring soon" and the widgets through the hub.
+        runCatching {
+            com.adone.app.core.hub.Hub.register(
+                com.adone.app.feature.weather.WeatherHub, com.adone.app.feature.news.NewsHub,
+                com.adone.app.feature.bills.BillsHub, com.adone.app.feature.lend.LendHub, com.adone.app.feature.expiry.ExpiryHub,
+                com.adone.app.feature.webadmin.WebAdminHub, com.adone.app.feature.snippets.SnippetsHub,
+                com.adone.app.feature.worklog.WorklogHub, com.adone.app.feature.clients.ClientsHub, com.adone.app.feature.runbooks.RunbooksHub,
+            )
+            // "Save to AD ONE" can file shared text as a snippet without the two features knowing each other.
+            com.adone.app.feature.capture.data.CaptureSinks.saveSnippet = { ctx, title, text ->
+                com.adone.app.feature.snippets.data.SnippetStore.get(ctx).addCaptured(title, text) != null
+            }
+            // The work log suggests client names from Clients & Servers.
+            com.adone.app.feature.worklog.domain.WorklogClientNames.provider =
+                com.adone.app.feature.worklog.domain.ClientNameProvider { ctx -> com.adone.app.feature.clients.data.ClientsStore.get(ctx).clientNames() }
+        }.onFailure { CrashGuard.record(this, it, "start", "Hub sources not registered") }
+        com.adone.app.core.widgets.WidgetUpdater.refreshAll(this)
 
         // Start-up self-check and repair. Each step is isolated; see SelfHeal.
         appScope.launch {

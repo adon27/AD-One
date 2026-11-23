@@ -30,7 +30,7 @@ class DailyBriefingWorker(ctx: Context, params: WorkerParameters) : CoroutineWor
         val text = BriefingComposer.compose(c)
         Notifier.post(
             applicationContext, Notifier.CH_BRIEFING, NOTIFICATION_ID,
-            title = "Today, ${Dates.formatDay(Dates.today())}", text = text, route = "dashboard",
+            title = "Today, ${Dates.formatDay(Dates.today())}", text = text, route = Briefing.ROUTE,
         )
         return Result.success()
     }
@@ -40,25 +40,9 @@ class DailyBriefingWorker(ctx: Context, params: WorkerParameters) : CoroutineWor
 
 object BriefingComposer {
     suspend fun compose(c: com.adone.app.core.di.AppContainer): String {
-        val today = Dates.today()
-        val db = c.db
-        val tasks = db.taskDao().observeOpenDueThrough(today).first()
-        val dayStart = Dates.startOfDayMillis(today)
-        val dayEnd = Dates.startOfDayMillis(today + 1)
-        val recurringToday = db.eventDao().observeRecurringBefore(dayEnd).first()
-            .filter { com.adone.app.core.reminders.Recur.occurrencesBetween(it.startMillis, it.recurrence, dayStart, dayEnd).isNotEmpty() }
-        val events = db.eventDao().observeBetween(dayStart, dayEnd).first() + recurringToday
-        val habits = db.habitDao().getAll().count { !it.archived && (it.daysMask shr Dates.dayBit(today)) and 1 == 1 }
-        val chores = db.choreDao().observeDueThrough(today).first()
-        val cards = db.flashcardDao().observeDueCount(today).first()
-        val lines = buildList {
-            if (events.isNotEmpty()) add("${events.size} event${if (events.size == 1) "" else "s"}: " + events.take(2).joinToString { it.title })
-            if (tasks.isNotEmpty()) add("${tasks.size} task${if (tasks.size == 1) "" else "s"} due: " + tasks.take(2).joinToString { it.title })
-            if (habits > 0) add("$habits habit${if (habits == 1) "" else "s"} scheduled")
-            if (chores.isNotEmpty()) add("${chores.size} home chore${if (chores.size == 1) "" else "s"} due")
-            if (cards > 0) add("$cards flashcard${if (cards == 1) "" else "s"} to review")
-        }
-        return if (lines.isEmpty()) "Nothing is due today." else lines.joinToString("\n")
+        // The same data the "Today" screen shows (core/work/Briefing.kt); a failure never stops the notification.
+        return com.adone.app.core.util.safelyOrNull { Briefing.notificationText(Briefing.load(c, System.currentTimeMillis())) }
+            ?: "Open AD ONE to see your day."
     }
 }
 
@@ -96,24 +80,27 @@ class SyncWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
 
 class AutoBackupWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
-        val c = applicationContext.container
-        val s = c.settings.current()
-        if (!s.autoBackupEnabled || s.backupFolderUri.isEmpty()) return Result.success()
-        val passphrase = c.prefsCrypto.decryptStringOrEmpty(s.backupPassphraseEnc)
-        if (passphrase.length < PassphraseCrypto.MIN_PASSPHRASE_LENGTH) {
-            c.settings.setBackupResult(System.currentTimeMillis(), "Backup passphrase is missing")
-            return Result.success()
+        // Folder, passphrase, options, verification, retention and the recorded result all live in
+        // BackupManager.runAutoBackup, shared with the "Back up now" button. It does not throw for ordinary failures.
+        val outcome = try {
+            applicationContext.container.backupManager.runAutoBackup()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            com.adone.app.core.backup.AutoBackupOutcome(true, false, "Automatic backup failed (${e.javaClass.simpleName})")
         }
-        return try {
-            c.backupManager.autoBackup(Uri.parse(s.backupFolderUri), passphrase.toCharArray())
-            c.settings.setBackupResult(System.currentTimeMillis(), "OK")
-            Result.success()
-        } catch (e: Exception) {
-            val message = e.message ?: "Automatic backup failed"
-            c.settings.setBackupResult(System.currentTimeMillis(), message)
-            Notifier.post(applicationContext, Notifier.CH_STATUS, 1003, "Automatic backup failed", message, route = "settings")
-            Result.success()
+        if (outcome.attempted && !outcome.ok) {
+            Notifier.post(applicationContext, Notifier.CH_STATUS, FAILED_NOTIFICATION_ID, "Automatic backup failed", outcome.message, route = "settings")
+        } else if (outcome.ok) {
+            Notifier.cancel(applicationContext, FAILED_NOTIFICATION_ID)
+            Notifier.cancel(applicationContext, STALE_NOTIFICATION_ID)
         }
+        return Result.success()
+    }
+
+    companion object {
+        const val FAILED_NOTIFICATION_ID = 1003
+        const val STALE_NOTIFICATION_ID = 1004
     }
 }
 
@@ -137,7 +124,22 @@ class WorkScheduler(private val context: Context) {
                 .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build()).build(),
         )
         scheduleSync(s.syncEnabled)
-        scheduleAutoBackup(s.autoBackupEnabled)
+        scheduleAutoBackup(s.autoBackupEnabled, com.adone.app.core.backup.AutoBackupRules.plan(s.autoBackupFrequency, s.autoBackupUnmeteredOnly, s.autoBackupChargingOnly)); warnIfBackupIsStale()
+    }
+
+    /**
+     * Posts the "no automatic backup for a week" warning when it is due (at most once a day). Runs with
+     * [ensureScheduled], that is at every app start and after a reboot; never throws.
+     */
+    suspend fun warnIfBackupIsStale() {
+        try {
+            val text = (context.applicationContext as AdOneApp).container.backupManager.staleWarningDue() ?: return
+            Notifier.post(context, Notifier.CH_STATUS, AutoBackupWorker.STALE_NOTIFICATION_ID, "Automatic backup is not working", text, route = "settings")
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // A warning that cannot be posted must not stop the jobs from being scheduled.
+        }
     }
 
     fun scheduleBriefing(enabled: Boolean, minuteOfDay: Int, replace: Boolean = true) {
@@ -161,12 +163,26 @@ class WorkScheduler(private val context: Context) {
         )
     }
 
-    fun scheduleAutoBackup(enabled: Boolean) {
+    /**
+     * @param plan interval and constraints chosen in Settings; the default is the schedule used before the
+     *   options existed (daily, battery not low). The destination is a folder reached through the system file
+     *   picker, so a network is required only when the user asked for "unmetered only".
+     * @param replace true after the user changed an option: the running schedule is updated in place.
+     */
+    fun scheduleAutoBackup(
+        enabled: Boolean,
+        plan: com.adone.app.core.backup.AutoBackupRules.Plan = com.adone.app.core.backup.AutoBackupRules.Plan(),
+        replace: Boolean = false,
+    ) {
         if (!enabled) { wm.cancelUniqueWork("auto_backup"); return }
+        val constraints = Constraints.Builder().setRequiresBatteryNotLow(plan.batteryNotLow)
+        if (plan.unmeteredOnly) constraints.setRequiredNetworkType(NetworkType.UNMETERED)
+        if (plan.chargingOnly) constraints.setRequiresCharging(true)
         wm.enqueueUniquePeriodicWork(
-            "auto_backup", ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<AutoBackupWorker>(1, TimeUnit.DAYS)
-                .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build()).build(),
+            "auto_backup",
+            if (replace) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<AutoBackupWorker>(plan.intervalDays, TimeUnit.DAYS)
+                .setConstraints(constraints.build()).build(),
         )
     }
 }

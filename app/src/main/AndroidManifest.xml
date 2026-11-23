@@ -202,5 +202,74 @@
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
-        </provider>    </application>
+        </provider>
+        <!-- Live home-screen widgets (core.widgets). -->
+        <receiver android:name=".core.widgets.AgendaWidget" android:exported="true" android:label="@string/widget_agenda_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_agenda_info" />
+        </receiver>
+        <receiver android:name=".core.widgets.MoneyWidget" android:exported="true" android:label="@string/widget_money_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_money_info" />
+        </receiver>
+        <receiver android:name=".core.widgets.HabitsWidget" android:exported="true" android:label="@string/widget_habits_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_habits_info" />
+        </receiver>
+        <receiver android:name=".core.widgets.QuickAddWidget" android:exported="true" android:label="@string/widget_quick_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_add_info" />
+        </receiver>
+        <!-- Widget taps, the redraw after midnight, and start-up / clock changes. Not exported. -->
+        <receiver android:name=".core.widgets.WidgetActionReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".core.widgets.AgendaWidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <!-- "Save to AD ONE" in other apps' share menus: text, links, pictures and PDFs. Copies what is shared; keeps no access to the other app's file. -->
+        <activity android:name=".feature.capture.ShareReceiverActivity" android:exported="true" android:label="@string/capture_share_label"
+            android:theme="@style/Theme.AdOne.Capture" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity>
+        <!-- One-field capture sheet for AD ONE's own tiles and widget. Never shown over the lock screen. -->
+        <activity android:name=".feature.capture.QuickCaptureActivity" android:exported="false" android:excludeFromRecents="true"
+            android:label="@string/capture_quick_label" android:taskAffinity="" android:theme="@style/Theme.AdOne.Capture"
+            android:windowSoftInputMode="adjustResize|stateVisible">
+            <intent-filter>
+                <action android:name="com.adone.app.action.QUICK_CAPTURE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Quick Settings tiles. Only the system can bind to them. -->
+        <service android:name=".feature.capture.TaskTileService" android:exported="true" android:icon="@drawable/ic_task_capture"
+            android:label="@string/capture_tile_task" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service android:name=".feature.capture.ExpenseTileService" android:exported="true" android:icon="@drawable/ic_expense_capture"
+            android:label="@string/capture_tile_expense" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+        <service android:name=".feature.capture.NoteTileService" android:exported="true" android:icon="@drawable/ic_note_capture"
+            android:label="@string/capture_tile_note" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+        </service>
+    </application>
 </manifest>

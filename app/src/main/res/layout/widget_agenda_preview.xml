@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown only in the launcher's widget picker: sample lines, no real records. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/widget_bg" android:padding="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical" android:paddingHorizontal="6dp" android:paddingBottom="6dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/widget_agenda_title" android:textColor="#FF0A84FF" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/widget_sample_date" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:paddingHorizontal="6dp" android:paddingVertical="4dp">
+        <TextView android:layout_width="68dp" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_sample_time_2" android:textColor="#FF9FB0C3" android:textSize="12sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+            android:ellipsize="end" android:text="@string/widget_sample_event_2" android:textColor="#FFFFFFFF" android:textSize="14sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:paddingHorizontal="6dp" android:paddingVertical="4dp">
+        <TextView android:layout_width="68dp" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_sample_time_1" android:textColor="#FF9FB0C3" android:textSize="12sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+            android:ellipsize="end" android:text="@string/widget_sample_event_1" android:textColor="#FFFFFFFF" android:textSize="14sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:paddingHorizontal="6dp" android:paddingVertical="4dp">
+        <TextView android:layout_width="68dp" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_sample_time_4" android:textColor="#FFFF9F0A" android:textSize="12sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+            android:ellipsize="end" android:text="@string/widget_sample_task_2" android:textColor="#FFFFFFFF" android:textSize="14sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:paddingHorizontal="6dp" android:paddingVertical="4dp">
+        <TextView android:layout_width="68dp" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_sample_time_3" android:textColor="#FF9FB0C3" android:textSize="12sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+            android:ellipsize="end" android:text="@string/widget_sample_task_1" android:textColor="#FFFFFFFF" android:textSize="14sp" />
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="6dp" android:paddingTop="8dp" android:paddingBottom="2dp"
+        android:text="@string/widget_sample_tomorrow" android:textColor="#FF0A84FF" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:paddingHorizontal="6dp" android:paddingVertical="4dp">
+        <TextView android:layout_width="68dp" android:layout_height="wrap_content" android:maxLines="1"
+            android:text="@string/widget_sample_time_5" android:textColor="#FF9FB0C3" android:textSize="12sp" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:maxLines="1"
+            android:ellipsize="end" android:text="@string/widget_sample_event_3" android:textColor="#FFFFFFFF" android:textSize="14sp" />
+    </LinearLayout>
+</LinearLayout>

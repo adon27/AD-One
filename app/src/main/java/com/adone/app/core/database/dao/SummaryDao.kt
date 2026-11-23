@@ -46,6 +46,13 @@ interface SummaryDao {
         UNION ALL SELECT 'relationships', id, note, 'Contact log', updatedAt FROM interactions WHERE deleted = 0 AND note != '' AND note LIKE :q ESCAPE '\'
         UNION ALL SELECT 'wellbeing', id, label, 'Focus session', updatedAt FROM focus_sessions WHERE deleted = 0 AND label != '' AND label LIKE :q ESCAPE '\'
         UNION ALL SELECT 'safety', id, name, 'Emergency contact', updatedAt FROM emergency_contacts WHERE deleted = 0 AND (name LIKE :q ESCAPE '\' OR phone LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'receipts', id, merchant, 'Receipt', updatedAt FROM receipts WHERE deleted = 0 AND (merchant LIKE :q ESCAPE '\' OR note LIKE :q ESCAPE '\' OR receiptNumber LIKE :q ESCAPE '\' OR address LIKE :q ESCAPE '\' OR rawText LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'receipts', id, name, 'Receipt item', updatedAt FROM receipt_items WHERE deleted = 0 AND name LIKE :q ESCAPE '\'
+        UNION ALL SELECT 'upi', id, CASE WHEN payeeName = '' THEN payeeVpa ELSE payeeName END, 'UPI payment', updatedAt FROM upi_payments WHERE deleted = 0 AND (payeeName LIKE :q ESCAPE '\' OR payeeVpa LIKE :q ESCAPE '\' OR note LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'places', id, name, 'Saved place', updatedAt FROM saved_places WHERE deleted = 0 AND (name LIKE :q ESCAPE '\' OR address LIKE :q ESCAPE '\' OR note LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'recorder', id, title, 'Recording', updatedAt FROM recordings WHERE deleted = 0 AND (title LIKE :q ESCAPE '\' OR note LIKE :q ESCAPE '\')
+        UNION ALL SELECT CASE kind WHEN 'PDF' THEN 'pdftools' WHEN 'IMAGE' THEN 'imagetools' ELSE 'scanner' END, id, title, 'Document', updatedAt FROM documents WHERE deleted = 0 AND (title LIKE :q ESCAPE '\' OR textContent LIKE :q ESCAPE '\')
+        UNION ALL SELECT 'weather', id, name, 'Weather place', updatedAt FROM weather_locations WHERE deleted = 0 AND (name LIKE :q ESCAPE '\' OR region LIKE :q ESCAPE '\')
         ORDER BY updatedAt DESC LIMIT 200
         """
     )

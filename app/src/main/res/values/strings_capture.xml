@@ -1,0 +1,10 @@
+<resources>
+    <!-- Name shown in other apps' share menus. -->
+    <string name="capture_share_label">Save to AD ONE</string>
+    <!-- Title of the quick capture sheet in the system (it is kept out of recents). -->
+    <string name="capture_quick_label">AD ONE quick capture</string>
+    <!-- Quick Settings tiles. -->
+    <string name="capture_tile_task">New task</string>
+    <string name="capture_tile_expense">New expense</string>
+    <string name="capture_tile_note">New note</string>
+</resources>

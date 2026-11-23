@@ -43,6 +43,12 @@ data class ImportResult(
     val filesRestored: Int = 0,
     /** Whether the backup carried files at all. */
     val filesIncluded: Boolean = false,
+    /** Whether the backup carried tool data (see [ToolData]); false for older backups, whose restore leaves tool data alone. */
+    val toolDataIncluded: Boolean = false,
+    /** Tool store files and preference files put in place by the restore. */
+    val toolItemsRestored: Int = 0,
+    /** Tool data entries not restored: unknown to this version, too large, or their folder could not be replaced. */
+    val toolItemsSkipped: Int = 0,
 )
 
 class SnapshotFormatException(message: String) : Exception(message)

@@ -236,7 +236,7 @@ class ReminderCenter(
 
     private fun routeFor(sourceModule: String): String = when (sourceModule) {
         "calendar", "habits", "relationships", "vehicle", "shopping", "safety", "travel", "health", "knowledge",
-        "wellbeing", "finance", "journal", "wallet" -> sourceModule
+        "wellbeing", "finance", "journal", "wallet", "bills", "lend", "expiry" -> sourceModule
         else -> "assistant"
     }
 }

@@ -33,6 +33,13 @@ import javax.crypto.spec.SecretKeySpec
  * Plaintext inside the frames is a simple entry stream:
  *   entry: kind(1) | area(UTF) | name(UTF) | size(8) | bytes
  *   kind 1 = database snapshot (gzip JSON, area/name empty), 2 = file, 0 = end of archive
+ *   kind 3 = tool data (see [ToolData]): area is "manifest", "dir:<folder>" or "prefs:<file>", name is a
+ *            relative path inside that folder (or empty). These entries follow the snapshot and the files.
+ *
+ * Compatibility: every kind, present and future, uses the same entry header, so a reader can always step over
+ * an entry it does not understand. Archives written before kind 3 existed simply have no such entries and
+ * restore as before. App versions older than kind 3 stop at the first tool-data entry with "unknown entry"
+ * before changing anything (a clean refusal, never a partial restore).
  *
  * Pure JVM, unit tested.
  */
@@ -49,6 +56,7 @@ object BackupArchive {
     const val KIND_END = 0
     const val KIND_SNAPSHOT = 1
     const val KIND_FILE = 2
+    const val KIND_TOOL = 3
 
     /** True when [head] (at least 6 bytes) starts an ADONE3 archive. */
     fun isArchive(head: ByteArray): Boolean = head.size >= 6 && head.copyOfRange(0, 6).contentEquals(MAGIC)
@@ -98,6 +106,9 @@ object BackupArchive {
             }
         }
         override fun close() { if (!closed) { closed = true; flush(true); out.flush(); out.close() } }
+
+        /** Closes the destination WITHOUT the final authenticated frame: what was written can never pass for a complete archive. */
+        fun abort() { closed = true; try { out.close() } catch (e: IOException) { /* already failing */ } }
     }
 
     private class FrameReader(private val input: InputStream, passphrase: CharArray) : InputStream() {
@@ -172,17 +183,37 @@ object BackupArchive {
 
     /** Writes entries into an encrypted archive. Always [close] it: the final authenticated frame is written there. */
     class Writer(out: OutputStream, passphrase: CharArray, iterations: Int = PassphraseCrypto.ITERATIONS) : AutoCloseable {
-        private val data = DataOutputStream(FrameWriter(out, passphrase, iterations))
+        private val frames = FrameWriter(out, passphrase, iterations)
+        private val data = DataOutputStream(frames)
         private var finished = false
+
+        /** Number of entries written so far (the end marker is not counted). */
+        var entries = 0
+            private set
 
         fun snapshot(gzipJson: ByteArray) {
             data.writeByte(KIND_SNAPSHOT); data.writeUTF(""); data.writeUTF(""); data.writeLong(gzipJson.size.toLong()); data.write(gzipJson)
+            entries++
         }
+
+        /** Writes a small entry held in memory (tool data: a JSON store, a preference file, the manifest). */
+        fun entry(kind: Int, area: String, name: String, bytes: ByteArray) {
+            require(kind in 1..255) { "Bad entry kind" }
+            data.writeByte(kind); data.writeUTF(area); data.writeUTF(name); data.writeLong(bytes.size.toLong()); data.write(bytes)
+            entries++
+        }
+
+        /**
+         * Abandons the archive after a failure: the destination is closed without the end marker and without the
+         * final frame, so the partial file is rejected as incomplete by every reader. Call instead of [close].
+         */
+        fun abort() { finished = true; frames.abort() }
 
         /** Streams [file] into the archive under ([area], file name). The size is fixed up front, so the file must not change meanwhile. */
         fun file(area: String, file: File) {
             val size = file.length()
             data.writeByte(KIND_FILE); data.writeUTF(area); data.writeUTF(file.name); data.writeLong(size)
+            entries++
             var written = 0L
             file.inputStream().use { input ->
                 val buf = ByteArray(CHUNK)
@@ -229,8 +260,14 @@ object BackupArchive {
                 ended = true
                 return null
             }
-            if (kind != KIND_SNAPSHOT && kind != KIND_FILE) throw IOException("Backup file is damaged (unknown entry)")
-            val area = data.readUTF(); val name = data.readUTF(); val size = data.readLong()
+            // Kinds this version does not know are still returned: the caller steps over them (see the class comment).
+            val (area, name, size) = try {
+                Triple(data.readUTF(), data.readUTF(), data.readLong())
+            } catch (e: EOFException) {
+                throw IOException("Backup file is incomplete")
+            } catch (e: java.io.UTFDataFormatException) {
+                throw IOException("Backup file is damaged (bad entry)")
+            }
             if (size < 0) throw IOException("Backup file is damaged (bad size)")
             remaining = size
             return Entry(kind, area, name, size, object : FilterInputStream(data) {
@@ -247,6 +284,42 @@ object BackupArchive {
         }
 
         override fun close() = data.close()
+    }
+
+    /** What [verify] found in a complete, authentic archive. */
+    class Verified(val entries: Int, val bytes: Long)
+
+    /**
+     * Reads an archive end to end without keeping or writing anything: every frame is decrypted and
+     * authenticated, the end marker must be in the final frame, there must be exactly one snapshot and it
+     * must be an intact gzip stream. Used to prove a backup that was just written can really be restored.
+     *
+     * @throws IOException damaged, cut off or incomplete
+     * @throws WrongPassphraseException the passphrase does not open it
+     * @throws NotAnAdOneFileException not an archive at all
+     */
+    fun verify(input: InputStream, passphrase: CharArray): Verified {
+        var entries = 0; var snapshots = 0; var bytes = 0L
+        val buf = ByteArray(CHUNK)
+        Reader(input, passphrase).use { reader ->
+            while (true) {
+                val entry = reader.next() ?: break
+                entries++
+                if (entry.kind == KIND_SNAPSHOT) {
+                    snapshots++
+                    // Reading the gzip stream to its end checks its CRC and length trailer.
+                    val gz = java.util.zip.GZIPInputStream(entry.stream)
+                    while (gz.read(buf) >= 0) { /* drain */ }
+                }
+                // Whatever is left of the entry (all of it for files) must be there in full.
+                var read = 0L
+                while (true) { val n = entry.stream.read(buf); if (n < 0) break; read += n }
+                bytes += entry.size
+                if (entry.kind != KIND_SNAPSHOT && read != entry.size) throw IOException("Backup file is incomplete")
+            }
+        }
+        if (snapshots != 1) throw IOException("Backup file is damaged (it holds no records)")
+        return Verified(entries, bytes)
     }
 
     /** File names inside an archive are untrusted: accept only plain names, never paths. */

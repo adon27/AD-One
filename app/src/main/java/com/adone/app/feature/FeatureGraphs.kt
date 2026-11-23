@@ -33,6 +33,14 @@ import com.adone.app.feature.cleaner.cleanerGraph
 import com.adone.app.feature.reading.readingGraph
 import com.adone.app.feature.smscapture.smsCaptureGraph
 import com.adone.app.feature.news.newsGraph
+import com.adone.app.feature.briefing.briefingGraph
+import com.adone.app.feature.bills.billsGraph
+import com.adone.app.feature.lend.lendGraph
+import com.adone.app.feature.expiry.expiryGraph
+import com.adone.app.feature.snippets.snippetsGraph
+import com.adone.app.feature.worklog.worklogGraph
+import com.adone.app.feature.clients.clientsGraph
+import com.adone.app.feature.runbooks.runbooksGraph
 
 /** Registers the navigation graph of every feature module. */
 fun NavGraphBuilder.featureGraphs(nav: NavHostController) {
@@ -67,4 +75,12 @@ fun NavGraphBuilder.featureGraphs(nav: NavHostController) {
     readingGraph(nav)
     smsCaptureGraph(nav)
     newsGraph(nav)
+    briefingGraph(nav)
+    billsGraph(nav)
+    lendGraph(nav)
+    expiryGraph(nav)
+    snippetsGraph(nav)
+    worklogGraph(nav)
+    clientsGraph(nav)
+    runbooksGraph(nav)
 }

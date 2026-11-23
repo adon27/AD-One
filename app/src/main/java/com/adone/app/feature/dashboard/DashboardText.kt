@@ -5,7 +5,7 @@ import com.adone.app.core.live.LiveActivity
 /** Pure text and arithmetic behind the dashboard header and the "Running now" cards (unit tested). */
 object DashboardText {
     /** Tools offered as one-tap shortcuts at the top of the dashboard, in order. */
-    val quickTools = listOf("upi", "receipts", "scanner", "authenticator", "recorder", "weather")
+    val quickTools = listOf("briefing", "upi", "receipts", "scanner", "authenticator", "recorder", "weather")
 
     fun greeting(minuteOfDay: Int): String = when (minuteOfDay) {
         in 300..719 -> "Good morning"

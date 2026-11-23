@@ -2,6 +2,14 @@ package com.adone.app.core.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Today
+import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.HourglassBottom
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material.icons.filled.NetworkCheck
 import androidx.compose.material.icons.filled.CleaningServices
@@ -93,6 +101,14 @@ object Routes {
     const val READING = "reading"
     const val SMS_CAPTURE = "smscapture"
     const val NEWS = "news"
+    const val BRIEFING = "briefing"
+    const val BILLS = "bills"
+    const val LEND = "lend"
+    const val EXPIRY = "expiry"
+    const val SNIPPETS = "snippets"
+    const val WORKLOG = "worklog"
+    const val CLIENTS = "clients"
+    const val RUNBOOKS = "runbooks"
 }
 
 data class ModuleInfo(val route: String, val title: String, val tagline: String, val icon: ImageVector)
@@ -136,6 +152,14 @@ val TOOLS: List<ToolInfo> = listOf(
     ToolInfo(Routes.NET_TOOLS, "Network Diagnostics", "Speed test, ping, DNS, Wi-Fi and more", Icons.Filled.NetworkCheck, "IT & Network"),
     ToolInfo(Routes.IT_TOOLS, "IT Toolbox", "Hashes, JSON, JWT, regex, logs, SSH and more", Icons.Filled.Terminal, "IT & Network"),
     ToolInfo(Routes.WEBADMIN, "Websites & Security", "Uptime, SSL, DNS, mail and security checks for your sites", Icons.Filled.Language, "IT & Network"),
+    ToolInfo(Routes.BRIEFING, "Today", "Your day at a glance: what is due, late and expiring", Icons.Filled.Today, "Everyday"),
+    ToolInfo(Routes.EXPIRY, "Expiring soon", "Insurance, licence, passport, PUC and every renewal date", Icons.Filled.HourglassBottom, "Everyday"),
+    ToolInfo(Routes.SNIPPETS, "Snippets", "Text you paste often, one tap to copy", Icons.Filled.ContentPaste, "Everyday"),
+    ToolInfo(Routes.BILLS, "Bills & Subscriptions", "What is due, what it costs each month", Icons.Filled.Autorenew, "Money"),
+    ToolInfo(Routes.LEND, "Split & Lend", "Who owes whom, split a bill, send a reminder", Icons.Filled.Groups, "Money"),
+    ToolInfo(Routes.WORKLOG, "Work Log", "Track time per client and export a summary", Icons.Filled.Timer, "Work"),
+    ToolInfo(Routes.CLIENTS, "Clients & Servers", "Hosts, sites, renewals and notes per client", Icons.Filled.Dns, "Work"),
+    ToolInfo(Routes.RUNBOOKS, "Runbooks", "Reusable step-by-step checklists", Icons.Filled.Checklist, "Work"),
 )
 /** Creates a ViewModel whose dependencies come from the [AppContainer]. */
 @Composable

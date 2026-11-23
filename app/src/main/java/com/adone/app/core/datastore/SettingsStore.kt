@@ -55,6 +55,22 @@ data class Settings(
     val backupPassphraseEnc: String = "",
     val lastBackupAt: Long = 0,
     val lastBackupStatus: String = "",
+    // Automatic backup options. The defaults are what the app did before they existed (daily, 7 copies, no files,
+    // no network or charging requirement), except that the small tool data now travels too.
+    /** "daily" or "weekly" (see core.backup.AutoBackupRules). */
+    val autoBackupFrequency: String = "daily",
+    val autoBackupToolData: Boolean = true,
+    val autoBackupFiles: Boolean = false,
+    /** Copies to keep: 3, 7, 14 or 30. */
+    val autoBackupKeep: Int = 7,
+    val autoBackupUnmeteredOnly: Boolean = false,
+    val autoBackupChargingOnly: Boolean = false,
+    /** When an automatic backup last succeeded (written and verified); 0 = never recorded. */
+    val lastAutoBackupOkAt: Long = 0,
+    /** When automatic backup was switched on; the "no backup for a week" clock starts here. */
+    val autoBackupEnabledAt: Long = 0,
+    /** When the "no backup for a week" warning was last shown. */
+    val backupStaleWarnedAt: Long = 0,
     /** "system", "dark" or "light". Dark is the default look. */
     val themeMode: String = "dark",
     /** Key of the accent colour (see core.ui.Accent). */
@@ -88,6 +104,15 @@ class SettingsStore(private val context: Context) {
         val backupPassphraseEnc = stringPreferencesKey("backup_passphrase_enc")
         val lastBackupAt = longPreferencesKey("last_backup_at")
         val lastBackupStatus = stringPreferencesKey("last_backup_status")
+        val autoBackupFrequency = stringPreferencesKey("auto_backup_frequency")
+        val autoBackupToolData = booleanPreferencesKey("auto_backup_tool_data")
+        val autoBackupFiles = booleanPreferencesKey("auto_backup_files")
+        val autoBackupKeep = intPreferencesKey("auto_backup_keep")
+        val autoBackupUnmetered = booleanPreferencesKey("auto_backup_unmetered")
+        val autoBackupCharging = booleanPreferencesKey("auto_backup_charging")
+        val lastAutoBackupOkAt = longPreferencesKey("last_auto_backup_ok_at")
+        val autoBackupEnabledAt = longPreferencesKey("auto_backup_enabled_at")
+        val backupStaleWarnedAt = longPreferencesKey("backup_stale_warned_at")
         val themeMode = stringPreferencesKey("theme_mode")
         val accent = stringPreferencesKey("accent")
     }
@@ -123,6 +148,15 @@ class SettingsStore(private val context: Context) {
             backupPassphraseEnc = p[K.backupPassphraseEnc] ?: "",
             lastBackupAt = p[K.lastBackupAt] ?: 0,
             lastBackupStatus = p[K.lastBackupStatus] ?: "",
+            autoBackupFrequency = if (p[K.autoBackupFrequency] == "weekly") "weekly" else d.autoBackupFrequency,
+            autoBackupToolData = p[K.autoBackupToolData] ?: d.autoBackupToolData,
+            autoBackupFiles = p[K.autoBackupFiles] ?: d.autoBackupFiles,
+            autoBackupKeep = (p[K.autoBackupKeep] ?: d.autoBackupKeep).let { if (it in AUTO_BACKUP_KEEP) it else d.autoBackupKeep },
+            autoBackupUnmeteredOnly = p[K.autoBackupUnmetered] ?: d.autoBackupUnmeteredOnly,
+            autoBackupChargingOnly = p[K.autoBackupCharging] ?: d.autoBackupChargingOnly,
+            lastAutoBackupOkAt = p[K.lastAutoBackupOkAt] ?: 0,
+            autoBackupEnabledAt = p[K.autoBackupEnabledAt] ?: 0,
+            backupStaleWarnedAt = p[K.backupStaleWarnedAt] ?: 0,
             themeMode = p[K.themeMode] ?: d.themeMode,
             accent = p[K.accent] ?: d.accent,
         )
@@ -163,9 +197,45 @@ class SettingsStore(private val context: Context) {
     }
 
     suspend fun setAutoBackup(enabled: Boolean, folderUri: String, passphraseEnc: String) = context.dataStore.edit {
+        val wasEnabled = it[K.autoBackup] == true
         it[K.autoBackup] = enabled; it[K.backupFolderUri] = folderUri; it[K.backupPassphraseEnc] = passphraseEnc
+        if (!enabled) {
+            // Switched off (or erased): the "no backup for a week" clock and its history go too.
+            it.remove(K.autoBackupEnabledAt); it.remove(K.lastAutoBackupOkAt); it.remove(K.backupStaleWarnedAt)
+        } else if (!wasEnabled || (it[K.autoBackupEnabledAt] ?: 0L) == 0L) {
+            it[K.autoBackupEnabledAt] = System.currentTimeMillis(); it.remove(K.backupStaleWarnedAt)
+        }
     }
     suspend fun setBackupResult(at: Long, status: String) = context.dataStore.edit {
         it[K.lastBackupAt] = at; it[K.lastBackupStatus] = status
+    }
+
+    /** The options of the automatic backup. Values outside the offered choices fall back to the defaults. */
+    suspend fun setAutoBackupOptions(
+        frequency: String, includeToolData: Boolean, includeFiles: Boolean, keep: Int,
+        unmeteredOnly: Boolean, chargingOnly: Boolean,
+    ) = context.dataStore.edit {
+        it[K.autoBackupFrequency] = if (frequency == "weekly") "weekly" else "daily"
+        it[K.autoBackupToolData] = includeToolData
+        it[K.autoBackupFiles] = includeFiles
+        it[K.autoBackupKeep] = if (keep in AUTO_BACKUP_KEEP) keep else 7
+        it[K.autoBackupUnmetered] = unmeteredOnly
+        it[K.autoBackupCharging] = chargingOnly
+    }
+
+    /** An automatic backup was written and verified at [at]. */
+    suspend fun setAutoBackupSucceeded(at: Long) = context.dataStore.edit {
+        it[K.lastBackupAt] = at; it[K.lastBackupStatus] = "OK"; it[K.lastAutoBackupOkAt] = at; it.remove(K.backupStaleWarnedAt)
+    }
+
+    /** Starts the "no backup for a week" clock for an installation that had automatic backup on before the clock existed. */
+    suspend fun startAutoBackupClock(at: Long) = context.dataStore.edit {
+        if (it[K.autoBackup] == true && (it[K.autoBackupEnabledAt] ?: 0L) == 0L) it[K.autoBackupEnabledAt] = at
+    }
+
+    suspend fun setBackupStaleWarned(at: Long) = context.dataStore.edit { it[K.backupStaleWarnedAt] = at }
+
+    private companion object {
+        val AUTO_BACKUP_KEEP = setOf(3, 7, 14, 30)
     }
 }

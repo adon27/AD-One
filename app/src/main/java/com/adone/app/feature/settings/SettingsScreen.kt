@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation.NavHostController
 import com.adone.app.BuildConfig
+import com.adone.app.core.backup.AutoBackupRules
 import com.adone.app.core.backup.BackupManager
 import com.adone.app.core.datastore.Settings
 import com.adone.app.core.reminders.Notifier
@@ -72,12 +73,16 @@ fun SettingsScreen(nav: NavHostController) {
 
     // Permission state is re-read every time the user comes back from system settings.
     var fileStats by remember { mutableStateOf(vm.backupFileStats()) }
+    var autoFileStats by remember { mutableStateOf(vm.autoBackupFileStats()) }
+    var toolStats by remember { mutableStateOf(vm.backupToolStats()) }
     var canNotify by remember { mutableStateOf(Notifier.canPost(context)) }
     var exactAlarms by remember { mutableStateOf(container.reminderCenter.canScheduleExact()) }
     LifecycleResumeEffect(Unit) {
         canNotify = Notifier.canPost(context)
         exactAlarms = container.reminderCenter.canScheduleExact()
         fileStats = vm.backupFileStats()
+        autoFileStats = vm.autoBackupFileStats()
+        toolStats = vm.backupToolStats()
         onPauseOrDispose { }
     }
 
@@ -212,6 +217,13 @@ fun SettingsScreen(nav: NavHostController) {
                         else "${fileStats.first} file${if (fileStats.first == 1) "" else "s"}, about ${"%.1f".format(fileStats.second / 1048576.0)} MB. Scans, PDFs, receipt photos, recordings and ID wallet pictures.",
                         modifier = Modifier.testTag("switch_backup_files"),
                     )
+                    Text(
+                        "Tool data is always included: saved sites, hosts, bills, snippets and the other lists that tools keep themselves, plus tool preferences" +
+                            (if (toolStats.first > 0) " (${toolStats.first} file${if (toolStats.first == 1) "" else "s"}, about ${"%.1f".format(toolStats.second / 1048576.0)} MB)" else "") +
+                            ". On restore each tool's data is replaced as a whole by the copy in the backup, never merged; backups made before this version hold no tool data and leave it alone. Restart AD ONE after a restore.",
+                        color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.testTag("text_backup_tool_data"),
+                    )
                     Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { requireAuth("Back up data") { askPassphraseFor = Pending.BACKUP } }, enabled = !busy, modifier = Modifier.testTag("btn_backup")) { Text("Back up now") }
                         OutlinedButton(onClick = { requireAuth("Restore data") { openBackup.launch(arrayOf("*/*")) } }, enabled = !busy, modifier = Modifier.testTag("btn_restore")) { Text("Restore") }
@@ -221,16 +233,82 @@ fun SettingsScreen(nav: NavHostController) {
                         modifier = Modifier.padding(top = 4.dp).testTag("btn_export"),
                     ) { Text("Export data as CSV (not encrypted)") }
                     SwitchRow(
-                        "Automatic daily backup", s.autoBackupEnabled,
+                        "Automatic backup", s.autoBackupEnabled,
                         onChange = { on -> if (on) askPassphraseFor = Pending.AUTO_BACKUP else vm.disableAutoBackup() },
-                        description = "Keeps the 7 most recent backups in a folder you choose. Records only: files and the vault are not included.",
+                        description = "Saves an encrypted backup into a folder you choose, checks that it can be read back, and only then removes older copies. " +
+                            "The vault is locked when it runs, so vault, authenticator and ID wallet entries are never in automatic backups: use Back up now above with the vault unlocked for those.",
+                        modifier = Modifier.testTag("switch_auto_backup"),
                     )
+                    if (s.autoBackupEnabled) {
+                        DropdownInput(
+                            "How often", AutoBackupRules.FREQUENCIES, s.autoBackupFrequency,
+                            { vm.saveAutoBackupOptions(s.copy(autoBackupFrequency = it)) },
+                            optionLabel = { if (it == AutoBackupRules.WEEKLY) "Every week" else "Every day" },
+                        )
+                        DropdownInput(
+                            "Copies to keep", AutoBackupRules.KEEP_OPTIONS, s.autoBackupKeep,
+                            { vm.saveAutoBackupOptions(s.copy(autoBackupKeep = it)) },
+                            optionLabel = { "$it most recent" },
+                        )
+                        SwitchRow(
+                            "Include tool data", s.autoBackupToolData,
+                            { vm.saveAutoBackupOptions(s.copy(autoBackupToolData = it)) },
+                            description = "Saved sites, hosts, bills, snippets and other tool lists, plus tool preferences. Small" +
+                                (if (toolStats.first > 0) ": about ${"%.1f".format(toolStats.second / 1048576.0)} MB." else "."),
+                            modifier = Modifier.testTag("switch_auto_backup_tool_data"),
+                        )
+                        SwitchRow(
+                            "Include files in automatic backups", s.autoBackupFiles,
+                            { vm.saveAutoBackupOptions(s.copy(autoBackupFiles = it)) },
+                            description = (if (autoFileStats.first == 0) "No files stored yet. "
+                            else "${autoFileStats.first} file${if (autoFileStats.first == 1) "" else "s"}, about ${"%.1f".format(autoFileStats.second / 1048576.0)} MB in every copy. ") +
+                                "Scans, PDFs, receipt photos and recordings; ID wallet pictures are never included.",
+                            modifier = Modifier.testTag("switch_auto_backup_files"),
+                        )
+                        if (s.autoBackupFiles && autoFileStats.second > 0) {
+                            Text(
+                                "Warning: with ${s.autoBackupKeep} copies kept, the folder can grow to about ${"%.0f".format(autoFileStats.second * s.autoBackupKeep / 1048576.0)} MB, and each backup takes longer.",
+                                color = AdColors.Warn, style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.testTag("text_auto_backup_files_warning"),
+                            )
+                        }
+                        SwitchRow(
+                            "Only on Wi-Fi", s.autoBackupUnmeteredOnly,
+                            { vm.saveAutoBackupOptions(s.copy(autoBackupUnmeteredOnly = it)) },
+                            description = "Wait for an unmetered connection. Useful when the folder belongs to a cloud storage app; a folder on the phone needs no network.",
+                            modifier = Modifier.testTag("switch_auto_backup_wifi"),
+                        )
+                        SwitchRow(
+                            "Only while charging", s.autoBackupChargingOnly,
+                            { vm.saveAutoBackupOptions(s.copy(autoBackupChargingOnly = it)) },
+                            modifier = Modifier.testTag("switch_auto_backup_charging"),
+                        )
+                        OutlinedButton(onClick = vm::autoBackupNow, enabled = !busy, modifier = Modifier.padding(top = 4.dp).testTag("btn_auto_backup_now")) {
+                            Text("Run automatic backup now")
+                        }
+                    }
                     if (s.lastBackupAt > 0) {
                         Text(
                             "Last backup: ${Dates.formatDateTime(s.lastBackupAt)} · ${s.lastBackupStatus}",
                             color = if (s.lastBackupStatus == "OK") AdColors.TextDim else AdColors.Warn,
                             style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.testTag("text_last_backup"),
                         )
+                    }
+                    if (s.autoBackupEnabled) {
+                        Text(
+                            if (s.lastAutoBackupOkAt > 0) "Last automatic backup that succeeded: ${Dates.formatDateTime(s.lastAutoBackupOkAt)}"
+                            else "No automatic backup has succeeded yet.",
+                            color = AdColors.TextDim, style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.testTag("text_last_auto_backup"),
+                        )
+                        if (AutoBackupRules.isStale(true, s.autoBackupFrequency, s.lastAutoBackupOkAt, s.autoBackupEnabledAt, System.currentTimeMillis())) {
+                            Text(
+                                "No automatic backup has succeeded for more than a week. Check the folder and use Run automatic backup now.",
+                                color = AdColors.Warn, style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.testTag("text_auto_backup_stale"),
+                            )
+                        }
                     }
                 }
             }

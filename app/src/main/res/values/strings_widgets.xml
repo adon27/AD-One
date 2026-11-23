@@ -1,0 +1,66 @@
+<resources>
+    <!-- Names and descriptions shown in the launcher's widget picker -->
+    <string name="widget_agenda_label">AD ONE today</string>
+    <string name="widget_agenda_description">Today\'s events and the tasks that are due, then tomorrow.</string>
+    <string name="widget_money_label">AD ONE money</string>
+    <string name="widget_money_description">What you spent this month and today, and the next bill.</string>
+    <string name="widget_habits_label">AD ONE habits</string>
+    <string name="widget_habits_description">Today\'s habits. Tap one to mark it done.</string>
+    <string name="widget_quick_label">AD ONE quick add</string>
+    <string name="widget_quick_description">Add a task, an expense, a note or a voice note in one tap.</string>
+
+    <!-- Shown instead of records -->
+    <string name="widget_msg_open">Open AD ONE</string>
+    <string name="widget_msg_locked">Open AD ONE to see this. It is hidden here because the app lock is on.</string>
+    <string name="widget_msg_safe_mode">AD ONE is in safe mode. Open AD ONE.</string>
+    <string name="widget_msg_unavailable">Open AD ONE</string>
+
+    <!-- Agenda -->
+    <string name="widget_agenda_title">Today</string>
+    <string name="widget_agenda_empty">Nothing due today</string>
+
+    <!-- Money -->
+    <string name="widget_money_title">Money</string>
+    <string name="widget_money_month">Spent in %1$s</string>
+    <string name="widget_money_month_plain">Spent this month</string>
+    <string name="widget_money_today">Spent today</string>
+    <string name="widget_money_no_bill">No bills due</string>
+
+    <!-- Habits -->
+    <string name="widget_habits_title">Habits</string>
+    <string name="widget_habits_empty">No habits today</string>
+    <string name="widget_habit_done_desc">%1$s, done. Tap to undo.</string>
+    <string name="widget_habit_open_desc">%1$s, not done. Tap to mark it.</string>
+
+    <!-- Quick add -->
+    <string name="widget_quick_task">Task</string>
+    <string name="widget_quick_expense">Expense</string>
+    <string name="widget_quick_note">Note</string>
+    <string name="widget_quick_voice">Voice</string>
+    <string name="widget_quick_task_desc">Add a task</string>
+    <string name="widget_quick_expense_desc">Add an expense</string>
+    <string name="widget_quick_note_desc">Add a note</string>
+    <string name="widget_quick_voice_desc">Record a voice note</string>
+
+    <!-- Sample text for the widget picker previews only -->
+    <string name="widget_sample_date" translatable="false">Mon, 23 Nov</string>
+    <string name="widget_sample_time_1" translatable="false">9:30 AM</string>
+    <string name="widget_sample_event_1" translatable="false">Team call</string>
+    <string name="widget_sample_time_2" translatable="false">All day</string>
+    <string name="widget_sample_event_2" translatable="false">Asha\'s birthday</string>
+    <string name="widget_sample_time_3" translatable="false">To do</string>
+    <string name="widget_sample_task_1" translatable="false">Pay electricity bill</string>
+    <string name="widget_sample_time_4" translatable="false">Overdue</string>
+    <string name="widget_sample_task_2" translatable="false">Renew insurance</string>
+    <string name="widget_sample_tomorrow" translatable="false">Tomorrow</string>
+    <string name="widget_sample_time_5" translatable="false">6:00 PM</string>
+    <string name="widget_sample_event_3" translatable="false">Dinner with family</string>
+    <string name="widget_sample_month_amount" translatable="false">₹18,450.00</string>
+    <string name="widget_sample_today_amount" translatable="false">₹320.00</string>
+    <string name="widget_sample_bill" translatable="false">Next bill: Electricity · ₹1,200.00 · Tomorrow</string>
+    <string name="widget_sample_habits_summary" translatable="false">2 of 4 done</string>
+    <string name="widget_sample_habit_1" translatable="false">✓  Morning walk</string>
+    <string name="widget_sample_habit_2" translatable="false">✓  Read 20 pages</string>
+    <string name="widget_sample_habit_3" translatable="false">○  Drink water  (2/8)</string>
+    <string name="widget_sample_habit_4" translatable="false">○  Stretch</string>
+</resources>
