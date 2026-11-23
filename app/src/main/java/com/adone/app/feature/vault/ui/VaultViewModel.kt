@@ -125,7 +125,8 @@ class VaultViewModel(private val repo: VaultRepository) : ViewModel() {
     @OptIn(ExperimentalCoroutinesApi::class)
     val state: StateFlow<VaultUiState> =
         combine(deviceSecure, repo.unlocked, keyInvalidated, repo.observeItems()) { secure, unlocked, invalidated, items ->
-            Inputs(secure, unlocked, invalidated, items)
+            // Passkeys have their own content format and their own card: this list, the form, health and export never see them.
+            Inputs(secure, unlocked, invalidated, items.filter { it.category != VaultKinds.PASSKEY })
         }.transformLatest { input ->
             if (!input.secure || input.invalidated || !input.unlocked) {
                 cache.clear()

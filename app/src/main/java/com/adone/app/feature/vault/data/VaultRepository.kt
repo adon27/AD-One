@@ -43,6 +43,8 @@ class VaultRepository(
                 }
                 c.db.invalidationTracker.refreshVersionsAsync()
                 c.fileStore.dir(com.adone.app.core.files.FileStore.Area.WALLET).listFiles()?.forEach { it.delete() }
+                // The passkey rows went with the vault rows; their locked-state index must not outlive them.
+                com.adone.app.feature.vault.passkey.PasskeyIndex.clear(c.appContext)
             }
         },
     )
@@ -65,6 +67,20 @@ class VaultRepository(
     /** Returns null when the decrypted text is not a valid payload. */
     suspend fun decrypt(item: VaultItem): VaultPayload? = withContext(Dispatchers.Default) {
         VaultPayloadCodec.decodeOrNull(session.decrypt(item.cipher))
+    }
+
+    /** Rows of one category, newest first. */
+    suspend fun itemsOf(category: String): List<VaultItem> = dao.getAll().filter { it.category == category }
+
+    /** The decrypted text of a row whose content is not a [VaultPayload] (passkeys). Throws like [decrypt]. */
+    suspend fun decryptRaw(item: VaultItem): String = withContext(Dispatchers.Default) { session.decrypt(item.cipher) }
+
+    /** Encrypts [plain] as a new row of [category] and returns its id. */
+    suspend fun addRaw(category: String, plain: String): String {
+        val cipher = withContext(Dispatchers.Default) { session.encrypt(plain) }
+        val item = VaultItem(category = category, cipher = cipher)
+        dao.save(item)
+        return item.id
     }
 
     /** Encrypts [payload] and creates the item, or replaces the content of item [id] when it exists. */

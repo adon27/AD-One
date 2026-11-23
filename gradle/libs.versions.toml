@@ -47,6 +47,7 @@ zxing-core = { module = "com.google.zxing:core", version = "3.5.4" }
 pdfbox-android = { module = "com.tom-roush:pdfbox-android", version = "2.0.27.0" }
 exifinterface = { module = "androidx.exifinterface:exifinterface", version = "1.4.2" }
 biometric = { module = "androidx.biometric:biometric", version.ref = "biometric" }
+credentials = { module = "androidx.credentials:credentials", version = "1.6.0" }
 coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 junit = { module = "junit:junit", version.ref = "junit" }

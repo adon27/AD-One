@@ -1,0 +1,5 @@
+<resources>
+    <!-- Name of the passkey provider in Android's "Passwords, passkeys and accounts" list. -->
+    <string name="passkey_service_label">AD ONE vault</string>
+    <string name="passkey_service_subtitle">Passkeys kept in your vault on this phone</string>
+</resources>

@@ -99,6 +99,7 @@ import com.adone.app.core.ui.selectedChipColors
 import com.adone.app.core.ui.tagsAsIds
 import com.adone.app.core.util.Dates
 import com.adone.app.feature.vault.autofill.VaultAutofillCard
+import com.adone.app.feature.vault.passkey.VaultPasskeysCard
 import com.adone.app.feature.vault.data.VaultRepository
 import com.adone.app.feature.vault.domain.CustomField
 import com.adone.app.feature.vault.domain.PasswordGenerator
@@ -442,6 +443,7 @@ private fun VaultList(
         }
         // Autofill into other apps: status and the switch for it (the service itself lives in feature/vault/autofill).
         item(key = "autofill") { VaultAutofillCard(Modifier.padding(bottom = 8.dp)) }
+        item(key = "passkeys") { VaultPasskeysCard(Modifier.padding(bottom = 8.dp)) }
         if (state.entries.isEmpty()) {
             item(key = "empty") {
                 EmptyState(

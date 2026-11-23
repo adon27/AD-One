@@ -105,6 +105,7 @@ dependencies {
     implementation(libs.work.runtime)
     implementation(libs.datastore.preferences)
     implementation(libs.biometric)
+    implementation(libs.credentials)
     implementation(libs.documentfile)
     implementation(libs.fragment)
     implementation(libs.coroutines.android)

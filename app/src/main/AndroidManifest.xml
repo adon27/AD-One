@@ -122,6 +122,30 @@
             android:theme="@style/Theme.AdOne.Autofill"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Passkeys: lets other apps and browsers create and use passkeys kept in the vault. Only the system can bind to it. -->
+        <service
+            android:name=".feature.vault.passkey.AdOnePasskeyService"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/passkey_service_label"
+            android:permission="android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.credentials.CredentialProviderService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.credentials.provider"
+                android:resource="@xml/passkey_provider" />
+        </service>
+
+        <!-- Opened only through AD ONE's own PendingIntents: unlock the vault, then create or use a passkey. -->
+        <activity
+            android:name=".feature.vault.passkey.PasskeyActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.AdOne.Autofill" />
+
         <!-- Home-screen widget with direct buttons to tools and modules. Shows no personal data. -->
         <receiver
             android:name=".core.shortcuts.ShortcutsWidget"

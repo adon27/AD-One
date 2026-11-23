@@ -41,7 +41,7 @@ object SettingsRules {
 }
 
 /** Preference files and private folders, owned by individual features, that "Erase all data" must also remove. */
-private val ERASE_PREFS = listOf("vault_autofill_links", "news_prefs", "smscapture_prefs", "reading_prefs")
+private val ERASE_PREFS = listOf("vault_autofill_links", "vault_passkey_index", "news_prefs", "smscapture_prefs", "reading_prefs")
 private val ERASE_DIRS = listOf("news_cache", "nettools", "ittools", "webadmin")
 
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {

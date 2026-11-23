@@ -10,6 +10,12 @@ object VaultKinds {
     const val CARD = "CARD"
     const val IDENTITY = "IDENTITY"
     const val NOTE = "NOTE"
+
+    /**
+     * A passkey (see the passkey package). Deliberately not in [all]: it has its own content format and screens, is
+     * never created or edited through the item form, and is left out of the item list, password health and exports.
+     */
+    const val PASSKEY = "PASSKEY"
     val all = listOf(LOGIN, CARD, IDENTITY, NOTE)
 
     fun label(category: String): String = when (category) {
@@ -17,6 +23,7 @@ object VaultKinds {
         CARD -> "Card"
         IDENTITY -> "Identity"
         NOTE -> "Secure note"
+        PASSKEY -> "Passkey"
         else -> "Item"
     }
 }
