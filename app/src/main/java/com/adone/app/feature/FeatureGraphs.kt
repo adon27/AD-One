@@ -41,6 +41,8 @@ import com.adone.app.feature.snippets.snippetsGraph
 import com.adone.app.feature.worklog.worklogGraph
 import com.adone.app.feature.clients.clientsGraph
 import com.adone.app.feature.runbooks.runbooksGraph
+import com.adone.app.feature.faith.faithGraph
+import com.adone.app.feature.aichat.aiChatGraph
 
 /** Registers the navigation graph of every feature module. */
 fun NavGraphBuilder.featureGraphs(nav: NavHostController) {
@@ -83,4 +85,6 @@ fun NavGraphBuilder.featureGraphs(nav: NavHostController) {
     worklogGraph(nav)
     clientsGraph(nav)
     runbooksGraph(nav)
+    faithGraph(nav)
+    aiChatGraph(nav)
 }

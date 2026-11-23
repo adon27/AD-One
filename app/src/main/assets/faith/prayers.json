@@ -1,0 +1,1143 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "basic",
+   "name": {
+    "en": "Basic prayers",
+    "ml": "അടിസ്ഥാന പ്രാർത്ഥനകൾ"
+   }
+  },
+  {
+   "id": "daily",
+   "name": {
+    "en": "Daily prayers",
+    "ml": "അനുദിന പ്രാർത്ഥനകൾ"
+   }
+  },
+  {
+   "id": "marian",
+   "name": {
+    "en": "Marian prayers",
+    "ml": "മരിയൻ പ്രാർത്ഥനകൾ"
+   }
+  },
+  {
+   "id": "rosary",
+   "name": {
+    "en": "Rosary",
+    "ml": "ജപമാല"
+   }
+  },
+  {
+   "id": "devotions",
+   "name": {
+    "en": "Devotions",
+    "ml": "ഭക്താഭ്യാസങ്ങൾ"
+   }
+  },
+  {
+   "id": "canticles",
+   "name": {
+    "en": "Hymns and canticles",
+    "ml": "സ്തുതിഗീതങ്ങൾ"
+   }
+  },
+  {
+   "id": "mass_sacraments",
+   "name": {
+    "en": "Mass and sacraments",
+    "ml": "കുർബാനയും കൂദാശകളും"
+   }
+  },
+  {
+   "id": "stations",
+   "name": {
+    "en": "Stations of the Cross",
+    "ml": "കുരിശിന്റെ വഴി"
+   }
+  },
+  {
+   "id": "litanies",
+   "name": {
+    "en": "Litanies",
+    "ml": "ലുത്തിനിയകൾ"
+   }
+  },
+  {
+   "id": "saints",
+   "name": {
+    "en": "Saints",
+    "ml": "വിശുദ്ധർ"
+   }
+  },
+  {
+   "id": "family_needs",
+   "name": {
+    "en": "For family and needs",
+    "ml": "കുടുംബത്തിനും ആവശ്യങ്ങൾക്കും"
+   }
+  },
+  {
+   "id": "syro_malabar",
+   "name": {
+    "en": "Syro-Malabar tradition",
+    "ml": "സീറോ മലബാർ പാരമ്പര്യം"
+   }
+  }
+ ],
+ "prayers": [
+  {
+   "id": "sign_of_cross",
+   "group": "basic",
+   "title": {
+    "en": "Sign of the Cross",
+    "ml": "കുരിശടയാളം"
+   },
+   "text": {
+    "en": "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
+    "ml": "പിതാവിന്റെയും പുത്രന്റെയും പരിശുദ്ധാത്മാവിന്റെയും നാമത്തിൽ. ആമ്മേൻ."
+   }
+  },
+  {
+   "id": "our_father",
+   "group": "basic",
+   "title": {
+    "en": "Our Father",
+    "ml": "സ്വർഗ്ഗസ്ഥനായ പിതാവേ"
+   },
+   "text": {
+    "en": "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven.\nGive us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.",
+    "ml": "സ്വർഗ്ഗസ്ഥനായ ഞങ്ങളുടെ പിതാവേ, അങ്ങയുടെ നാമം പൂജിതമാകണമേ; അങ്ങയുടെ രാജ്യം വരണമേ; അങ്ങയുടെ തിരുമനസ്സ് സ്വർഗ്ഗത്തിലെപ്പോലെ ഭൂമിയിലുമാകണമേ.\nഅന്നന്നുവേണ്ട ആഹാരം ഇന്നു ഞങ്ങൾക്കു തരണമേ; ഞങ്ങളോടു തെറ്റു ചെയ്യുന്നവരോടു ഞങ്ങൾ ക്ഷമിക്കുന്നതുപോലെ ഞങ്ങളുടെ തെറ്റുകൾ ഞങ്ങളോടും ക്ഷമിക്കണമേ; ഞങ്ങളെ പ്രലോഭനത്തിൽ ഉൾപ്പെടുത്തരുതേ; തിന്മയിൽനിന്നു ഞങ്ങളെ രക്ഷിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Traditional English wording. In the Syro-Malabar Qurbana and the Prayer of the Hours this prayer is said with additional acclamations and a closing doxology; use the official liturgical books for those.",
+    "ml": "വിശുദ്ധ കുർബാനയിലും യാമപ്രാർത്ഥനകളിലും ഈ പ്രാർത്ഥന കൂടുതൽ സ്തുതിവചനങ്ങളോടെയാണ് ചൊല്ലുന്നത്; അതിന് സഭയുടെ ഔദ്യോഗിക ഗ്രന്ഥങ്ങൾ ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "hail_mary",
+   "group": "basic",
+   "title": {
+    "en": "Hail Mary",
+    "ml": "നന്മ നിറഞ്ഞ മറിയമേ"
+   },
+   "text": {
+    "en": "Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.\nHoly Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+    "ml": "നന്മ നിറഞ്ഞ മറിയമേ, സ്വസ്തി! കർത്താവ് അങ്ങയോടുകൂടെ; സ്ത്രീകളിൽ അങ്ങ് അനുഗ്രഹിക്കപ്പെട്ടവളാകുന്നു; അങ്ങയുടെ ഉദരത്തിൻ ഫലമായ ഈശോ അനുഗ്രഹിക്കപ്പെട്ടവനാകുന്നു.\nപരിശുദ്ധ മറിയമേ, തമ്പുരാന്റെ അമ്മേ, പാപികളായ ഞങ്ങൾക്കുവേണ്ടി ഇപ്പോഴും ഞങ്ങളുടെ മരണസമയത്തും തമ്പുരാനോട് അപേക്ഷിക്കണമേ. ആമ്മേൻ."
+   }
+  },
+  {
+   "id": "glory_be",
+   "group": "basic",
+   "title": {
+    "en": "Glory Be",
+    "ml": "ത്രിത്വസ്തുതി"
+   },
+   "text": {
+    "en": "Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+    "ml": "പിതാവിനും പുത്രനും പരിശുദ്ധാത്മാവിനും സ്തുതി. ആദിയിലെപ്പോലെ ഇപ്പോഴും എപ്പോഴും എന്നേക്കും. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "A shorter Malayalam form is also in use: \"പിതാവിനും പുത്രനും പരിശുദ്ധാത്മാവിനും സ്തുതി. ആദിമുതൽ എന്നേക്കും ആമ്മേൻ.\"",
+    "ml": "\"പിതാവിനും പുത്രനും പരിശുദ്ധാത്മാവിനും സ്തുതി. ആദിമുതൽ എന്നേക്കും ആമ്മേൻ\" എന്ന ചെറിയ രൂപവും പ്രചാരത്തിലുണ്ട്."
+   }
+  },
+  {
+   "id": "apostles_creed",
+   "group": "basic",
+   "title": {
+    "en": "Apostles' Creed",
+    "ml": "വിശ്വാസപ്രമാണം"
+   },
+   "text": {
+    "en": "I believe in God, the Father Almighty, Creator of heaven and earth; and in Jesus Christ, His only Son, our Lord; who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died, and was buried. He descended into hell; the third day He rose again from the dead; He ascended into heaven, and is seated at the right hand of God, the Father Almighty; from thence He shall come to judge the living and the dead.\nI believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
+    "ml": "സർവ്വശക്തനായ പിതാവും ആകാശത്തിന്റെയും ഭൂമിയുടെയും സ്രഷ്ടാവുമായ ദൈവത്തിൽ ഞാൻ വിശ്വസിക്കുന്നു. അവിടുത്തെ ഏകപുത്രനും ഞങ്ങളുടെ കർത്താവുമായ ഈശോമിശിഹായിലും ഞാൻ വിശ്വസിക്കുന്നു. ഈ പുത്രൻ പരിശുദ്ധാത്മാവാൽ ഗർഭസ്ഥനായി കന്യകാമറിയത്തിൽനിന്നു പിറന്നു; പന്തിയോസ് പീലാത്തോസിന്റെ കാലത്ത് പീഡകൾ സഹിച്ച്, കുരിശിൽ തറയ്ക്കപ്പെട്ട്, മരിച്ച് അടക്കപ്പെട്ടു; പാതാളങ്ങളിൽ ഇറങ്ങി, മരിച്ചവരുടെ ഇടയിൽനിന്നു മൂന്നാംനാൾ ഉയിർത്തു; സ്വർഗ്ഗത്തിലേക്ക് എഴുന്നള്ളി, സർവ്വശക്തിയുള്ള പിതാവിന്റെ വലതുഭാഗത്ത് ഇരിക്കുന്നു; അവിടെനിന്നു ജീവിക്കുന്നവരെയും മരിച്ചവരെയും വിധിക്കുവാൻ വരുമെന്നും ഞാൻ വിശ്വസിക്കുന്നു.\nപരിശുദ്ധാത്മാവിലും ഞാൻ വിശ്വസിക്കുന്നു. വിശുദ്ധ കത്തോലിക്കാസഭയിലും, പുണ്യവാന്മാരുടെ ഐക്യത്തിലും, പാപങ്ങളുടെ മോചനത്തിലും, ശരീരത്തിന്റെ ഉയിർപ്പിലും, നിത്യമായ ജീവിതത്തിലും ഞാൻ വിശ്വസിക്കുന്നു. ആമ്മേൻ."
+   }
+  },
+  {
+   "id": "nicene_creed",
+   "group": "basic",
+   "title": {
+    "en": "Nicene Creed",
+    "ml": "നിഖ്യാ വിശ്വാസപ്രമാണം"
+   },
+   "text": {
+    "en": "I believe in one God, the Father Almighty, Maker of heaven and earth, and of all things visible and invisible.\nAnd in one Lord Jesus Christ, the only-begotten Son of God, born of the Father before all ages; God of God, Light of Light, true God of true God; begotten, not made; of one substance with the Father, by whom all things were made. Who for us men and for our salvation came down from heaven, and became incarnate by the Holy Spirit of the Virgin Mary, and was made man. He was crucified also for us, suffered under Pontius Pilate, and was buried. And the third day He rose again according to the Scriptures; and ascended into heaven, and sitteth at the right hand of the Father; and He shall come again with glory to judge the living and the dead; of whose kingdom there shall be no end.\nAnd I believe in the Holy Spirit, the Lord and Giver of life, who proceedeth from the Father and the Son; who together with the Father and the Son is adored and glorified; who spoke by the prophets.\nAnd one holy, catholic and apostolic Church. I confess one baptism for the remission of sins. And I look for the resurrection of the dead, and the life of the world to come. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The older public-domain English wording (from pre-1970 Missals, with \"Holy Spirit\" for \"Holy Ghost\"), not the current liturgical translation. The Syro-Malabar Holy Qurbana uses its own form of this creed; the official Malayalam text is in the Qurbana book.",
+    "ml": "ഇംഗ്ലീഷിൽ പഴയ ഒരു പരിഭാഷയാണ് നൽകിയിരിക്കുന്നത്. വിശുദ്ധ കുർബാനയിൽ ചൊല്ലുന്ന വിശ്വാസപ്രമാണത്തിന്റെ ഔദ്യോഗിക മലയാളം പാഠം കുർബാനപ്പുസ്തകത്തിലുണ്ട്."
+   }
+  },
+  {
+   "id": "act_of_contrition",
+   "group": "basic",
+   "title": {
+    "en": "Act of Contrition",
+    "ml": "മനസ്താപപ്രകരണം"
+   },
+   "text": {
+    "en": "O my God, I am heartily sorry for having offended Thee, and I detest all my sins because I dread the loss of heaven and the pains of hell; but most of all because they offend Thee, my God, who art all good and deserving of all my love. I firmly resolve, with the help of Thy grace, to confess my sins, to do penance, and to amend my life. Amen.",
+    "ml": "എന്റെ ദൈവമേ, ഏറ്റവും നല്ലവനും എല്ലാറ്റിനും ഉപരിയായി സ്നേഹിക്കപ്പെടുവാൻ യോഗ്യനുമായ അങ്ങേയ്ക്കെതിരായി പാപം ചെയ്തുപോയതിനാൽ പൂർണ്ണഹൃദയത്തോടെ ഞാൻ മനസ്തപിക്കുകയും പാപങ്ങളെ വെറുക്കുകയും ചെയ്യുന്നു. അങ്ങയുടെ പ്രസാദവരസഹായത്താൽ ഇനിമേൽ പാപം ചെയ്യുകയില്ലെന്നും പാപസാഹചര്യങ്ങളെ ഉപേക്ഷിക്കുമെന്നും ഞാൻ ദൃഢമായി പ്രതിജ്ഞ ചെയ്യുന്നു. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "The English and Malayalam are each a customary form in that language; they are not translations of one another. Longer Malayalam forms are also in use.",
+    "ml": "ഇംഗ്ലീഷിലും മലയാളത്തിലും അതതു ഭാഷയിൽ പതിവായി ചൊല്ലുന്ന ഒരു രൂപമാണ് നൽകിയിരിക്കുന്നത്; അവ പരസ്പരം പരിഭാഷകളല്ല. ഇതിലും ദൈർഘ്യമുള്ള രൂപങ്ങളും പ്രചാരത്തിലുണ്ട്."
+   }
+  },
+  {
+   "id": "act_of_faith",
+   "group": "basic",
+   "title": {
+    "en": "Act of Faith",
+    "ml": "വിശ്വാസപ്രകരണം"
+   },
+   "text": {
+    "en": "O my God, I firmly believe that Thou art one God in three Divine Persons, Father, Son and Holy Spirit. I believe that Thy Divine Son became man and died for our sins, and that He will come to judge the living and the dead. I believe these and all the truths which the holy Catholic Church teaches, because Thou hast revealed them, who canst neither deceive nor be deceived. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "act_of_hope",
+   "group": "basic",
+   "title": {
+    "en": "Act of Hope",
+    "ml": "ശരണപ്രകരണം"
+   },
+   "text": {
+    "en": "O my God, relying on Thy infinite goodness and promises, I hope to obtain pardon of my sins, the help of Thy grace, and life everlasting, through the merits of Jesus Christ, my Lord and Redeemer. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "act_of_love",
+   "group": "basic",
+   "title": {
+    "en": "Act of Love",
+    "ml": "സ്നേഹപ്രകരണം"
+   },
+   "text": {
+    "en": "O my God, I love Thee above all things, with my whole heart and soul, because Thou art all good and worthy of all my love. I love my neighbour as myself for the love of Thee. I forgive all who have injured me, and I ask pardon of all whom I have injured. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "morning_offering",
+   "group": "daily",
+   "title": {
+    "en": "Morning Offering",
+    "ml": "പ്രഭാത സമർപ്പണം"
+   },
+   "text": {
+    "en": "O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys and sufferings of this day for all the intentions of Your Sacred Heart, in union with the Holy Sacrifice of the Mass throughout the world, in reparation for my sins, for the intentions of all my relatives and friends, and in particular for the intentions of the Holy Father. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "guardian_angel",
+   "group": "daily",
+   "title": {
+    "en": "Prayer to the Guardian Angel",
+    "ml": "കാവൽമാലാഖയോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Angel of God, my guardian dear, to whom God's love commits me here, ever this day be at my side, to light and guard, to rule and guide. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "st_michael",
+   "group": "daily",
+   "title": {
+    "en": "Prayer to Saint Michael",
+    "ml": "വിശുദ്ധ മിഖായേൽ മാലാഖയോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Saint Michael the Archangel, defend us in battle; be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits who prowl about the world seeking the ruin of souls. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "grace_before_meals",
+   "group": "daily",
+   "title": {
+    "en": "Grace before meals",
+    "ml": "ഭക്ഷണത്തിനു മുമ്പുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Bless us, O Lord, and these Thy gifts, which we are about to receive from Thy bounty, through Christ our Lord. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "grace_after_meals",
+   "group": "daily",
+   "title": {
+    "en": "Grace after meals",
+    "ml": "ഭക്ഷണത്തിനു ശേഷമുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "We give Thee thanks, Almighty God, for all Thy benefits, who livest and reignest, world without end. Amen.\nMay the souls of the faithful departed, through the mercy of God, rest in peace. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "angelus",
+   "group": "daily",
+   "title": {
+    "en": "The Angelus",
+    "ml": "കർത്താവിന്റെ മാലാഖ"
+   },
+   "text": {
+    "en": "V. The Angel of the Lord declared unto Mary.\nR. And she conceived of the Holy Spirit.\nHail Mary...\n\nV. Behold the handmaid of the Lord.\nR. Be it done unto me according to thy word.\nHail Mary...\n\nV. And the Word was made flesh.\nR. And dwelt among us.\nHail Mary...\n\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.\n\nLet us pray.\nPour forth, we beseech Thee, O Lord, Thy grace into our hearts; that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen.",
+    "ml": "കർത്താവിന്റെ മാലാഖ പരിശുദ്ധ മറിയത്തോടു വചിച്ചു;\nപരിശുദ്ധാത്മാവാൽ മറിയം ഗർഭം ധരിച്ചു.\nനന്മ നിറഞ്ഞ മറിയമേ...\n\nഇതാ, കർത്താവിന്റെ ദാസി!\nനിന്റെ വചനംപോലെ എന്നിലാകട്ടെ.\nനന്മ നിറഞ്ഞ മറിയമേ...\n\nവചനം മാംസമായി;\nനമ്മുടെ ഇടയിൽ വസിച്ചു.\nനന്മ നിറഞ്ഞ മറിയമേ...\n\nഈശോമിശിഹായുടെ വാഗ്ദാനങ്ങൾക്കു ഞങ്ങൾ യോഗ്യരാകുവാൻ,\nസർവ്വേശ്വരന്റെ പരിശുദ്ധ മാതാവേ, ഞങ്ങൾക്കുവേണ്ടി അപേക്ഷിക്കണമേ.\n\nപ്രാർത്ഥിക്കാം.\nസർവ്വേശ്വരാ, മാലാഖയുടെ സന്ദേശത്താൽ അങ്ങയുടെ പുത്രനായ ഈശോമിശിഹായുടെ മനുഷ്യാവതാരവാർത്ത അറിഞ്ഞിരിക്കുന്ന ഞങ്ങൾ, അവിടുത്തെ പീഡാനുഭവവും കുരിശുമരണവും മുഖേന ഉയിർപ്പിന്റെ മഹിമ പ്രാപിക്കുവാൻ അനുഗ്രഹിക്കണമേ എന്ന് ഞങ്ങളുടെ കർത്താവായ ഈശോമിശിഹാ വഴി അങ്ങയോടു ഞങ്ങൾ അപേക്ഷിക്കുന്നു. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Prayed morning, noon and evening. In Eastertide the Regina Caeli is said instead.",
+    "ml": "രാവിലെയും ഉച്ചയ്ക്കും വൈകുന്നേരവും ചൊല്ലുന്നു. ഉയിർപ്പുകാലത്ത് ഇതിനു പകരം \"സ്വർല്ലോകരാജ്ഞീ\" ചൊല്ലുന്നു."
+   }
+  },
+  {
+   "id": "regina_caeli",
+   "group": "daily",
+   "title": {
+    "en": "Regina Caeli",
+    "ml": "സ്വർല്ലോകരാജ്ഞീ, ആനന്ദിച്ചാലും"
+   },
+   "text": {
+    "en": "Queen of Heaven, rejoice, alleluia.\nFor He whom thou didst merit to bear, alleluia.\nHas risen, as He said, alleluia.\nPray for us to God, alleluia.\n\nV. Rejoice and be glad, O Virgin Mary, alleluia.\nR. For the Lord has truly risen, alleluia.\n\nLet us pray.\nO God, who gave joy to the world through the resurrection of Thy Son, our Lord Jesus Christ, grant, we beseech Thee, that through the intercession of the Virgin Mary, His Mother, we may obtain the joys of everlasting life. Through the same Christ our Lord. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Said in place of the Angelus during Eastertide. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഉയിർപ്പുകാലത്ത് \"കർത്താവിന്റെ മാലാഖ\"യ്ക്കു പകരം ചൊല്ലുന്നു. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "night_prayer",
+   "group": "daily",
+   "title": {
+    "en": "Night prayer",
+    "ml": "രാത്രിപ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Visit, we beseech Thee, O Lord, this dwelling, and drive far from it all snares of the enemy; let Thy holy angels dwell herein to preserve us in peace; and let Thy blessing be always upon us. Through Christ our Lord. Amen.\n\nJesus, Mary and Joseph, I give you my heart and my soul.\nJesus, Mary and Joseph, assist me in my last agony.\nJesus, Mary and Joseph, may I breathe forth my soul in peace with you.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The traditional collect from Compline followed by the customary aspirations. It is fitting to make a short examination of conscience and an Act of Contrition first. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "പരമ്പരാഗതമായ രാത്രിജപവും സുകൃതജപങ്ങളും. ഇതിനു മുമ്പ് ചെറിയൊരു ആത്മശോധനയും മനസ്താപപ്രകരണവും നടത്തുന്നത് ഉചിതമാണ്. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "come_holy_spirit",
+   "group": "daily",
+   "title": {
+    "en": "Come, Holy Spirit",
+    "ml": "പരിശുദ്ധാത്മാവേ, വരണമേ"
+   },
+   "text": {
+    "en": "Come, Holy Spirit, fill the hearts of Thy faithful and kindle in them the fire of Thy love.\n\nV. Send forth Thy Spirit and they shall be created.\nR. And Thou shalt renew the face of the earth.\n\nLet us pray.\nO God, who didst instruct the hearts of the faithful by the light of the Holy Spirit, grant us in the same Spirit to be truly wise, and ever to rejoice in His consolation. Through Christ our Lord. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "eternal_rest",
+   "group": "daily",
+   "title": {
+    "en": "Prayer for the dead (Eternal rest)",
+    "ml": "മരിച്ചവർക്കുവേണ്ടിയുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May they rest in peace. Amen.\nMay their souls and the souls of all the faithful departed, through the mercy of God, rest in peace. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Said for the dead, for example at the end of family prayer and after grace at meals. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "മരിച്ചവർക്കുവേണ്ടി, ഉദാഹരണത്തിന് കുടുംബപ്രാർത്ഥനയുടെ അവസാനം, ചൊല്ലുന്നു. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "hail_holy_queen",
+   "group": "marian",
+   "title": {
+    "en": "Hail, Holy Queen",
+    "ml": "പരിശുദ്ധ രാജ്ഞി"
+   },
+   "text": {
+    "en": "Hail, holy Queen, Mother of mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us, and after this our exile show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary.\n\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.",
+    "ml": "പരിശുദ്ധ രാജ്ഞീ, കരുണയുടെ മാതാവേ, സ്വസ്തി! ഞങ്ങളുടെ ജീവനും മാധുര്യവും ശരണവുമേ, സ്വസ്തി! ഹവ്വായുടെ പുറന്തള്ളപ്പെട്ട മക്കളായ ഞങ്ങൾ അങ്ങേപ്പക്കൽ നിലവിളിക്കുന്നു. കണ്ണുനീരിന്റെ ഈ താഴ്‌വരയിൽനിന്നു വിങ്ങിക്കരഞ്ഞ് അങ്ങേപ്പക്കൽ ഞങ്ങൾ നെടുവീർപ്പിടുന്നു. ആകയാൽ ഞങ്ങളുടെ മദ്ധ്യസ്ഥേ, അങ്ങയുടെ കരുണയുള്ള കണ്ണുകൾ ഞങ്ങളുടെ നേരെ തിരിക്കണമേ. ഞങ്ങളുടെ ഈ പ്രവാസത്തിനുശേഷം അങ്ങയുടെ ഉദരത്തിന്റെ അനുഗൃഹീതഫലമായ ഈശോയെ ഞങ്ങൾക്കു കാണിച്ചുതരണമേ. കരുണയും വാത്സല്യവും മാധുര്യവും നിറഞ്ഞ കന്യകാമറിയമേ.\n\nഈശോമിശിഹായുടെ വാഗ്ദാനങ്ങൾക്കു ഞങ്ങൾ യോഗ്യരാകുവാൻ,\nസർവ്വേശ്വരന്റെ പരിശുദ്ധ മാതാവേ, ഞങ്ങൾക്കുവേണ്ടി അപേക്ഷിക്കണമേ."
+   }
+  },
+  {
+   "id": "memorare",
+   "group": "marian",
+   "title": {
+    "en": "Memorare",
+    "ml": "എത്രയും ദയയുള്ള മാതാവേ"
+   },
+   "text": {
+    "en": "Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession was left unaided. Inspired by this confidence, I fly unto thee, O Virgin of virgins, my Mother. To thee do I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen.",
+    "ml": "എത്രയും ദയയുള്ള മാതാവേ, അങ്ങയുടെ സങ്കേതത്തിൽ ഓടിവന്ന്, അങ്ങയുടെ സഹായം തേടി, അങ്ങയുടെ മാദ്ധ്യസ്ഥ്യം അപേക്ഷിച്ചവരിൽ ഒരുവനെയെങ്കിലും അങ്ങ് ഉപേക്ഷിച്ചതായി ലോകത്തിൽ കേൾക്കപ്പെട്ടിട്ടില്ല എന്ന് അങ്ങ് ഓർക്കണമേ. കന്യകകളുടെ രാജ്ഞിയായ കന്യകേ, ദയയുള്ള മാതാവേ, ഈ വിശ്വാസത്തിൽ ധൈര്യപ്പെട്ട് അങ്ങേ തൃപ്പാദത്തിങ്കൽ ഞാൻ അണയുന്നു. നെടുവീർപ്പിട്ടു കണ്ണുനീർ ചിന്തി പാപിയായ ഞാൻ അങ്ങയുടെ ദയാധിക്യത്തെ കാത്തുകൊണ്ട് അങ്ങേ സന്നിധിയിൽ നിൽക്കുന്നു. അവതരിച്ച വചനത്തിൻ മാതാവേ, എന്റെ അപേക്ഷയെ ഉപേക്ഷിക്കാതെ ദയാപൂർവ്വം കേട്ടരുളണമേ. ആമ്മേൻ."
+   }
+  },
+  {
+   "id": "sub_tuum",
+   "group": "marian",
+   "title": {
+    "en": "We fly to thy patronage",
+    "ml": "അങ്ങയുടെ സങ്കേതത്തിലേക്ക്"
+   },
+   "text": {
+    "en": "We fly to thy patronage, O holy Mother of God; despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The Sub tuum praesidium, one of the oldest known prayers to Our Lady. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "പരിശുദ്ധ മറിയത്തോടുള്ള ഏറ്റവും പുരാതനമായ പ്രാർത്ഥനകളിലൊന്ന്. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "rosary_guide",
+   "group": "rosary",
+   "title": {
+    "en": "How to pray the Rosary",
+    "ml": "ജപമാല ചൊല്ലുന്ന വിധം"
+   },
+   "text": {
+    "en": "1. Make the Sign of the Cross and say the Apostles' Creed.\n2. Say one Our Father, three Hail Marys (for faith, hope and charity) and one Glory Be.\n3. Announce the first mystery and think about it for a moment. Say one Our Father, ten Hail Marys, one Glory Be and the Fatima prayer (\"O my Jesus\").\n4. Do the same for the second, third, fourth and fifth mysteries.\n5. Finish with the Hail, Holy Queen and the closing prayer. The Litany of the Blessed Virgin Mary may be added.\n\nCustomary days: Joyful mysteries on Monday and Saturday; Sorrowful on Tuesday and Friday; Glorious on Wednesday and Sunday; Luminous on Thursday.",
+    "ml": "1. കുരിശടയാളം വരച്ച് വിശ്വാസപ്രമാണം ചൊല്ലുക.\n2. ഒരു സ്വർഗ്ഗസ്ഥനായ പിതാവേ, മൂന്നു നന്മ നിറഞ്ഞ മറിയമേ (വിശ്വാസം, ശരണം, സ്നേഹം എന്നീ പുണ്യങ്ങൾക്കായി), ഒരു ത്രിത്വസ്തുതി എന്നിവ ചൊല്ലുക.\n3. ഒന്നാം രഹസ്യം പറഞ്ഞ് അല്പസമയം ധ്യാനിക്കുക. ഒരു സ്വർഗ്ഗസ്ഥനായ പിതാവേ, പത്തു നന്മ നിറഞ്ഞ മറിയമേ, ഒരു ത്രിത്വസ്തുതി, \"ഓ എന്റെ ഈശോയേ\" എന്ന പ്രാർത്ഥന എന്നിവ ചൊല്ലുക.\n4. രണ്ടും മൂന്നും നാലും അഞ്ചും രഹസ്യങ്ങൾക്കും ഇതുപോലെ ചെയ്യുക.\n5. പരിശുദ്ധ രാജ്ഞിയും സമാപനപ്രാർത്ഥനയും ചൊല്ലി അവസാനിപ്പിക്കുക. മാതാവിന്റെ ലുത്തിനിയയും ചേർക്കാം.\n\nപതിവു ദിവസങ്ങൾ: തിങ്കൾ, ശനി - സന്തോഷത്തിന്റെ രഹസ്യങ്ങൾ; ചൊവ്വ, വെള്ളി - ദുഃഖത്തിന്റെ രഹസ്യങ്ങൾ; ബുധൻ, ഞായർ - മഹിമയുടെ രഹസ്യങ്ങൾ; വ്യാഴം - പ്രകാശത്തിന്റെ രഹസ്യങ്ങൾ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "fatima_prayer",
+   "group": "rosary",
+   "title": {
+    "en": "Fatima prayer (O my Jesus)",
+    "ml": "ഓ എന്റെ ഈശോയേ"
+   },
+   "text": {
+    "en": "O my Jesus, forgive us our sins, save us from the fires of hell, and lead all souls to heaven, especially those most in need of Thy mercy. Amen.",
+    "ml": "ഓ എന്റെ ഈശോയേ, ഞങ്ങളുടെ പാപങ്ങൾ പൊറുക്കണമേ. നരകാഗ്നിയിൽനിന്നു ഞങ്ങളെ രക്ഷിക്കണമേ. എല്ലാ ആത്മാക്കളെയും, വിശിഷ്യാ അങ്ങയുടെ കാരുണ്യം ഏറ്റവും കൂടുതൽ ആവശ്യമുള്ളവരെയും സ്വർഗ്ഗത്തിലേക്ക് ആനയിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Said after the Glory Be at the end of each decade.",
+    "ml": "ഓരോ രഹസ്യത്തിന്റെയും അവസാനം ത്രിത്വസ്തുതിക്കു ശേഷം ചൊല്ലുന്നു."
+   }
+  },
+  {
+   "id": "rosary_closing_prayer",
+   "group": "rosary",
+   "title": {
+    "en": "Closing prayer of the Rosary",
+    "ml": "ജപമാലയുടെ സമാപനപ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Let us pray.\nO God, whose only-begotten Son, by His life, death and resurrection, has purchased for us the rewards of eternal life; grant, we beseech Thee, that meditating upon these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise. Through the same Christ our Lord. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "anima_christi",
+   "group": "devotions",
+   "title": {
+    "en": "Anima Christi",
+    "ml": "മിശിഹായുടെ ആത്മാവേ"
+   },
+   "text": {
+    "en": "Soul of Christ, sanctify me.\nBody of Christ, save me.\nBlood of Christ, inebriate me.\nWater from the side of Christ, wash me.\nPassion of Christ, strengthen me.\nO good Jesus, hear me.\nWithin Thy wounds hide me.\nSuffer me not to be separated from Thee.\nFrom the malicious enemy defend me.\nIn the hour of my death call me,\nand bid me come unto Thee,\nthat with Thy saints I may praise Thee\nfor ever and ever. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "prayer_before_crucifix",
+   "group": "devotions",
+   "title": {
+    "en": "Prayer before a crucifix",
+    "ml": "ക്രൂശിതരൂപത്തിനു മുമ്പിലുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Behold, O kind and most sweet Jesus, I cast myself upon my knees in Thy sight, and with the most fervent desire of my soul I pray and beseech Thee that Thou wouldst impress upon my heart lively sentiments of faith, hope and charity, with true repentance for my sins and a firm desire of amendment, while with deep affection and grief of soul I ponder within myself and mentally contemplate Thy five most precious wounds; having before my eyes that which David spoke in prophecy of Thee, O good Jesus: \"They have pierced my hands and my feet; they have numbered all my bones.\"",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "fatima_pardon_prayer",
+   "group": "devotions",
+   "title": {
+    "en": "Fatima: Pardon prayer",
+    "ml": "ഫാത്തിമ: മാപ്പപേക്ഷ"
+   },
+   "text": {
+    "en": "My God, I believe, I adore, I hope and I love Thee. I ask pardon for those who do not believe, do not adore, do not hope and do not love Thee.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "fatima_angel_prayer",
+   "group": "devotions",
+   "title": {
+    "en": "Fatima: Prayer of the Angel",
+    "ml": "ഫാത്തിമ: മാലാഖയുടെ പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Most Holy Trinity, Father, Son and Holy Spirit, I adore Thee profoundly. I offer Thee the most precious Body, Blood, Soul and Divinity of Jesus Christ, present in all the tabernacles of the world, in reparation for the outrages, sacrileges and indifference by which He is offended. And through the infinite merits of His Most Sacred Heart and the Immaculate Heart of Mary, I beg of Thee the conversion of poor sinners.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "fatima_sacrifice_prayer",
+   "group": "devotions",
+   "title": {
+    "en": "Fatima: Sacrifice prayer",
+    "ml": "ഫാത്തിമ: ത്യാഗസമർപ്പണ പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "O Jesus, it is for love of Thee, for the conversion of sinners, and in reparation for the sins committed against the Immaculate Heart of Mary.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Said when offering up a sacrifice or difficulty. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഒരു ത്യാഗമോ ക്ലേശമോ കാഴ്ചവയ്ക്കുമ്പോൾ ചൊല്ലുന്നു. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "divine_mercy_chaplet",
+   "group": "devotions",
+   "title": {
+    "en": "Chaplet of Divine Mercy",
+    "ml": "കരുണക്കൊന്ത"
+   },
+   "text": {
+    "en": "Using rosary beads. Begin with the Sign of the Cross, then one Our Father, one Hail Mary and the Apostles' Creed.\n\nOn each large bead:\nEternal Father, I offer You the Body and Blood, Soul and Divinity of Your dearly beloved Son, Our Lord Jesus Christ, in atonement for our sins and those of the whole world.\n\nOn each of the ten small beads:\nFor the sake of His sorrowful Passion, have mercy on us and on the whole world.\n\nAt the end, three times:\nHoly God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world.\n\nJesus, I trust in You.",
+    "ml": "ജപമാല ഉപയോഗിച്ചു ചൊല്ലുന്നു. കുരിശടയാളം വരച്ച്, ഒരു സ്വർഗ്ഗസ്ഥനായ പിതാവേ, ഒരു നന്മ നിറഞ്ഞ മറിയമേ, വിശ്വാസപ്രമാണം എന്നിവ ചൊല്ലുക.\n\nഓരോ വലിയ മണിയിലും:\nനിത്യപിതാവേ, ഞങ്ങളുടെയും ലോകം മുഴുവന്റെയും പാപപരിഹാരത്തിനായി, അങ്ങയുടെ വത്സലസുതനും ഞങ്ങളുടെ കർത്താവുമായ ഈശോമിശിഹായുടെ തിരുശ്ശരീരവും തിരുരക്തവും ആത്മാവും ദൈവത്വവും അങ്ങേയ്ക്കു ഞാൻ കാഴ്ചവയ്ക്കുന്നു.\n\nപത്തു ചെറിയ മണികളിൽ ഓരോന്നിലും:\nഈശോയുടെ അതിദാരുണമായ പീഡാസഹനങ്ങളെക്കുറിച്ച്, ഞങ്ങളുടെയും ലോകം മുഴുവന്റെയുംമേൽ കരുണയായിരിക്കണമേ.\n\nഅവസാനം മൂന്നു പ്രാവശ്യം:\nപരിശുദ്ധനായ ദൈവമേ, പരിശുദ്ധനായ ബലവാനേ, പരിശുദ്ധനായ അമർത്യനേ, ഞങ്ങളുടെയും ലോകം മുഴുവന്റെയുംമേൽ കരുണയായിരിക്കണമേ.\n\nഈശോയേ, അങ്ങയിൽ ഞാൻ ശരണപ്പെടുന്നു."
+   },
+   "note": {
+    "en": "From the diary of Saint Faustina Kowalska. Customarily prayed at three in the afternoon.",
+    "ml": "വിശുദ്ധ ഫൗസ്റ്റീനയുടെ ഡയറിയിൽനിന്ന്. ഉച്ചകഴിഞ്ഞു മൂന്നു മണിക്കു ചൊല്ലുന്നതു പതിവാണ്."
+   }
+  },
+  {
+   "id": "prayer_of_st_francis",
+   "group": "devotions",
+   "title": {
+    "en": "Prayer of Saint Francis (Peace prayer)",
+    "ml": "സമാധാന പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Lord, make me an instrument of Thy peace.\nWhere there is hatred, let me sow love;\nwhere there is injury, pardon;\nwhere there is doubt, faith;\nwhere there is despair, hope;\nwhere there is darkness, light;\nand where there is sadness, joy.\n\nO Divine Master, grant that I may not so much seek\nto be consoled as to console;\nto be understood as to understand;\nto be loved as to love.\nFor it is in giving that we receive;\nit is in pardoning that we are pardoned;\nand it is in dying that we are born to eternal life. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The attribution to Saint Francis of Assisi is traditional, not historical: the prayer first appeared anonymously in French in 1912. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥന അസ്സീസിയിലെ വിശുദ്ധ ഫ്രാൻസിസിന്റേതാണെന്നതു പാരമ്പര്യം മാത്രമാണ്, ചരിത്രപരമല്ല; 1912-ൽ ഫ്രഞ്ചുഭാഷയിൽ രചയിതാവിന്റെ പേരില്ലാതെയാണ് ഇത് ആദ്യം പ്രസിദ്ധീകരിക്കപ്പെട്ടത്. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "suscipe",
+   "group": "devotions",
+   "title": {
+    "en": "Suscipe (Saint Ignatius of Loyola)",
+    "ml": "സമർപ്പണ പ്രാർത്ഥന (വിശുദ്ധ ഇഗ്നേഷ്യസ് ലൊയോള)"
+   },
+   "text": {
+    "en": "Take, Lord, and receive all my liberty, my memory, my understanding and my entire will, all that I have and possess. Thou hast given all to me. To Thee, O Lord, I return it. All is Thine; dispose of it wholly according to Thy will. Give me only Thy love and Thy grace, for this is enough for me. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "magnificat",
+   "group": "canticles",
+   "title": {
+    "en": "Magnificat (Song of Mary)",
+    "ml": "മറിയത്തിന്റെ സ്തോത്രഗീതം"
+   },
+   "text": {
+    "en": "My soul doth magnify the Lord.\nAnd my spirit hath rejoiced in God my Saviour.\nBecause he hath regarded the humility of his handmaid; for behold from henceforth all generations shall call me blessed.\nBecause he that is mighty, hath done great things to me; and holy is his name.\nAnd his mercy is from generation unto generations, to them that fear him.\nHe hath shewed might in his arm: he hath scattered the proud in the conceit of their heart.\nHe hath put down the mighty from their seat, and hath exalted the humble.\nHe hath filled the hungry with good things; and the rich he hath sent empty away.\nHe hath received Israel his servant, being mindful of his mercy:\nAs he spoke to our fathers, to Abraham and to his seed for ever.\n\nGlory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Luke 1:46-55 in the public-domain Douay-Rheims translation. Prayed at Evening Prayer in the Roman rite. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ലൂക്കാ 1:46-55, ഡുവേ-റൈംസ് ഇംഗ്ലീഷ് പരിഭാഷയിൽനിന്ന്. മലയാളത്തിൽ ബൈബിളിൽനിന്നു വായിക്കാം. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "benedictus",
+   "group": "canticles",
+   "title": {
+    "en": "Benedictus (Song of Zechariah)",
+    "ml": "സഖറിയായുടെ സ്തോത്രഗീതം"
+   },
+   "text": {
+    "en": "Blessed be the Lord God of Israel; because he hath visited and wrought the redemption of his people:\nAnd hath raised up an horn of salvation to us, in the house of David his servant:\nAs he spoke by the mouth of his holy prophets, who are from the beginning:\nSalvation from our enemies, and from the hand of all that hate us:\nTo perform mercy to our fathers, and to remember his holy testament,\nThe oath, which he swore to Abraham our father, that he would grant to us,\nThat being delivered from the hand of our enemies, we may serve him without fear,\nIn holiness and justice before him, all our days.\nAnd thou, child, shalt be called the prophet of the Highest: for thou shalt go before the face of the Lord to prepare his ways:\nTo give knowledge of salvation to his people, unto the remission of their sins:\nThrough the bowels of the mercy of our God, in which the Orient from on high hath visited us:\nTo enlighten them that sit in darkness, and in the shadow of death: to direct our feet into the way of peace.\n\nGlory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Luke 1:68-79 in the public-domain Douay-Rheims translation. Prayed at Morning Prayer in the Roman rite. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ലൂക്കാ 1:68-79, ഡുവേ-റൈംസ് ഇംഗ്ലീഷ് പരിഭാഷയിൽനിന്ന്. മലയാളത്തിൽ ബൈബിളിൽനിന്നു വായിക്കാം. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "te_deum",
+   "group": "canticles",
+   "title": {
+    "en": "Te Deum",
+    "ml": "തേ ദേവും (ദൈവമേ, ഞങ്ങൾ അങ്ങയെ സ്തുതിക്കുന്നു)"
+   },
+   "text": {
+    "en": "O God, we praise Thee, and acknowledge Thee to be the supreme Lord.\nEverlasting Father, all the earth doth worship Thee.\nTo Thee all the Angels, the Heavens and all angelic powers,\nall the Cherubim and Seraphim, continuously cry:\nHoly, Holy, Holy, Lord God of Hosts!\nThe heavens and the earth are filled with the majesty of Thy glory.\nThe glorious choir of the Apostles,\nthe wonderful company of Prophets,\nthe white-robed army of Martyrs, praise Thee.\nHoly Church throughout the world acknowledges Thee:\nthe Father of infinite Majesty;\nThy adorable, true and only Son;\nand the Holy Spirit, the Comforter.\nO Christ, Thou art the King of glory!\nThou art the everlasting Son of the Father.\nWhen Thou tookest it upon Thyself to deliver man,\nThou didst not disdain the Virgin's womb.\nHaving overcome the sting of death,\nThou opened the Kingdom of Heaven to all believers.\nThou sittest at the right hand of God in the glory of the Father.\nWe believe that Thou wilt come to be our Judge.\nWe, therefore, beg Thee to help Thy servants\nwhom Thou hast redeemed with Thy Precious Blood.\nLet them be numbered with Thy Saints in everlasting glory.\nSave Thy people, O Lord, and bless Thy inheritance!\nGovern them, and raise them up forever.\nEvery day we thank Thee.\nAnd we praise Thy Name forever, yea, forever and ever.\nO Lord, deign to keep us from sin this day.\nHave mercy on us, O Lord, have mercy on us.\nLet Thy mercy, O Lord, be upon us, for we have hoped in Thee.\nO Lord, in Thee I have put my trust; let me never be put to shame.",
+    "ml": ""
+   },
+   "note": {
+    "en": "An ancient Latin hymn of thanksgiving, given in an older public-domain English translation. Traditionally sung on occasions of thanksgiving, such as the last day of the year. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "പുരാതനമായ ഒരു ലത്തീൻ സ്തോത്രഗീതം. കൃതജ്ഞതാവസരങ്ങളിൽ, ഉദാഹരണത്തിന് വർഷത്തിന്റെ അവസാനദിവസം, പാടുന്നത് പതിവാണ്. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "examination_of_conscience",
+   "group": "mass_sacraments",
+   "title": {
+    "en": "Examination of conscience (Ten Commandments)",
+    "ml": "ആത്മശോധന (പത്തു കല്പനകൾ)"
+   },
+   "text": {
+    "en": "Begin by asking the Holy Spirit for light. Go through the questions slowly and honestly, without fear: God already knows us and wants to heal us.\n\n1. I am the Lord your God; you shall have no other gods before me.\nHave I made time for God in prayer? Have I put money, success, people or my own plans before Him? Have I trusted in superstition or fortune-telling?\n\n2. You shall not take the name of the Lord your God in vain.\nHave I used God's name carelessly or in anger? Have I broken a promise made to God?\n\n3. Remember to keep holy the Lord's Day.\nHave I missed Holy Qurbana on Sunday or a day of obligation through my own fault? Have I kept Sunday as a day for God, rest and family?\n\n4. Honour your father and your mother.\nHave I been patient and respectful with my parents and elders, and cared for them in their need? As a parent, have I given my children time, example and faith?\n\n5. You shall not kill.\nHave I harmed anyone in body or spirit, by anger, hatred, violence or bitter words? Have I held on to resentment and refused to forgive? Have I neglected my own health or put others in danger?\n\n6. You shall not commit adultery.\nHave I been faithful in thought, word and deed? Have I treated others, or myself, as objects? Have I looked at what drags the heart down?\n\n7. You shall not steal.\nHave I taken or kept what is not mine, cheated in work or business, wasted what was entrusted to me, or failed to help the poor?\n\n8. You shall not bear false witness against your neighbour.\nHave I lied, gossiped, judged rashly, or damaged someone's good name? Have I kept the secrets entrusted to me?\n\n9. You shall not covet your neighbour's wife.\nHave I let impure desires take root in my heart, or envied the love and life of another?\n\n10. You shall not covet your neighbour's goods.\nHave I been jealous of what others have? Have I been greedy, ungrateful or never content?\n\nEnd with an Act of Contrition, trusting in the mercy of God.",
+    "ml": "പരിശുദ്ധാത്മാവിന്റെ പ്രകാശത്തിനായി പ്രാർത്ഥിച്ചുകൊണ്ട് ആരംഭിക്കുക. ഭയമില്ലാതെ, സത്യസന്ധമായി, സാവധാനം ഓരോ ചോദ്യവും ചിന്തിക്കുക: ദൈവം നമ്മെ അറിയുന്നു; നമ്മെ സുഖപ്പെടുത്താൻ ആഗ്രഹിക്കുന്നു.\n\n1. ഞാൻ നിന്റെ ദൈവമായ കർത്താവാകുന്നു; ഞാനല്ലാതെ വേറെ ദൈവം നിനക്കുണ്ടാകരുത്.\nപ്രാർത്ഥനയ്ക്കായി ഞാൻ സമയം കണ്ടെത്തിയോ? പണം, വിജയം, മനുഷ്യർ, എന്റെ പദ്ധതികൾ എന്നിവയെ ദൈവത്തിനു മുകളിൽ വച്ചോ? അന്ധവിശ്വാസങ്ങളിലും ഭാവിപ്രവചനത്തിലും ആശ്രയിച്ചോ?\n\n2. നിന്റെ ദൈവമായ കർത്താവിന്റെ നാമം വൃഥാ ഉപയോഗിക്കരുത്.\nദൈവനാമം അശ്രദ്ധമായോ ദേഷ്യത്തിലോ ഉപയോഗിച്ചോ? ദൈവത്തോടു ചെയ്ത വാഗ്ദാനം ലംഘിച്ചോ?\n\n3. കർത്താവിന്റെ ദിവസം പരിശുദ്ധമായി ആചരിക്കുക.\nഎന്റെ അശ്രദ്ധകൊണ്ട് ഞായറാഴ്ചയോ കടമുള്ള ദിവസങ്ങളിലോ വിശുദ്ധ കുർബാന മുടക്കിയോ? ഞായറാഴ്ച ദൈവത്തിനും വിശ്രമത്തിനും കുടുംബത്തിനുമുള്ള ദിവസമായി ആചരിച്ചോ?\n\n4. മാതാപിതാക്കളെ ബഹുമാനിക്കുക.\nമാതാപിതാക്കളോടും മുതിർന്നവരോടും ക്ഷമയോടും ബഹുമാനത്തോടും പെരുമാറിയോ? അവരുടെ ആവശ്യങ്ങളിൽ അവരെ പരിചരിച്ചോ? മാതാപിതാക്കളെന്ന നിലയിൽ മക്കൾക്ക് സമയവും നല്ല മാതൃകയും വിശ്വാസവും നൽകിയോ?\n\n5. കൊല്ലരുത്.\nദേഷ്യം, വെറുപ്പ്, അക്രമം, കയ്പുള്ള വാക്കുകൾ എന്നിവയാൽ ആരെയെങ്കിലും ശരീരത്തിലോ മനസ്സിലോ മുറിവേൽപ്പിച്ചോ? പക വച്ചുപുലർത്തി ക്ഷമിക്കാതിരുന്നോ? എന്റെ ആരോഗ്യം അവഗണിക്കുകയോ മറ്റുള്ളവരെ അപകടത്തിലാക്കുകയോ ചെയ്തോ?\n\n6. വ്യഭിചാരം ചെയ്യരുത്.\nചിന്തയിലും വാക്കിലും പ്രവൃത്തിയിലും വിശ്വസ്തനായിരുന്നോ? മറ്റുള്ളവരെയോ എന്നെത്തന്നെയോ വെറും വസ്തുക്കളായി കണ്ടോ? ഹൃദയത്തെ മലിനമാക്കുന്നവ കണ്ടോ?\n\n7. മോഷ്ടിക്കരുത്.\nഎന്റേതല്ലാത്തത് എടുക്കുകയോ സൂക്ഷിക്കുകയോ ചെയ്തോ? ജോലിയിലോ കച്ചവടത്തിലോ വഞ്ചിച്ചോ? എന്നെ ഏല്പിച്ചവ പാഴാക്കിയോ? ദരിദ്രരെ സഹായിക്കാതിരുന്നോ?\n\n8. കള്ളസാക്ഷി പറയരുത്.\nകള്ളം പറയുകയോ പരദൂഷണം പറയുകയോ അന്യായമായി വിധിക്കുകയോ ആരുടെയെങ്കിലും സൽപ്പേരു നശിപ്പിക്കുകയോ ചെയ്തോ? എന്നെ വിശ്വസിച്ചേല്പിച്ച രഹസ്യങ്ങൾ സൂക്ഷിച്ചോ?\n\n9. അന്യന്റെ ഭാര്യയെ മോഹിക്കരുത്.\nഅശുദ്ധമായ ആഗ്രഹങ്ങൾ ഹൃദയത്തിൽ വളരാൻ അനുവദിച്ചോ? മറ്റൊരാളുടെ സ്നേഹബന്ധത്തെയും ജീവിതത്തെയും അസൂയയോടെ കണ്ടോ?\n\n10. അന്യന്റെ വസ്തുക്കൾ മോഹിക്കരുത്.\nമറ്റുള്ളവരുടെ സമ്പത്തിൽ അസൂയപ്പെട്ടോ? അത്യാഗ്രഹവും നന്ദികേടും അസംതൃപ്തിയും എന്നെ ഭരിച്ചോ?\n\nദൈവകരുണയിൽ ശരണപ്പെട്ട് മനസ്താപപ്രകരണം ചൊല്ലി അവസാനിപ്പിക്കുക."
+   },
+   "note": {
+    "en": "Composed for this app. The commandments are given in a simple form; the Catechism of the Catholic Church explains each one fully.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. കല്പനകൾ ലളിതമായ രൂപത്തിലാണ് നൽകിയിരിക്കുന്നത്; അവയുടെ പൂർണ്ണ വിശദീകരണം കത്തോലിക്കാസഭയുടെ മതബോധനഗ്രന്ഥത്തിലുണ്ട്."
+   }
+  },
+  {
+   "id": "before_confession",
+   "group": "mass_sacraments",
+   "title": {
+    "en": "Prayer before Confession",
+    "ml": "കുമ്പസാരത്തിനു മുമ്പുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Merciful Father, You run to meet every child who comes home. Send Your Holy Spirit to show me my sins as they truly are, without excuse and without despair. Give me true sorrow, the courage to confess humbly and honestly, and a firm will to begin again. Jesus, You did not come for the righteous but for sinners: I come to You. Mary, refuge of sinners, pray for me. Amen.",
+    "ml": "കരുണാനിധിയായ പിതാവേ, വീട്ടിലേക്കു മടങ്ങിവരുന്ന ഓരോ മകനെയും മകളെയും എതിരേൽക്കാൻ അങ്ങ് ഓടിയെത്തുന്നു. ഒഴികഴിവുകളും നിരാശയും കൂടാതെ എന്റെ പാപങ്ങളെ സത്യമായി കാണാൻ അങ്ങയുടെ പരിശുദ്ധാത്മാവിനെ അയയ്ക്കണമേ. യഥാർത്ഥ മനസ്താപവും, എളിമയോടും സത്യസന്ധതയോടുംകൂടെ കുമ്പസാരിക്കാനുള്ള ധൈര്യവും, വീണ്ടും തുടങ്ങാനുള്ള ഉറച്ച തീരുമാനവും എനിക്കു നൽകണമേ. ഈശോയേ, നീതിമാന്മാരെയല്ല, പാപികളെ വിളിക്കാനാണ് അങ്ങു വന്നത്: ഞാൻ അങ്ങയുടെ അടുക്കൽ വരുന്നു. പാപികളുടെ സങ്കേതമായ മറിയമേ, എനിക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "after_confession",
+   "group": "mass_sacraments",
+   "title": {
+    "en": "Prayer after Confession",
+    "ml": "കുമ്പസാരത്തിനു ശേഷമുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Thank You, Lord Jesus, for Your forgiveness and for the peace You have given me. You have made me clean and set me free. Help me to do my penance with a willing heart, to avoid the occasions of sin, and to forgive others as You have forgiven me. Keep me close to You until the day I see Your face. Amen.",
+    "ml": "കർത്താവായ ഈശോയേ, അങ്ങു നൽകിയ പാപമോചനത്തിനും സമാധാനത്തിനും നന്ദി. അങ്ങ് എന്നെ ശുദ്ധീകരിച്ച് സ്വതന്ത്രനാക്കി. സന്മനസ്സോടെ പ്രായശ്ചിത്തം ചെയ്യാനും പാപസാഹചര്യങ്ങൾ ഒഴിവാക്കാനും, അങ്ങ് എന്നോടു ക്ഷമിച്ചതുപോലെ മറ്റുള്ളവരോടു ക്ഷമിക്കാനും എന്നെ സഹായിക്കണമേ. അങ്ങയുടെ മുഖം കാണുന്ന ദിവസംവരെ എന്നെ അങ്ങയോടു ചേർത്തുനിർത്തണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. Remember to do the penance given by the priest.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. വൈദികൻ നൽകിയ പ്രായശ്ചിത്തം ചെയ്യാൻ മറക്കരുത്."
+   }
+  },
+  {
+   "id": "before_communion",
+   "group": "mass_sacraments",
+   "title": {
+    "en": "Prayer before Holy Communion",
+    "ml": "വിശുദ്ധ കുർബാന സ്വീകരണത്തിനു മുമ്പുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Lord Jesus, I believe that You are truly present in the Holy Eucharist, Your Body and Blood given for me. I am not worthy to receive You, yet You want to come to me. Forgive my sins, quiet my heart, and make me ready to welcome You with faith and love.\n\nLord, I am not worthy that Thou shouldst enter under my roof; say but the word, and my soul shall be healed.",
+    "ml": "കർത്താവായ ഈശോയേ, എനിക്കുവേണ്ടി നൽകപ്പെട്ട അങ്ങയുടെ തിരുശ്ശരീരവും തിരുരക്തവുമായി അങ്ങ് വിശുദ്ധ കുർബാനയിൽ സത്യമായും സന്നിഹിതനാണെന്നു ഞാൻ വിശ്വസിക്കുന്നു. അങ്ങയെ സ്വീകരിക്കാൻ ഞാൻ യോഗ്യനല്ല; എങ്കിലും അങ്ങ് എന്റെ അടുക്കൽ വരാൻ ആഗ്രഹിക്കുന്നു. എന്റെ പാപങ്ങൾ ക്ഷമിക്കണമേ; എന്റെ ഹൃദയത്തെ ശാന്തമാക്കണമേ; വിശ്വാസത്തോടും സ്നേഹത്തോടുംകൂടെ അങ്ങയെ സ്വീകരിക്കാൻ എന്നെ ഒരുക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. The last line follows the words of the centurion (Matthew 8:8). The Malayalam gives only the composed prayer.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. ഇംഗ്ലീഷിലെ അവസാനവരി ശതാധിപന്റെ വാക്കുകളാണ് (മത്തായി 8:8)."
+   }
+  },
+  {
+   "id": "after_communion",
+   "group": "mass_sacraments",
+   "title": {
+    "en": "Thanksgiving after Holy Communion",
+    "ml": "വിശുദ്ധ കുർബാന സ്വീകരണത്തിനു ശേഷമുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Lord Jesus, You have come to me. Thank You for this gift beyond all gifts. I adore You, I love You, and I give myself to You. Stay with me through this day: think in my mind, speak in my words, love in my heart. Let me carry You to my family and to everyone I meet. Amen.",
+    "ml": "കർത്താവായ ഈശോയേ, അങ്ങ് എന്നിലേക്കു വന്നിരിക്കുന്നു. എല്ലാ ദാനങ്ങളെയുംകാൾ ശ്രേഷ്ഠമായ ഈ ദാനത്തിനു നന്ദി. ഞാൻ അങ്ങയെ ആരാധിക്കുന്നു, സ്നേഹിക്കുന്നു, എന്നെത്തന്നെ അങ്ങേയ്ക്കു സമർപ്പിക്കുന്നു. ഈ ദിവസം മുഴുവൻ എന്നോടുകൂടെ ആയിരിക്കണമേ: എന്റെ ചിന്തകളിലും വാക്കുകളിലും ഹൃദയത്തിലും അങ്ങു വസിക്കണമേ. എന്റെ കുടുംബത്തിലേക്കും ഞാൻ കണ്ടുമുട്ടുന്ന എല്ലാവരിലേക്കും അങ്ങയെ കൊണ്ടുചെല്ലാൻ എന്നെ സഹായിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. The Anima Christi and the Prayer before a crucifix are also traditional prayers of thanksgiving after Communion.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. \"മിശിഹായുടെ ആത്മാവേ\" എന്ന പ്രാർത്ഥനയും കുർബാന സ്വീകരണത്തിനു ശേഷം ചൊല്ലുന്നതു പതിവാണ്."
+   }
+  },
+  {
+   "id": "spiritual_communion",
+   "group": "mass_sacraments",
+   "title": {
+    "en": "Act of Spiritual Communion",
+    "ml": "ആത്മീയ ദിവ്യകാരുണ്യ സ്വീകരണം"
+   },
+   "text": {
+    "en": "My Jesus, I believe that Thou art present in the Most Holy Sacrament. I love Thee above all things, and I desire to receive Thee into my soul. Since I cannot at this moment receive Thee sacramentally, come at least spiritually into my heart. I embrace Thee as if Thou wert already there, and unite myself wholly to Thee. Never permit me to be separated from Thee. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Traditionally attributed to Saint Alphonsus Liguori. For when one cannot receive Holy Communion. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "വിശുദ്ധ അൽഫോൻസ് ലിഗോരിയുടേതായി കരുതപ്പെടുന്നു. വിശുദ്ധ കുർബാന സ്വീകരിക്കാൻ കഴിയാത്തപ്പോൾ ചൊല്ലാം. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "stations_of_the_cross",
+   "group": "stations",
+   "title": {
+    "en": "Stations of the Cross",
+    "ml": "കുരിശിന്റെ വഴി"
+   },
+   "text": {
+    "en": "Begin with the Sign of the Cross and an Act of Contrition. At each station, say the versicle, read the meditation, and pray an Our Father, a Hail Mary and a Glory Be.\n\n1. Jesus is condemned to death\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nJesus stands silent before Pilate. He accepts an unjust sentence for my sake. Lord, when I am judged unfairly, keep me from bitterness.\nOur Father... Hail Mary... Glory be...\n\n2. Jesus takes up His Cross\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nJesus does not refuse the heavy wood. He embraces it out of love for us. Lord, help me to carry my own cross each day without complaint.\nOur Father... Hail Mary... Glory be...\n\n3. Jesus falls the first time\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nWeak and wounded, Jesus falls. He knows what it is to be unable to go on. Lord, when I fall, help me to rise and trust You again.\nOur Father... Hail Mary... Glory be...\n\n4. Jesus meets His Mother\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nMary does not turn away from her Son's suffering. Their eyes meet in silent love. Mother, stay near me and my family in our sorrows.\nOur Father... Hail Mary... Glory be...\n\n5. Simon of Cyrene helps Jesus carry the Cross\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nSimon is made to help, and in helping he meets Christ. Lord, open my eyes to those around me who carry heavy loads, and make me willing to help.\nOur Father... Hail Mary... Glory be...\n\n6. Veronica wipes the face of Jesus\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nA woman steps out of the crowd to offer a small kindness. Lord, let me not be afraid to show mercy, even when others look on.\nOur Father... Hail Mary... Glory be...\n\n7. Jesus falls the second time\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nJesus falls again under the same cross. Lord, when I keep falling into the same sins, do not let me lose heart. Your mercy is greater.\nOur Father... Hail Mary... Glory be...\n\n8. Jesus meets the women of Jerusalem\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nEven in His pain, Jesus turns to console others and calls them to conversion. Lord, turn my tears for You into a change of heart.\nOur Father... Hail Mary... Glory be...\n\n9. Jesus falls the third time\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nClose to the end of His strength, Jesus falls once more, and still He rises. Lord, give strength to all who feel they cannot go on.\nOur Father... Hail Mary... Glory be...\n\n10. Jesus is stripped of His garments\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nEverything is taken from Jesus, even His clothing and His dignity before others. Lord, free me from clinging to things, and teach me to respect the dignity of every person.\nOur Father... Hail Mary... Glory be...\n\n11. Jesus is nailed to the Cross\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nThe hands that healed and blessed are pierced with nails. Jesus prays for those who hurt Him. Lord, teach me to forgive.\nOur Father... Hail Mary... Glory be...\n\n12. Jesus dies on the Cross\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nJesus gives His spirit into the Father's hands. Love has gone to the very end. Lord, may I never forget the price of my salvation. (Pause for a moment of silence.)\nOur Father... Hail Mary... Glory be...\n\n13. Jesus is taken down from the Cross\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nThe body of Jesus is laid in the arms of His Mother. Mary, comfort all who grieve the death of someone they love.\nOur Father... Hail Mary... Glory be...\n\n14. Jesus is laid in the tomb\nV. We adore Thee, O Christ, and we bless Thee.\nR. Because by Thy holy Cross Thou hast redeemed the world.\nThe stone is rolled across the tomb, and all is quiet. Yet this silence waits for Easter. Lord, in every darkness let me wait in hope for Your light.\nOur Father... Hail Mary... Glory be...\n\nClosing prayer\nLord Jesus, thank You for walking the way of the Cross for us. May Your suffering not be wasted on me. Unite my small sufferings to Yours, and bring me with You to the joy of the Resurrection. Amen.",
+    "ml": "കുരിശടയാളം വരച്ച് മനസ്താപപ്രകരണം ചൊല്ലി ആരംഭിക്കുക. ഓരോ സ്ഥലത്തും ഇടവകയിൽ പതിവുള്ള പ്രതിവചനം ചൊല്ലി, ധ്യാനം വായിച്ച്, ഒരു സ്വർഗ്ഗസ്ഥനായ പിതാവേ, ഒരു നന്മ നിറഞ്ഞ മറിയമേ, ഒരു ത്രിത്വസ്തുതി എന്നിവ ചൊല്ലുക.\n\nഒന്നാം സ്ഥലം: ഈശോ മരണത്തിനു വിധിക്കപ്പെടുന്നു\nഈശോ പീലാത്തോസിന്റെ മുമ്പിൽ മൗനമായി നിൽക്കുന്നു. എനിക്കുവേണ്ടി അന്യായമായ വിധി അവിടുന്നു സ്വീകരിക്കുന്നു. കർത്താവേ, അന്യായമായി വിധിക്കപ്പെടുമ്പോൾ കയ്പില്ലാതെ നിൽക്കാൻ എന്നെ സഹായിക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nരണ്ടാം സ്ഥലം: ഈശോ കുരിശു ചുമക്കുന്നു\nഭാരമുള്ള കുരിശ് ഈശോ നിരസിക്കുന്നില്ല; നമ്മോടുള്ള സ്നേഹത്താൽ അവിടുന്ന് അതിനെ സ്വീകരിക്കുന്നു. കർത്താവേ, പരാതികൂടാതെ എന്റെ അനുദിന കുരിശു ചുമക്കാൻ എന്നെ സഹായിക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nമൂന്നാം സ്ഥലം: ഈശോ ഒന്നാം പ്രാവശ്യം വീഴുന്നു\nക്ഷീണിതനും മുറിവേറ്റവനുമായ ഈശോ വീഴുന്നു. മുന്നോട്ടു പോകാനാവാത്ത അവസ്ഥ അവിടുന്ന് അറിയുന്നു. കർത്താവേ, ഞാൻ വീഴുമ്പോൾ എഴുന്നേറ്റ് വീണ്ടും അങ്ങയിൽ ആശ്രയിക്കാൻ എന്നെ സഹായിക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nനാലാം സ്ഥലം: ഈശോ തന്റെ അമ്മയെ കണ്ടുമുട്ടുന്നു\nമകന്റെ സഹനത്തിൽനിന്നു മറിയം മുഖം തിരിക്കുന്നില്ല. മൗനസ്നേഹത്തിൽ അവരുടെ കണ്ണുകൾ കണ്ടുമുട്ടുന്നു. അമ്മേ, ഞങ്ങളുടെ ദുഃഖങ്ങളിൽ എന്നോടും എന്റെ കുടുംബത്തോടും ചേർന്നുനിൽക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nഅഞ്ചാം സ്ഥലം: കിറേനക്കാരൻ ശിമയോൻ ഈശോയെ സഹായിക്കുന്നു\nനിർബന്ധത്താൽ സഹായിക്കാനെത്തിയ ശിമയോൻ ആ സഹായത്തിലൂടെ മിശിഹായെ കണ്ടുമുട്ടുന്നു. കർത്താവേ, ഭാരം ചുമക്കുന്ന എന്റെ ചുറ്റുമുള്ളവരെ കാണാനും സന്തോഷത്തോടെ സഹായിക്കാനും എന്റെ കണ്ണുകൾ തുറക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nആറാം സ്ഥലം: വെറോനിക്ക ഈശോയുടെ മുഖം തുടയ്ക്കുന്നു\nആൾക്കൂട്ടത്തിൽനിന്ന് ഒരു സ്ത്രീ ചെറിയൊരു കാരുണ്യം കാണിക്കാൻ മുന്നോട്ടുവരുന്നു. കർത്താവേ, മറ്റുള്ളവർ നോക്കിനിൽക്കുമ്പോഴും കരുണ കാണിക്കാൻ എനിക്കു ഭയമില്ലാതാകണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nഏഴാം സ്ഥലം: ഈശോ രണ്ടാം പ്രാവശ്യം വീഴുന്നു\nഅതേ കുരിശിനു കീഴിൽ ഈശോ വീണ്ടും വീഴുന്നു. കർത്താവേ, ഒരേ പാപങ്ങളിൽ ഞാൻ ആവർത്തിച്ചു വീഴുമ്പോൾ എന്നെ നിരാശനാകാൻ അനുവദിക്കരുതേ. അങ്ങയുടെ കരുണ അതിലും വലുതാണ്.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nഎട്ടാം സ്ഥലം: ഈശോ ജറുസലേം സ്ത്രീകളെ ആശ്വസിപ്പിക്കുന്നു\nസ്വന്തം വേദനയിലും ഈശോ മറ്റുള്ളവരെ ആശ്വസിപ്പിക്കുകയും മാനസാന്തരത്തിലേക്കു വിളിക്കുകയും ചെയ്യുന്നു. കർത്താവേ, എന്റെ കണ്ണീർ ഹൃദയപരിവർത്തനമായി മാറട്ടെ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nഒമ്പതാം സ്ഥലം: ഈശോ മൂന്നാം പ്രാവശ്യം വീഴുന്നു\nശക്തി ക്ഷയിച്ച ഈശോ വീണ്ടും വീഴുന്നു; എങ്കിലും അവിടുന്ന് എഴുന്നേൽക്കുന്നു. കർത്താവേ, മുന്നോട്ടു പോകാൻ കഴിയില്ലെന്നു തോന്നുന്ന എല്ലാവർക്കും ശക്തി നൽകണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nപത്താം സ്ഥലം: ഈശോയുടെ വസ്ത്രങ്ങൾ ഉരിഞ്ഞെടുക്കപ്പെടുന്നു\nഈശോയിൽനിന്ന് എല്ലാം എടുക്കപ്പെടുന്നു, വസ്ത്രവും മറ്റുള്ളവരുടെ മുമ്പിലുള്ള മാന്യതയും. കർത്താവേ, വസ്തുക്കളോടുള്ള ആസക്തിയിൽനിന്ന് എന്നെ മോചിപ്പിക്കണമേ; ഓരോ മനുഷ്യന്റെയും മഹത്വം മാനിക്കാൻ എന്നെ പഠിപ്പിക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nപതിനൊന്നാം സ്ഥലം: ഈശോ കുരിശിൽ തറയ്ക്കപ്പെടുന്നു\nസുഖപ്പെടുത്തുകയും ആശീർവദിക്കുകയും ചെയ്ത കരങ്ങൾ ആണികളാൽ തുളയ്ക്കപ്പെടുന്നു. തന്നെ വേദനിപ്പിക്കുന്നവർക്കുവേണ്ടി ഈശോ പ്രാർത്ഥിക്കുന്നു. കർത്താവേ, ക്ഷമിക്കാൻ എന്നെ പഠിപ്പിക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nപന്ത്രണ്ടാം സ്ഥലം: ഈശോ കുരിശിൽ മരിക്കുന്നു\nഈശോ തന്റെ ആത്മാവിനെ പിതാവിന്റെ കരങ്ങളിൽ സമർപ്പിക്കുന്നു. സ്നേഹം അതിന്റെ അവസാനംവരെ എത്തിയിരിക്കുന്നു. കർത്താവേ, എന്റെ രക്ഷയുടെ വില ഞാൻ ഒരിക്കലും മറക്കാതിരിക്കട്ടെ. (അല്പസമയം മൗനമായി പ്രാർത്ഥിക്കുക.)\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nപതിമൂന്നാം സ്ഥലം: ഈശോയുടെ ശരീരം കുരിശിൽനിന്ന് ഇറക്കുന്നു\nഈശോയുടെ ശരീരം അമ്മയുടെ കരങ്ങളിൽ കിടത്തപ്പെടുന്നു. മറിയമേ, പ്രിയപ്പെട്ടവരുടെ മരണത്തിൽ ദുഃഖിക്കുന്ന എല്ലാവരെയും ആശ്വസിപ്പിക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nപതിനാലാം സ്ഥലം: ഈശോയെ കല്ലറയിൽ സംസ്കരിക്കുന്നു\nകല്ലറയുടെ വാതിൽക്കൽ കല്ലുരുട്ടിവയ്ക്കപ്പെടുന്നു; എല്ലാം നിശ്ശബ്ദമാകുന്നു. എങ്കിലും ഈ നിശ്ശബ്ദത ഉയിർപ്പിനായി കാത്തിരിക്കുന്നു. കർത്താവേ, ഏത് അന്ധകാരത്തിലും അങ്ങയുടെ പ്രകാശത്തിനായി പ്രത്യാശയോടെ കാത്തിരിക്കാൻ എന്നെ സഹായിക്കണമേ.\nസ്വർഗ്ഗസ്ഥനായ പിതാവേ... നന്മ നിറഞ്ഞ മറിയമേ... ത്രിത്വസ്തുതി...\n\nസമാപനപ്രാർത്ഥന\nകർത്താവായ ഈശോയേ, ഞങ്ങൾക്കുവേണ്ടി കുരിശിന്റെ വഴി നടന്നതിനു നന്ദി. അങ്ങയുടെ സഹനം എന്നിൽ വ്യർത്ഥമാകാതിരിക്കട്ടെ. എന്റെ ചെറിയ സഹനങ്ങളെ അങ്ങയുടേതിനോടു ചേർത്ത് ഉയിർപ്പിന്റെ സന്തോഷത്തിലേക്ക് എന്നെ നയിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "The fourteen traditional stations with the customary versicle; the short meditations and the closing prayer are composed for this app. The Malayalam leaves out the versicle: use the wording customary in your parish. Kerala parishes also use their own well-known Malayalam Way of the Cross.",
+    "ml": "പരമ്പരാഗതമായ പതിനാലു സ്ഥലങ്ങൾ. ധ്യാനങ്ങളും സമാപനപ്രാർത്ഥനയും ഈ ആപ്പിനുവേണ്ടി രചിച്ചതാണ്. ഓരോ സ്ഥലത്തെയും പ്രതിവചനം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിൽ പതിവുള്ള രൂപം ഉപയോഗിക്കുക. ഇടവകകളിൽ ഉപയോഗിക്കുന്ന പ്രസിദ്ധമായ മലയാളം കുരിശിന്റെ വഴിയും ചൊല്ലാവുന്നതാണ്."
+   }
+  },
+  {
+   "id": "litany_loreto",
+   "group": "litanies",
+   "title": {
+    "en": "Litany of the Blessed Virgin Mary (Loreto)",
+    "ml": "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ ലുത്തിനിയ"
+   },
+   "text": {
+    "en": "Lord, have mercy. Lord, have mercy.\nChrist, have mercy. Christ, have mercy.\nLord, have mercy. Lord, have mercy.\nChrist, hear us. Christ, graciously hear us.\nGod the Father of heaven, have mercy on us.\nGod the Son, Redeemer of the world, have mercy on us.\nGod the Holy Spirit, have mercy on us.\nHoly Trinity, one God, have mercy on us.\n\nHoly Mary, pray for us.\nHoly Mother of God, pray for us.\nHoly Virgin of virgins, pray for us.\nMother of Christ, pray for us.\nMother of the Church, pray for us.\nMother of mercy, pray for us.\nMother of divine grace, pray for us.\nMother of hope, pray for us.\nMother most pure, pray for us.\nMother most chaste, pray for us.\nMother inviolate, pray for us.\nMother undefiled, pray for us.\nMother most amiable, pray for us.\nMother most admirable, pray for us.\nMother of good counsel, pray for us.\nMother of our Creator, pray for us.\nMother of our Saviour, pray for us.\nVirgin most prudent, pray for us.\nVirgin most venerable, pray for us.\nVirgin most renowned, pray for us.\nVirgin most powerful, pray for us.\nVirgin most merciful, pray for us.\nVirgin most faithful, pray for us.\nMirror of justice, pray for us.\nSeat of wisdom, pray for us.\nCause of our joy, pray for us.\nSpiritual vessel, pray for us.\nVessel of honour, pray for us.\nSingular vessel of devotion, pray for us.\nMystical rose, pray for us.\nTower of David, pray for us.\nTower of ivory, pray for us.\nHouse of gold, pray for us.\nArk of the covenant, pray for us.\nGate of heaven, pray for us.\nMorning star, pray for us.\nHealth of the sick, pray for us.\nRefuge of sinners, pray for us.\nSolace of migrants, pray for us.\nComfort of the afflicted, pray for us.\nHelp of Christians, pray for us.\nQueen of Angels, pray for us.\nQueen of Patriarchs, pray for us.\nQueen of Prophets, pray for us.\nQueen of Apostles, pray for us.\nQueen of Martyrs, pray for us.\nQueen of Confessors, pray for us.\nQueen of Virgins, pray for us.\nQueen of all Saints, pray for us.\nQueen conceived without original sin, pray for us.\nQueen assumed into heaven, pray for us.\nQueen of the most holy Rosary, pray for us.\nQueen of families, pray for us.\nQueen of peace, pray for us.\n\nLamb of God, who takest away the sins of the world, spare us, O Lord.\nLamb of God, who takest away the sins of the world, graciously hear us, O Lord.\nLamb of God, who takest away the sins of the world, have mercy on us.\n\nV. Pray for us, O holy Mother of God.\nR. That we may be made worthy of the promises of Christ.\n\nLet us pray.\nGrant, we beseech Thee, O Lord God, that we Thy servants may enjoy perpetual health of mind and body; and by the glorious intercession of the Blessed Mary, ever Virgin, be delivered from present sorrow and obtain eternal joy. Through Christ our Lord. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Traditional English wording, including the invocations added by recent Popes (Mother of the Church, Mother of mercy, Mother of hope, Solace of migrants, Queen of families). Often prayed after the Rosary. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ജപമാലയ്ക്കു ശേഷം ചൊല്ലുന്നതു പതിവാണ്. മലയാളത്തിൽ ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകത്തിലെ പാഠം ഉപയോഗിക്കുക. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "litany_sacred_heart",
+   "group": "litanies",
+   "title": {
+    "en": "Litany of the Sacred Heart of Jesus",
+    "ml": "ഈശോയുടെ തിരുഹൃദയത്തിന്റെ ലുത്തിനിയ"
+   },
+   "text": {
+    "en": "Lord, have mercy. Lord, have mercy.\nChrist, have mercy. Christ, have mercy.\nLord, have mercy. Lord, have mercy.\nChrist, hear us. Christ, graciously hear us.\nGod the Father of heaven, have mercy on us.\nGod the Son, Redeemer of the world, have mercy on us.\nGod the Holy Spirit, have mercy on us.\nHoly Trinity, one God, have mercy on us.\n\nHeart of Jesus, Son of the Eternal Father, have mercy on us.\nHeart of Jesus, formed by the Holy Spirit in the womb of the Virgin Mother, have mercy on us.\nHeart of Jesus, substantially united to the Word of God, have mercy on us.\nHeart of Jesus, of infinite majesty, have mercy on us.\nHeart of Jesus, sacred temple of God, have mercy on us.\nHeart of Jesus, tabernacle of the Most High, have mercy on us.\nHeart of Jesus, house of God and gate of heaven, have mercy on us.\nHeart of Jesus, burning furnace of charity, have mercy on us.\nHeart of Jesus, abode of justice and love, have mercy on us.\nHeart of Jesus, full of goodness and love, have mercy on us.\nHeart of Jesus, abyss of all virtues, have mercy on us.\nHeart of Jesus, most worthy of all praise, have mercy on us.\nHeart of Jesus, king and centre of all hearts, have mercy on us.\nHeart of Jesus, in whom are all the treasures of wisdom and knowledge, have mercy on us.\nHeart of Jesus, in whom dwells the fullness of divinity, have mercy on us.\nHeart of Jesus, in whom the Father was well pleased, have mercy on us.\nHeart of Jesus, of whose fullness we have all received, have mercy on us.\nHeart of Jesus, desire of the everlasting hills, have mercy on us.\nHeart of Jesus, patient and most merciful, have mercy on us.\nHeart of Jesus, enriching all who invoke Thee, have mercy on us.\nHeart of Jesus, fountain of life and holiness, have mercy on us.\nHeart of Jesus, propitiation for our sins, have mercy on us.\nHeart of Jesus, loaded down with opprobrium, have mercy on us.\nHeart of Jesus, bruised for our offences, have mercy on us.\nHeart of Jesus, obedient unto death, have mercy on us.\nHeart of Jesus, pierced with a lance, have mercy on us.\nHeart of Jesus, source of all consolation, have mercy on us.\nHeart of Jesus, our life and resurrection, have mercy on us.\nHeart of Jesus, our peace and reconciliation, have mercy on us.\nHeart of Jesus, victim for our sins, have mercy on us.\nHeart of Jesus, salvation of those who trust in Thee, have mercy on us.\nHeart of Jesus, hope of those who die in Thee, have mercy on us.\nHeart of Jesus, delight of all the saints, have mercy on us.\n\nLamb of God, who takest away the sins of the world, spare us, O Lord.\nLamb of God, who takest away the sins of the world, graciously hear us, O Lord.\nLamb of God, who takest away the sins of the world, have mercy on us.\n\nV. Jesus, meek and humble of heart.\nR. Make our hearts like unto Thine.\n\nLet us pray.\nAlmighty and everlasting God, look upon the Heart of Thy most beloved Son and upon the praises and satisfaction which He offers Thee in the name of sinners; and to those who implore Thy mercy, in Thy great goodness, grant forgiveness in the name of the same Jesus Christ, Thy Son, who liveth and reigneth with Thee for ever and ever. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "Traditional English wording. Especially prayed in June, the month of the Sacred Heart, and on First Fridays. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "തിരുഹൃദയമാസമായ ജൂണിലും ആദ്യവെള്ളിയാഴ്ചകളിലും പ്രത്യേകമായി ചൊല്ലുന്നു. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "litany_saints",
+   "group": "litanies",
+   "title": {
+    "en": "Litany of the Saints (short form)",
+    "ml": "വിശുദ്ധരുടെ ലുത്തിനിയ (ചുരുക്കം)"
+   },
+   "text": {
+    "en": "Lord, have mercy. Lord, have mercy.\nChrist, have mercy. Christ, have mercy.\nLord, have mercy. Lord, have mercy.\n\nHoly Mary, Mother of God, pray for us.\nSaint Michael, pray for us.\nHoly Angels of God, pray for us.\nSaint John the Baptist, pray for us.\nSaint Joseph, pray for us.\nSaint Peter and Saint Paul, pray for us.\nSaint Andrew, pray for us.\nSaint John, pray for us.\nSaint Thomas, pray for us.\nSaint Mary Magdalene, pray for us.\nSaint Stephen, pray for us.\nSaint Ignatius of Antioch, pray for us.\nSaint Lawrence, pray for us.\nSaint Perpetua and Saint Felicity, pray for us.\nSaint Agnes, pray for us.\nSaint George, pray for us.\nSaint Gregory, pray for us.\nSaint Augustine, pray for us.\nSaint Athanasius, pray for us.\nSaint Basil, pray for us.\nSaint Ephrem, pray for us.\nSaint Martin, pray for us.\nSaint Benedict, pray for us.\nSaint Francis and Saint Dominic, pray for us.\nSaint Francis Xavier, pray for us.\nSaint John Vianney, pray for us.\nSaint Catherine of Siena, pray for us.\nSaint Teresa of Avila, pray for us.\nSaint Alphonsa, pray for us.\nSaint Kuriakose Elias Chavara, pray for us.\nSaint Euphrasia, pray for us.\nSaint Mariam Thresia, pray for us.\nAll holy men and women, saints of God, pray for us.\n\nBe merciful, spare us, O Lord.\nBe merciful, graciously hear us, O Lord.\nFrom all evil, O Lord, deliver us.\nFrom all sin, O Lord, deliver us.\nFrom everlasting death, O Lord, deliver us.\nThrough the mystery of Thy holy Incarnation, O Lord, deliver us.\nThrough Thy death and burial, O Lord, deliver us.\nThrough Thy holy Resurrection, O Lord, deliver us.\nThrough Thy admirable Ascension, O Lord, deliver us.\nThrough the coming of the Holy Spirit, the Paraclete, O Lord, deliver us.\n\nWe sinners, we beseech Thee, hear us.\nThat Thou wouldst spare us, we beseech Thee, hear us.\nThat Thou wouldst bring us to true repentance, we beseech Thee, hear us.\nThat Thou wouldst preserve our families and our Church in Thy holy service, we beseech Thee, hear us.\n\nJesus, Son of the living God, we beseech Thee, hear us.\nChrist, hear us. Christ, graciously hear us.",
+    "ml": ""
+   },
+   "note": {
+    "en": "A shortened form of the traditional litany. The choice of saints, including the saints of Kerala, is made for this app. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "പരമ്പരാഗത ലുത്തിനിയയുടെ ചുരുക്കരൂപം. കേരളത്തിലെ വിശുദ്ധർ ഉൾപ്പെടെയുള്ള വിശുദ്ധരുടെ തിരഞ്ഞെടുപ്പ് ഈ ആപ്പിനുവേണ്ടി ചെയ്തതാണ്. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "st_joseph",
+   "group": "saints",
+   "title": {
+    "en": "Prayer to Saint Joseph (To thee, O blessed Joseph)",
+    "ml": "വിശുദ്ധ യൗസേപ്പിനോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "To thee, O blessed Joseph, do we come in our tribulation, and having implored the help of thy most holy Spouse, we confidently invoke thy patronage also. Through that charity which bound thee to the Immaculate Virgin Mother of God, and through the paternal love with which thou didst embrace the Child Jesus, we humbly beg thee graciously to regard the inheritance which Jesus Christ has purchased by His Blood, and with thy power and strength to aid us in our necessities.\nO most watchful guardian of the Holy Family, defend the chosen children of Jesus Christ; O most loving father, ward off from us every contagion of error and corrupting influence; O our most mighty protector, be kind to us, and from heaven assist us in our struggle with the power of darkness. As once thou didst rescue the Child Jesus from deadly peril, so now protect God's holy Church from the snares of the enemy and from all adversity. Shield each one of us by thy constant protection, so that, supported by thy example and thy aid, we may be able to live piously, to die holily, and to obtain eternal happiness in heaven. Amen.",
+    "ml": ""
+   },
+   "note": {
+    "en": "From Pope Leo XIII's encyclical Quamquam pluries (1889). Customarily prayed in March, the month of Saint Joseph, and after the Rosary in October. Feast: 19 March. The customary Malayalam wording is not included here; please use a parish prayer book.",
+    "ml": "ലിയോ പതിമൂന്നാമൻ മാർപാപ്പ (1889). വിശുദ്ധ യൗസേപ്പിന്റെ മാസമായ മാർച്ചിൽ ചൊല്ലുന്നതു പതിവാണ്. തിരുനാൾ: മാർച്ച് 19. ഈ പ്രാർത്ഥനയുടെ പതിവു മലയാളം പാഠം ഇവിടെ ചേർത്തിട്ടില്ല; ഇടവകയിലെ പ്രാർത്ഥനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "st_thomas",
+   "group": "saints",
+   "title": {
+    "en": "Prayer to Saint Thomas the Apostle",
+    "ml": "മാർ തോമാശ്ലീഹായോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "\"My Lord and my God!\" (John 20:28)\n\nSaint Thomas, Apostle of India and our father in faith, you touched the wounds of the risen Lord and proclaimed Him your Lord and your God. Pray for us, that we may hold firmly to the faith you brought to our land, that our doubts may become deeper faith, and that we may be ready, as you were, to go with Jesus even to death. Pray for the Syro-Malabar Church and for all the Thomas Christians, that we may be one in faith and love. Amen.",
+    "ml": "\"എന്റെ കർത്താവേ, എന്റെ ദൈവമേ!\" (യോഹന്നാൻ 20:28)\n\nഭാരതത്തിന്റെ അപ്പസ്തോലനും വിശ്വാസത്തിൽ ഞങ്ങളുടെ പിതാവുമായ മാർ തോമാശ്ലീഹായേ, ഉയിർത്ത കർത്താവിന്റെ മുറിവുകൾ സ്പർശിച്ച് അവിടുത്തെ നിന്റെ കർത്താവും ദൈവവുമായി നീ ഏറ്റുപറഞ്ഞു. ഞങ്ങളുടെ നാട്ടിലേക്കു നീ കൊണ്ടുവന്ന വിശ്വാസത്തിൽ ഞങ്ങൾ ഉറച്ചുനിൽക്കാനും, ഞങ്ങളുടെ സംശയങ്ങൾ ആഴമുള്ള വിശ്വാസമായി മാറാനും, നിന്നെപ്പോലെ ഈശോയോടുകൂടെ മരണംവരെ പോകാൻ ഒരുങ്ങിയിരിക്കാനും ഞങ്ങൾക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. സീറോ മലബാർ സഭയും എല്ലാ മാർത്തോമ്മാ ക്രിസ്ത്യാനികളും വിശ്വാസത്തിലും സ്നേഹത്തിലും ഒന്നായിരിക്കാൻ പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "The opening words are the Apostle's own confession in the Gospel; the prayer is composed for this app. Feast (Dukrana): 3 July.",
+    "ml": "ആദ്യവാക്യം സുവിശേഷത്തിലെ ശ്ലീഹായുടെ വിശ്വാസപ്രഖ്യാപനമാണ്; പ്രാർത്ഥന ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. ദുക്റാന തിരുനാൾ: ജൂലൈ 3."
+   }
+  },
+  {
+   "id": "st_alphonsa",
+   "group": "saints",
+   "title": {
+    "en": "Prayer to Saint Alphonsa",
+    "ml": "വിശുദ്ധ അൽഫോൻസാമ്മയോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Saint Alphonsa, you suffered much in body and spirit, and offered it all to Jesus with a quiet and joyful heart. Pray for us who are sick, in pain, or misunderstood, that we may bear our crosses with patience and love, and find in Jesus our strength and our peace. Amen.",
+    "ml": "വിശുദ്ധ അൽഫോൻസാമ്മേ, ശരീരത്തിലും മനസ്സിലും നീ ഏറെ സഹിച്ചു; അതെല്ലാം ശാന്തവും സന്തോഷപൂർണ്ണവുമായ ഹൃദയത്തോടെ ഈശോയ്ക്കു സമർപ്പിച്ചു. രോഗികളും വേദനിക്കുന്നവരും തെറ്റിദ്ധരിക്കപ്പെട്ടവരുമായ ഞങ്ങൾ ക്ഷമയോടും സ്നേഹത്തോടുംകൂടെ ഞങ്ങളുടെ കുരിശുകൾ വഹിക്കാനും, ഈശോയിൽ ശക്തിയും സമാധാനവും കണ്ടെത്താനും ഞങ്ങൾക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. Saint Alphonsa of the Immaculate Conception (1910-1946), a Franciscan Clarist sister of Bharananganam, was the first woman of India to be canonised (2008). Feast: 28 July.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. ഭരണങ്ങാനത്തെ ക്ലാരിസ്റ്റ് സന്യാസിനിയായിരുന്ന വിശുദ്ധ അൽഫോൻസാ (1910-1946) ഭാരതത്തിൽനിന്നു വിശുദ്ധയായി പ്രഖ്യാപിക്കപ്പെട്ട ആദ്യ വനിതയാണ് (2008). തിരുനാൾ: ജൂലൈ 28."
+   }
+  },
+  {
+   "id": "st_chavara",
+   "group": "saints",
+   "title": {
+    "en": "Prayer to Saint Kuriakose Elias Chavara",
+    "ml": "വിശുദ്ധ ചാവറയച്ചനോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Saint Kuriakose Elias Chavara, you loved the Church of Kerala and served it with wisdom and zeal. You opened schools for all, renewed the life of families, and taught that a good family is a reflection of heaven. Pray for our families, that they may be places of prayer, love and learning, and pray for the Church, that it may be holy and united. Amen.",
+    "ml": "വിശുദ്ധ ചാവറ കുര്യാക്കോസ് ഏലിയാസച്ചാ, കേരളസഭയെ സ്നേഹിച്ച് ജ്ഞാനത്തോടും തീക്ഷ്ണതയോടുംകൂടെ അങ്ങ് സേവിച്ചു. എല്ലാവർക്കുമായി പള്ളിക്കൂടങ്ങൾ തുറക്കുകയും കുടുംബങ്ങളുടെ ജീവിതം നവീകരിക്കുകയും ചെയ്തു. ഞങ്ങളുടെ കുടുംബങ്ങൾ പ്രാർത്ഥനയുടെയും സ്നേഹത്തിന്റെയും അറിവിന്റെയും ഇടങ്ങളാകാനും, സഭ വിശുദ്ധിയിലും ഐക്യത്തിലും വളരാനും ഞങ്ങൾക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. Saint Kuriakose Elias Chavara (1805-1871), priest, co-founder of the Carmelites of Mary Immaculate (CMI) and founder of the Congregation of the Mother of Carmel (CMC); canonised 2014. Feast: 3 January.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. വിശുദ്ധ ചാവറ കുര്യാക്കോസ് ഏലിയാസച്ചൻ (1805-1871): സി.എം.ഐ. സന്യാസസഭയുടെ സ്ഥാപകരിലൊരാളും സി.എം.സി. സന്യാസിനീസഭയുടെ സ്ഥാപകനും; 2014-ൽ വിശുദ്ധനായി പ്രഖ്യാപിക്കപ്പെട്ടു. തിരുനാൾ: ജനുവരി 3."
+   }
+  },
+  {
+   "id": "st_mariam_thresia",
+   "group": "saints",
+   "title": {
+    "en": "Prayer to Saint Mariam Thresia",
+    "ml": "വിശുദ്ധ മറിയം ത്രേസ്യയോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Saint Mariam Thresia, you went out to families in trouble, cared for the sick and the poor, and brought them the love of the Holy Family. Pray for families that are hurting or divided, that they may find healing, peace and the presence of Jesus, Mary and Joseph in their home. Amen.",
+    "ml": "വിശുദ്ധ മറിയം ത്രേസ്യേ, ക്ലേശിക്കുന്ന കുടുംബങ്ങളിലേക്കു നീ ചെന്നു; രോഗികളെയും ദരിദ്രരെയും പരിചരിച്ച് തിരുക്കുടുംബത്തിന്റെ സ്നേഹം അവർക്കു പകർന്നു. മുറിവേറ്റതും ഭിന്നിച്ചതുമായ കുടുംബങ്ങൾക്കു സൗഖ്യവും സമാധാനവും ലഭിക്കാനും, ഈശോയും മറിയവും യൗസേപ്പും അവരുടെ ഭവനത്തിൽ വസിക്കാനും പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. Saint Mariam Thresia Chiramel Mankidiyan (1876-1926) founded the Congregation of the Holy Family; canonised 2019. Feast: 8 June.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. വിശുദ്ധ മറിയം ത്രേസ്യ ചിറമ്മൽ മങ്കിടിയാൻ (1876-1926) തിരുക്കുടുംബ സന്യാസിനീസഭയുടെ സ്ഥാപകയാണ്; 2019-ൽ വിശുദ്ധയായി പ്രഖ്യാപിക്കപ്പെട്ടു. തിരുനാൾ: ജൂൺ 8."
+   }
+  },
+  {
+   "id": "st_euphrasia",
+   "group": "saints",
+   "title": {
+    "en": "Prayer to Saint Euphrasia",
+    "ml": "വിശുദ്ധ എവുപ്രാസ്യാമ്മയോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Saint Euphrasia, praying mother, you spent long hours before the Blessed Sacrament and carried the needs of others to Jesus. Teach us to pray with love and perseverance, and pray for all who have asked us to remember them in prayer. Amen.",
+    "ml": "പ്രാർത്ഥിക്കുന്ന അമ്മയായ വിശുദ്ധ എവുപ്രാസ്യാമ്മേ, ദിവ്യകാരുണ്യസന്നിധിയിൽ ഏറെ നേരം ചെലവഴിച്ച് മറ്റുള്ളവരുടെ ആവശ്യങ്ങൾ നീ ഈശോയുടെ പക്കൽ സമർപ്പിച്ചു. സ്നേഹത്തോടും സ്ഥിരോത്സാഹത്തോടുംകൂടെ പ്രാർത്ഥിക്കാൻ ഞങ്ങളെ പഠിപ്പിക്കണമേ. ഞങ്ങളുടെ പ്രാർത്ഥന ചോദിച്ച എല്ലാവർക്കുംവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. Saint Euphrasia of the Sacred Heart of Jesus (1877-1952), a sister of the Congregation of the Mother of Carmel, known as the praying mother; canonised 2014. Feast: 29 August.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. \"പ്രാർത്ഥിക്കുന്ന അമ്മ\" എന്നറിയപ്പെടുന്ന വിശുദ്ധ എവുപ്രാസ്യ (1877-1952) സി.എം.സി. സന്യാസിനിയായിരുന്നു; 2014-ൽ വിശുദ്ധയായി പ്രഖ്യാപിക്കപ്പെട്ടു. തിരുനാൾ: ഓഗസ്റ്റ് 29."
+   }
+  },
+  {
+   "id": "st_george",
+   "group": "saints",
+   "title": {
+    "en": "Prayer to Saint George",
+    "ml": "വിശുദ്ധ ഗീവർഗീസിനോടുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Saint George, faithful soldier of Christ, you gave your life rather than deny your faith. Pray for us, that we may have courage to stand firm against evil, to protect the weak, and to bear witness to Jesus without fear. Amen.",
+    "ml": "ക്രിസ്തുവിന്റെ വിശ്വസ്ത പടയാളിയായ വിശുദ്ധ ഗീവർഗീസേ, വിശ്വാസം ത്യജിക്കുന്നതിനേക്കാൾ ജീവൻ നൽകാൻ നീ തയ്യാറായി. തിന്മയ്ക്കെതിരെ ഉറച്ചുനിൽക്കാനും ബലഹീനരെ സംരക്ഷിക്കാനും ഭയമില്ലാതെ ഈശോയ്ക്കു സാക്ഷ്യം വഹിക്കാനുമുള്ള ധൈര്യത്തിനായി ഞങ്ങൾക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. Saint George, martyr (died about 303), is patron of many churches in Kerala. Feast: 23 April.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. രക്തസാക്ഷിയായ വിശുദ്ധ ഗീവർഗീസ് കേരളത്തിലെ അനേകം ദേവാലയങ്ങളുടെ മദ്ധ്യസ്ഥനാണ്. തിരുനാൾ: ഏപ്രിൽ 23."
+   }
+  },
+  {
+   "id": "for_family",
+   "group": "family_needs",
+   "title": {
+    "en": "Prayer for the family",
+    "ml": "കുടുംബത്തിനുവേണ്ടിയുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Lord Jesus, You lived in the home of Nazareth with Mary and Joseph. Bless our family. Make our home a place of prayer, kindness and forgiveness. Keep us together in love, help us to bear with one another, and protect each one of us, those who are near and those who are far away. Holy Family of Nazareth, pray for us. Amen.",
+    "ml": "കർത്താവായ ഈശോയേ, നസ്രത്തിലെ ഭവനത്തിൽ മറിയത്തോടും യൗസേപ്പിനോടുംകൂടെ അങ്ങു ജീവിച്ചു. ഞങ്ങളുടെ കുടുംബത്തെ അനുഗ്രഹിക്കണമേ. ഞങ്ങളുടെ ഭവനം പ്രാർത്ഥനയുടെയും ദയയുടെയും ക്ഷമയുടെയും ഇടമാക്കണമേ. ഞങ്ങളെ സ്നേഹത്തിൽ ഒന്നിച്ചുനിർത്തണമേ; പരസ്പരം സഹിക്കാൻ ഞങ്ങളെ സഹായിക്കണമേ; അടുത്തുള്ളവരെയും അകലെയുള്ളവരെയും ഞങ്ങളിൽ ഓരോരുത്തരെയും കാത്തുകൊള്ളണമേ. നസ്രത്തിലെ തിരുക്കുടുംബമേ, ഞങ്ങൾക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "for_parents",
+   "group": "family_needs",
+   "title": {
+    "en": "Prayer for parents",
+    "ml": "മാതാപിതാക്കൾക്കുവേണ്ടിയുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Heavenly Father, thank You for my parents and for all they have given me. Reward their love and sacrifices. Give them health, peace and joy, strength in their old age, and comfort in their worries. Help me to honour them, to be patient with them, and to care for them as they cared for me. Amen.",
+    "ml": "സ്വർഗ്ഗസ്ഥനായ പിതാവേ, എന്റെ മാതാപിതാക്കൾക്കും അവർ എനിക്കു നൽകിയ എല്ലാറ്റിനും നന്ദി. അവരുടെ സ്നേഹത്തിനും ത്യാഗങ്ങൾക്കും പ്രതിഫലം നൽകണമേ. അവർക്ക് ആരോഗ്യവും സമാധാനവും സന്തോഷവും, വാർദ്ധക്യത്തിൽ ശക്തിയും, ആകുലതകളിൽ ആശ്വാസവും നൽകണമേ. അവരെ ബഹുമാനിക്കാനും അവരോടു ക്ഷമയോടെ പെരുമാറാനും, അവർ എന്നെ പരിചരിച്ചതുപോലെ അവരെ പരിചരിക്കാനും എന്നെ സഹായിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "for_children",
+   "group": "family_needs",
+   "title": {
+    "en": "Prayer for children",
+    "ml": "മക്കൾക്കുവേണ്ടിയുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Loving Father, You have entrusted these children to us. Keep them safe in body and soul. Let them grow, like Jesus, in wisdom and grace before You and all people. Guard them from evil, give them good friends, and help them to find and follow the path You have chosen for them. Give us, their parents, patience, wisdom and a living faith to pass on. Amen.",
+    "ml": "സ്നേഹനിധിയായ പിതാവേ, ഈ മക്കളെ അങ്ങ് ഞങ്ങളെ ഏല്പിച്ചിരിക്കുന്നു. ശരീരത്തിലും ആത്മാവിലും അവരെ സുരക്ഷിതരായി കാത്തുകൊള്ളണമേ. ഈശോയെപ്പോലെ ജ്ഞാനത്തിലും ദൈവത്തിന്റെയും മനുഷ്യരുടെയും പ്രീതിയിലും അവർ വളരട്ടെ. തിന്മയിൽനിന്ന് അവരെ സംരക്ഷിക്കണമേ; നല്ല സുഹൃത്തുക്കളെ നൽകണമേ; അങ്ങ് അവർക്കായി ഒരുക്കിയ വഴി കണ്ടെത്തി പിന്തുടരാൻ അവരെ സഹായിക്കണമേ. മാതാപിതാക്കളായ ഞങ്ങൾക്ക് ക്ഷമയും ജ്ഞാനവും, പകർന്നുനൽകാൻ ജീവനുള്ള വിശ്വാസവും നൽകണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "for_work",
+   "group": "family_needs",
+   "title": {
+    "en": "Prayer before work",
+    "ml": "ജോലിക്കു മുമ്പുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Lord, I offer You the work of this day. Help me to do it honestly and well, to be fair and kind to the people I work with, and to stay calm under pressure. Bless the work of my hands and let it serve my family and others. Saint Joseph the Worker, pray for me. Amen.",
+    "ml": "കർത്താവേ, ഇന്നത്തെ ജോലി ഞാൻ അങ്ങേയ്ക്കു സമർപ്പിക്കുന്നു. അതു സത്യസന്ധമായും നന്നായും ചെയ്യാനും, കൂടെ ജോലി ചെയ്യുന്നവരോടു നീതിയോടും ദയയോടുംകൂടെ പെരുമാറാനും, സമ്മർദ്ദത്തിലും ശാന്തനായിരിക്കാനും എന്നെ സഹായിക്കണമേ. എന്റെ കൈകളുടെ അധ്വാനത്തെ അനുഗ്രഹിക്കണമേ; അത് എന്റെ കുടുംബത്തിനും മറ്റുള്ളവർക്കും പ്രയോജനപ്പെടട്ടെ. തൊഴിലാളിയായ വിശുദ്ധ യൗസേപ്പേ, എനിക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "for_travel",
+   "group": "family_needs",
+   "title": {
+    "en": "Prayer before a journey",
+    "ml": "യാത്രയ്ക്കു മുമ്പുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Lord, You walked the roads of Galilee with Your disciples. Go with me on this journey. Keep me and all who travel with me safe from accident and harm, give patience and care to those who drive, and bring us home in peace. Holy Angels, guard us on the way. Amen.",
+    "ml": "കർത്താവേ, ശിഷ്യന്മാരോടുകൂടെ ഗലീലിയിലെ വഴികളിലൂടെ അങ്ങു നടന്നു. ഈ യാത്രയിൽ എന്നോടുകൂടെ ആയിരിക്കണമേ. എന്നെയും എന്നോടൊപ്പം യാത്ര ചെയ്യുന്ന എല്ലാവരെയും അപകടങ്ങളിൽനിന്നും ആപത്തുകളിൽനിന്നും കാത്തുകൊള്ളണമേ. വാഹനം ഓടിക്കുന്നവർക്കു ക്ഷമയും ശ്രദ്ധയും നൽകണമേ. ഞങ്ങളെ സമാധാനത്തോടെ തിരികെ വീട്ടിലെത്തിക്കണമേ. കാവൽമാലാഖമാരേ, വഴിയിൽ ഞങ്ങളെ സംരക്ഷിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "for_the_sick",
+   "group": "family_needs",
+   "title": {
+    "en": "Prayer for the sick",
+    "ml": "രോഗികൾക്കുവേണ്ടിയുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Lord Jesus, You healed the sick who came to You and had compassion on all who suffered. Look with love on (name) in this illness. If it is Your will, restore health of body and mind; in every case give strength, courage and peace. Bless the doctors, nurses and all who care for them. Mary, health of the sick, pray for us. Amen.",
+    "ml": "കർത്താവായ ഈശോയേ, അങ്ങയുടെ അടുക്കൽ വന്ന രോഗികളെ അങ്ങു സുഖപ്പെടുത്തി; സഹിക്കുന്ന എല്ലാവരോടും അലിവു കാണിച്ചു. രോഗിയായിരിക്കുന്ന ഞങ്ങളുടെ പ്രിയപ്പെട്ട (പേര്) എന്ന വ്യക്തിയെ സ്നേഹത്തോടെ കടാക്ഷിക്കണമേ. അങ്ങയുടെ തിരുമനസ്സെങ്കിൽ ശരീരത്തിനും മനസ്സിനും സൗഖ്യം നൽകണമേ; എല്ലാ സാഹചര്യത്തിലും ശക്തിയും ധൈര്യവും സമാധാനവും നൽകണമേ. ഡോക്ടർമാരെയും നഴ്സുമാരെയും അവരെ പരിചരിക്കുന്ന എല്ലാവരെയും അനുഗ്രഹിക്കണമേ. രോഗികളുടെ ആരോഗ്യമായ മറിയമേ, ഞങ്ങൾക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app. The Church also has the sacrament of the Anointing of the Sick: ask a priest.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്. രോഗീലേപനം എന്ന കൂദാശയ്ക്കായി വൈദികനെ സമീപിക്കുക."
+   }
+  },
+  {
+   "id": "for_exams",
+   "group": "family_needs",
+   "title": {
+    "en": "Prayer before studies and exams",
+    "ml": "പഠനത്തിനും പരീക്ഷയ്ക്കും മുമ്പുള്ള പ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "Come, Holy Spirit, Spirit of wisdom. Clear my mind and calm my heart. Help me to remember what I have learned, to understand the questions, and to write honestly and well. Take away my fear. Whatever the result, let me trust that You are with me and that my worth is in Your love. Amen.",
+    "ml": "ജ്ഞാനത്തിന്റെ ആത്മാവായ പരിശുദ്ധാത്മാവേ, വരണമേ. എന്റെ മനസ്സിനെ തെളിയിക്കുകയും ഹൃദയത്തെ ശാന്തമാക്കുകയും ചെയ്യണമേ. പഠിച്ചവ ഓർമ്മിക്കാനും ചോദ്യങ്ങൾ മനസ്സിലാക്കാനും സത്യസന്ധമായും നന്നായും എഴുതാനും എന്നെ സഹായിക്കണമേ. എന്റെ ഭയം നീക്കണമേ. ഫലം എന്തുതന്നെയായാലും അങ്ങ് എന്നോടുകൂടെയുണ്ടെന്നും എന്റെ വില അങ്ങയുടെ സ്നേഹത്തിലാണെന്നും വിശ്വസിക്കാൻ എനിക്കു കൃപ നൽകണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "sm_greeting",
+   "group": "syro_malabar",
+   "title": {
+    "en": "The Christian greeting (Praise be to Jesus Christ)",
+    "ml": "ഈശോമിശിഹായ്ക്കു സ്തുതിയായിരിക്കട്ടെ"
+   },
+   "text": {
+    "en": "Praise be to Jesus Christ!\nNow and for ever. Amen.",
+    "ml": "ഈശോമിശിഹായ്ക്കു സ്തുതിയായിരിക്കട്ടെ!\nഇപ്പോഴും എപ്പോഴും സ്തുതിയായിരിക്കട്ടെ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "The customary greeting in Kerala Catholic homes, for example when children greet their parents and elders after family prayer, or when meeting a priest.",
+    "ml": "കുടുംബപ്രാർത്ഥനയ്ക്കു ശേഷം മക്കൾ മാതാപിതാക്കളെയും മുതിർന്നവരെയും, വൈദികരെ കാണുമ്പോൾ വിശ്വാസികളും, അഭിവാദനം ചെയ്യുന്ന പതിവു രീതി."
+   }
+  },
+  {
+   "id": "sm_family_prayer",
+   "group": "syro_malabar",
+   "title": {
+    "en": "Evening family prayer (Kudumba Prarthana)",
+    "ml": "കുടുംബപ്രാർത്ഥന"
+   },
+   "text": {
+    "en": "In Syro-Malabar homes the family gathers every evening, usually before a lit oil lamp and the Mar Thoma Cross or a holy picture, for common prayer. A common order is:\n\n1. Sign of the Cross and an opening hymn or prayer.\n2. The Rosary, with the mysteries of the day.\n3. The Litany of the Blessed Virgin Mary or another litany.\n4. A reading from the Bible and a moment of silence.\n5. Prayers for the family, for particular needs, and for the departed.\n6. Act of Contrition and night prayer.\n7. Children greet their parents and elders: \"Praise be to Jesus Christ.\"\n\nFamilies and parishes follow their own customs; the order above is a simple guide.",
+    "ml": "സീറോ മലബാർ ഭവനങ്ങളിൽ എല്ലാ സന്ധ്യയ്ക്കും കുടുംബാംഗങ്ങൾ, സാധാരണയായി കത്തിച്ച നിലവിളക്കിനും മാർത്തോമ്മാ സ്ലീവായ്ക്കും അല്ലെങ്കിൽ തിരുസ്വരൂപത്തിനും മുമ്പിൽ, ഒരുമിച്ചു പ്രാർത്ഥിക്കുന്നു. പതിവായ ഒരു ക്രമം:\n\n1. കുരിശടയാളം, ആരംഭഗാനം അല്ലെങ്കിൽ പ്രാർത്ഥന.\n2. അന്നത്തെ രഹസ്യങ്ങളോടെ ജപമാല.\n3. മാതാവിന്റെ ലുത്തിനിയ അല്ലെങ്കിൽ മറ്റൊരു ലുത്തിനിയ.\n4. ബൈബിൾ വായനയും അല്പസമയം മൗനവും.\n5. കുടുംബത്തിനും പ്രത്യേക നിയോഗങ്ങൾക്കും മരിച്ചവർക്കുംവേണ്ടിയുള്ള പ്രാർത്ഥനകൾ.\n6. മനസ്താപപ്രകരണവും രാത്രിപ്രാർത്ഥനയും.\n7. മക്കൾ മാതാപിതാക്കളെയും മുതിർന്നവരെയും \"ഈശോമിശിഹായ്ക്കു സ്തുതിയായിരിക്കട്ടെ\" എന്ന് അഭിവാദനം ചെയ്യുന്നു.\n\nകുടുംബങ്ങളും ഇടവകകളും അവരവരുടെ പതിവുകൾ പിന്തുടരുന്നു; മുകളിൽ നൽകിയിരിക്കുന്നത് ലളിതമായ ഒരു മാർഗ്ഗരേഖ മാത്രം."
+   },
+   "note": {
+    "en": "Composed for this app.",
+    "ml": "ഈ ആപ്പിനുവേണ്ടി രചിച്ചത്."
+   }
+  },
+  {
+   "id": "sm_hours",
+   "group": "syro_malabar",
+   "title": {
+    "en": "Prayer of the Hours (Ramsha, Lelya, Sapra)",
+    "ml": "യാമപ്രാർത്ഥനകൾ (റംശാ, ലെലിയാ, സപ്രാ)"
+   },
+   "text": {
+    "en": "The Syro-Malabar Church prays the Liturgy of the Hours in the East Syriac tradition. Its day begins in the evening, as in the Bible.\n\nRamsha: the evening prayer, offered at sunset with psalms, hymns and incense, thanking God for the day.\nLelya: the night prayer, a vigil of praise and watchfulness.\nSapra: the morning prayer, praising Christ the light who rises like the sun.\n\nThere are other Hours as well. The prayers follow the liturgical seasons of the Church year (such as Annunciation, Epiphany, the Great Fast, Resurrection, Apostles, Summer, Elijah-Cross, Moses and the Dedication of the Church).\n\nThe official texts are published by the Syro-Malabar Church in its prayer books; please pray them from those books or with your parish.",
+    "ml": "പൗരസ്ത്യ സുറിയാനി പാരമ്പര്യത്തിലാണ് സീറോ മലബാർ സഭ യാമപ്രാർത്ഥനകൾ ചൊല്ലുന്നത്. ബൈബിളിലെന്നപോലെ, സഭയുടെ ദിവസം സന്ധ്യയോടെ ആരംഭിക്കുന്നു.\n\nറംശാ: സന്ധ്യാപ്രാർത്ഥന. സങ്കീർത്തനങ്ങളും ഗീതങ്ങളും ധൂപവുമായി, കടന്നുപോയ ദിവസത്തിനു ദൈവത്തിനു നന്ദി പറയുന്നു.\nലെലിയാ: രാത്രിപ്രാർത്ഥന. സ്തുതിയുടെയും ജാഗരണത്തിന്റെയും പ്രാർത്ഥന.\nസപ്രാ: പ്രഭാതപ്രാർത്ഥന. സൂര്യനെപ്പോലെ ഉദിക്കുന്ന പ്രകാശമായ മിശിഹായെ സ്തുതിക്കുന്നു.\n\nഇവ കൂടാതെ മറ്റു യാമങ്ങളുമുണ്ട്. ആരാധനക്രമവത്സരത്തിലെ കാലങ്ങൾക്കനുസരിച്ച് പ്രാർത്ഥനകൾ മാറുന്നു.\n\nഔദ്യോഗിക പാഠങ്ങൾ സഭ പ്രസിദ്ധീകരിച്ചിട്ടുള്ള പ്രാർത്ഥനാഗ്രന്ഥങ്ങളിലുണ്ട്; അവയിൽനിന്നോ ഇടവകയോടൊപ്പമോ ചൊല്ലുക."
+   },
+   "note": {
+    "en": "An explanation, not the liturgical text, which is not reproduced here.",
+    "ml": "ഇതൊരു വിശദീകരണം മാത്രമാണ്; ആരാധനക്രമ പാഠം ഇവിടെ ചേർത്തിട്ടില്ല."
+   }
+  },
+  {
+   "id": "sm_qurbana",
+   "group": "syro_malabar",
+   "title": {
+    "en": "The Holy Qurbana",
+    "ml": "വിശുദ്ധ കുർബാന"
+   },
+   "text": {
+    "en": "Qurbana is the Syriac word for \"offering\". The Holy Qurbana of the Syro-Malabar Church is the Eucharistic liturgy of the East Syriac tradition, received from the Church of the East and handed down among the Saint Thomas Christians of India.\n\nIts central Eucharistic prayer (anaphora) is that of the Apostles Mar Addai and Mar Mari, one of the most ancient in Christianity. The anaphoras of Mar Theodore and Mar Nestorius are also used on certain days.\n\nSome parts are well known to the faithful, such as the Trisagion (\"Holy God, Holy Mighty One, Holy Immortal One, have mercy on us\") and the hymn of praise \"Lord of all\" (Lakhu Mara).\n\nThe texts of the Qurbana are approved and published by the Synod of the Syro-Malabar Church; please use the official Qurbana book (Taksa) for them.",
+    "ml": "\"കുർബാന\" എന്ന സുറിയാനി വാക്കിന്റെ അർത്ഥം \"കാഴ്ച\" അഥവാ \"സമർപ്പണം\" എന്നാണ്. പൗരസ്ത്യ സുറിയാനി പാരമ്പര്യത്തിലുള്ള ദിവ്യബലിയാണ് സീറോ മലബാർ സഭയുടെ വിശുദ്ധ കുർബാന; ഭാരതത്തിലെ മാർത്തോമ്മാ ക്രിസ്ത്യാനികൾ തലമുറകളായി കൈമാറിവന്നതാണിത്.\n\nഇതിന്റെ കേന്ദ്രമായ കൂദാശക്രമം ശ്ലീഹന്മാരായ മാർ അദ്ദായിയുടെയും മാർ മാറിയുടെയും അനാഫൊറയാണ്; ക്രൈസ്തവലോകത്തിലെ ഏറ്റവും പുരാതനമായവയിലൊന്ന്. മാർ തെയദോറിന്റെയും മാർ നെസ്തോറിയസിന്റെയും അനാഫൊറകളും ചില ദിവസങ്ങളിൽ ഉപയോഗിക്കുന്നു.\n\nവിശുദ്ധ കുർബാനയുടെ പാഠങ്ങൾ സീറോ മലബാർ സിനഡ് അംഗീകരിച്ചു പ്രസിദ്ധീകരിച്ചിട്ടുള്ളവയാണ്; അവയ്ക്ക് ഔദ്യോഗിക കുർബാനക്രമം (തക്സാ) ഉപയോഗിക്കുക."
+   },
+   "note": {
+    "en": "An explanation, not the liturgical text, which is not reproduced here.",
+    "ml": "ഇതൊരു വിശദീകരണം മാത്രമാണ്; ആരാധനക്രമ പാഠം ഇവിടെ ചേർത്തിട്ടില്ല."
+   }
+  },
+  {
+   "id": "sm_trisagion",
+   "group": "syro_malabar",
+   "title": {
+    "en": "Trisagion (Holy God)",
+    "ml": "ത്രൈശുദ്ധ കീർത്തനം"
+   },
+   "text": {
+    "en": "Holy God, Holy Mighty One, Holy Immortal One, have mercy on us.",
+    "ml": ""
+   },
+   "note": {
+    "en": "An ancient hymn sung three times in the Qurbana and the Hours of the Eastern Churches. It may also be prayed on its own. For the Malayalam, use the wording of the Qurbana book.",
+    "ml": "പൗരസ്ത്യസഭകളുടെ കുർബാനയിലും യാമപ്രാർത്ഥനകളിലും മൂന്നു പ്രാവശ്യം പാടുന്ന പുരാതന കീർത്തനം. മലയാളം പാഠത്തിന് കുർബാനപ്പുസ്തകം ഉപയോഗിക്കുക."
+   }
+  },
+  {
+   "id": "sm_mar_thoma_cross",
+   "group": "syro_malabar",
+   "title": {
+    "en": "Before the Mar Thoma Cross",
+    "ml": "മാർത്തോമ്മാ സ്ലീവായുടെ മുമ്പിൽ"
+   },
+   "text": {
+    "en": "The Mar Thoma Cross (Mar Thoma Sleeva) is the ancient cross of the Saint Thomas Christians: a cross without a corpus, its arms ending in buds, rising from a lotus with the dove of the Holy Spirit above it. It proclaims the risen and glorious Christ, the victory of the Cross.\n\nA short prayer:\nLord Jesus Christ, by Your holy Cross You conquered death and opened for us the way to life. As we look upon this glorious Cross, fill us with the hope of Your Resurrection and keep us faithful to the faith handed down from the Apostle Thomas. Amen.",
+    "ml": "മാർത്തോമ്മാ ക്രിസ്ത്യാനികളുടെ പുരാതനമായ സ്ലീവായാണ് മാർത്തോമ്മാ സ്ലീവാ: ക്രൂശിതരൂപമില്ലാത്ത, മൊട്ടുകളിൽ അവസാനിക്കുന്ന കരങ്ങളുള്ള, താമരയിൽനിന്ന് ഉയരുന്ന, മുകളിൽ പരിശുദ്ധാത്മാവിന്റെ പ്രാവുള്ള കുരിശ്. ഉയിർത്തെഴുന്നേറ്റ മഹത്വപൂർണ്ണനായ മിശിഹായെയും സ്ലീവായുടെ വിജയത്തെയും അതു പ്രഘോഷിക്കുന്നു.\n\nഒരു ചെറിയ പ്രാർത്ഥന:\nകർത്താവായ ഈശോമിശിഹായേ, അങ്ങയുടെ വിശുദ്ധ സ്ലീവായാൽ അങ്ങു മരണത്തെ ജയിച്ച് ഞങ്ങൾക്കു ജീവന്റെ വഴി തുറന്നു. ഈ മഹത്വമുള്ള സ്ലീവായെ നോക്കുമ്പോൾ അങ്ങയുടെ ഉയിർപ്പിന്റെ പ്രത്യാശയാൽ ഞങ്ങളെ നിറയ്ക്കണമേ; മാർ തോമാശ്ലീഹായിൽനിന്നു ലഭിച്ച വിശ്വാസത്തിൽ ഞങ്ങളെ വിശ്വസ്തരായി കാത്തുകൊള്ളണമേ. ആമ്മേൻ."
+   },
+   "note": {
+    "en": "The explanation and the prayer are composed for this app.",
+    "ml": "വിശദീകരണവും പ്രാർത്ഥനയും ഈ ആപ്പിനുവേണ്ടി രചിച്ചതാണ്."
+   }
+  }
+ ]
+}

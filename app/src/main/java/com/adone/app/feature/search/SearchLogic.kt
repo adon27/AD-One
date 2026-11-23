@@ -70,6 +70,7 @@ object AppSearch {
         "lend" to "lend lent borrow borrowed loan owe owes debt money back",
         "expiry" to "expiry expires expiring renewal renew warranty passport licence insurance",
         "capture" to "capture quick note jot idea inbox",
+        "aichat" to "ai chat apertus assistant llm ask question",
         "snippets" to "snippet snippets code commands text templates copy paste",
         "worklog" to "work log timesheet hours time tracking job",
         "clients" to "client clients customers contacts sites companies",

@@ -12,20 +12,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.AutoStories
+import androidx.compose.material.icons.automirrored.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,10 +63,10 @@ import com.adone.app.core.ui.enterStagger
 import com.adone.app.core.util.Dates
 import com.adone.app.feature.reading.domain.DailyPicker
 import com.adone.app.feature.reading.domain.ReaderSets
-import com.adone.app.feature.reading.domain.ReadingCategories
 import com.adone.app.feature.reading.domain.ReadingCategory
 import com.adone.app.feature.reading.domain.ReadingText
 import com.adone.app.feature.reading.domain.Streaks
+import com.adone.app.feature.reading.domain.UpdateChoice
 
 /** Front page of Reading Corner: today's five ideas, the streak, a book in progress, saved ideas and the shelves. */
 @Composable
@@ -69,6 +77,8 @@ fun ReadingHomeScreen(
     onCategory: (String) -> Unit,
     onSearch: () -> Unit,
     onSaved: () -> Unit,
+    onBook: (String) -> Unit,
+    onLibrary: () -> Unit,
 ) {
     val state by vm.state.collectState()
     val snackbar = remember { SnackbarHostState() }
@@ -125,8 +135,42 @@ fun ReadingHomeScreen(
                     }
                 }
             }
+            if (state.updates == UpdateChoice.UNDECIDED) item(key = "updates") {
+                UpdatesQuestion(Modifier.padding(top = 12.dp), onYes = { vm.setUpdates(true) }, onNo = { vm.setUpdates(false) })
+            }
+            if (state.problems.isNotEmpty()) item(key = "problems") {
+                AdCard(Modifier.padding(top = 12.dp).testTag("reading_problems"), onClick = onLibrary) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.ErrorOutline, contentDescription = null, tint = AdColors.Warn)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Some books could not be loaded", style = MaterialTheme.typography.titleSmall)
+                            state.problems.take(3).forEach {
+                                Text(it, style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                }
+            }
+            val fresh = library.newBooks
+            if (fresh.isNotEmpty()) {
+                item(key = "newHeader") { SectionHeader("New in your library (${fresh.size})") }
+                item(key = "newBooks") {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.testTag("reading_new_books")) {
+                        items(fresh.take(MAX_NEW_SHOWN), key = { "n:" + it.id }) { book ->
+                            Column(
+                                Modifier.width(96.dp).clickable(onClickLabel = "Open ${book.title}") { onBook(book.id) }
+                                    .semantics(mergeDescendants = true) {},
+                            ) {
+                                BookCover(book, state.realCovers, Modifier.fillMaxWidth())
+                                Text(book.title, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp))
+                            }
+                        }
+                    }
+                }
+            }
             item(key = "shelves") { SectionHeader("Browse by category") }
-            itemsIndexed(ReadingCategories.all.chunked(2), key = { _, pair -> "cat:" + pair.first().key }) { row, pair ->
+            itemsIndexed(library.shelves.chunked(2), key = { _, pair -> "cat:" + pair.first().key }) { row, pair ->
                 Row(Modifier.padding(vertical = 4.dp).enterStagger(4 + row), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { category ->
                         val books = library.inCategory(category.key)
@@ -138,11 +182,27 @@ fun ReadingHomeScreen(
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
+            item(key = "library") {
+                AdCard(Modifier.padding(top = 12.dp).testTag("reading_library"), onClick = onLibrary) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.AutoMirrored.Filled.LibraryBooks, contentDescription = null, tint = AdColors.Blue)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("Library and updates", style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                "${ReadingText.packs(state.packs.count { !it.superseded })} · add packs, covers, new books",
+                                style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
+                            )
+                        }
+                        Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, tint = AdColors.TextDim)
+                    }
+                }
+            }
             item(key = "about") {
                 Column {
                     IntroductionNote()
                     Text(
-                        "${library.books.size} books · ${ReadingText.ideas(library.cards.size)} · everything here works offline.",
+                        "${ReadingText.books(library.books.size)} · ${ReadingText.ideas(library.cards.size)} · everything here works offline.",
                         style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
                     )
                 }
@@ -255,11 +315,39 @@ private fun CategoryTile(category: ReadingCategory, books: Int, read: Int, cards
         // Two lines reserved for every name, so the tiles in a row are the same height.
         Text(category.name, style = MaterialTheme.typography.titleSmall, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(
-            "$books ${if (books == 1) "book" else "books"} · $read of $cards read",
+            "${ReadingText.books(books)} · $read of $cards read",
             style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     }
 }
+
+/** The first-run question about automatic updates. Nothing is fetched until the reader says yes. */
+@Composable
+private fun UpdatesQuestion(modifier: Modifier = Modifier, onYes: () -> Unit, onNo: () -> Unit) {
+    AdCard(modifier.testTag("reading_updates_question")) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.CloudDownload, contentDescription = null, tint = AdColors.Blue)
+            Spacer(Modifier.width(12.dp))
+            Text("Get new books automatically?", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            "Once a week, on Wi-Fi, AD ONE can look for new book packs and add them. $UPDATES_PRIVACY",
+            style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
+        )
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
+            TextButton(onClick = onNo, modifier = Modifier.testTag("reading_updates_no")) { Text("Not now") }
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = onYes, modifier = Modifier.testTag("reading_updates_yes")) { Text("Yes, weekly") }
+        }
+    }
+}
+
+/** What an update check sends, said wherever updates are offered. */
+internal const val UPDATES_PRIVACY =
+    "Only the list of packs and the packs themselves are downloaded, from the AD ONE library on GitHub. Nothing about you or your reading is sent. You can change this any time in Library and updates."
+
+private const val MAX_NEW_SHOWN = 30
 
 /** Route argument used where a reading session needs no argument (today's five, saved). */
 internal const val NO_ARG = "-"

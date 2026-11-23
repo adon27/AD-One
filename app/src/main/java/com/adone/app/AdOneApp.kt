@@ -80,7 +80,10 @@ class AdOneApp : Application() {
                 com.adone.app.feature.bills.BillsHub, com.adone.app.feature.lend.LendHub, com.adone.app.feature.expiry.ExpiryHub,
                 com.adone.app.feature.webadmin.WebAdminHub, com.adone.app.feature.snippets.SnippetsHub,
                 com.adone.app.feature.worklog.WorklogHub, com.adone.app.feature.clients.ClientsHub, com.adone.app.feature.runbooks.RunbooksHub,
+                com.adone.app.feature.faith.FaithHub, com.adone.app.feature.aichat.AiChatHub,
             )
+            // On-device Apertus: registers the engine other features can ask, and its memory housekeeping.
+            com.adone.app.feature.aichat.AiChat.install(this)
             // "Save to AD ONE" can file shared text as a snippet without the two features knowing each other.
             com.adone.app.feature.capture.data.CaptureSinks.saveSnippet = { ctx, title, text ->
                 com.adone.app.feature.snippets.data.SnippetStore.get(ctx).addCaptured(title, text) != null
@@ -104,6 +107,8 @@ class AdOneApp : Application() {
                     "Scheduled jobs" to { c.workScheduler.ensureScheduled(); "In place" },
                     // Website monitoring runs only when at least one site is being watched.
                     "Website monitor" to { com.adone.app.feature.webadmin.work.WebAdminMonitor.ensureScheduled(this@AdOneApp); "In place" },
+                    // Weekly library updates run only when the reader switched them on.
+                    "Reading updates" to { com.adone.app.feature.reading.data.ReadingUpdates.ensureScheduled(this@AdOneApp); "In place" },
                 ),
             )
             if (report.steps.any { it.name == "Database opens" && !it.ok }) {

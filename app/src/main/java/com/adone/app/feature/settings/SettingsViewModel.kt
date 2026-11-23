@@ -41,8 +41,8 @@ object SettingsRules {
 }
 
 /** Preference files and private folders, owned by individual features, that "Erase all data" must also remove. */
-private val ERASE_PREFS = listOf("vault_autofill_links", "vault_passkey_index", "news_prefs", "smscapture_prefs", "reading_prefs")
-private val ERASE_DIRS = listOf("news_cache", "nettools", "ittools", "webadmin", "bills", "lend", "expiry", "snippets", "worklog", "clients", "runbooks")
+private val ERASE_PREFS = listOf("vault_autofill_links", "vault_passkey_index", "news_prefs", "smscapture_prefs", "reading_prefs", "auth_icons_prefs", "aichat_prefs")
+private val ERASE_DIRS = listOf("news_cache", "nettools", "ittools", "webadmin", "bills", "lend", "expiry", "snippets", "worklog", "clients", "runbooks", "reading_packs", "faith", "aichat", "aichat_models")
 
 class SettingsViewModel(private val c: AppContainer) : ViewModel() {
     val settings: StateFlow<Settings?> = c.settings.settings.let { flow ->
@@ -197,6 +197,8 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
             java.io.File(c.appContext.filesDir, "weather_cache").deleteRecursively()
             c.appContext.getSharedPreferences("weather_prefs", android.content.Context.MODE_PRIVATE).edit().clear().commit()
             // Every other feature's private preferences and caches (links, mappings, history, saved hosts).
+            // Stops model downloads and frees the loaded model before its files are deleted below.
+            runCatching { com.adone.app.feature.aichat.AiChat.eraseAll(c.appContext) }
             for (name in ERASE_PREFS) runCatching { c.appContext.getSharedPreferences(name, android.content.Context.MODE_PRIVATE).edit().clear().commit() }
             for (dir in ERASE_DIRS) runCatching { java.io.File(c.appContext.filesDir, dir).deleteRecursively() }
             // The website monitor keeps its sites in memory and has a background job: forget both.
@@ -209,6 +211,9 @@ class SettingsViewModel(private val c: AppContainer) : ViewModel() {
             runCatching { com.adone.app.feature.worklog.data.WorkStore.forget(c.appContext) }
             runCatching { com.adone.app.feature.clients.data.ClientsStore.forget(c.appContext) }
             runCatching { com.adone.app.feature.runbooks.data.RunbooksStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.reading.data.LibraryStore.forget() }
+            runCatching { com.adone.app.feature.faith.data.FaithStore.forget(c.appContext) }
+            runCatching { com.adone.app.feature.reading.data.ReadingUpdates.ensureScheduled(c.appContext) }
             com.adone.app.core.widgets.WidgetUpdater.refreshAll(c.appContext)
         }
         c.vaultSession.lock()

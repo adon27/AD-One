@@ -9,15 +9,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Church
+import androidx.compose.material.icons.filled.FamilyRestroom
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -43,6 +47,10 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
     "people" -> Icons.Filled.Forum
     "creativity" -> Icons.Filled.Brush
     "future" -> Icons.Filled.Memory
+    "faith" -> Icons.Filled.Church
+    "work" -> Icons.Filled.Work
+    "family" -> Icons.Filled.FamilyRestroom
+    "more" -> Icons.Filled.MoreHoriz
     else -> Icons.Filled.AutoStories
 }
 

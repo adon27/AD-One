@@ -50,11 +50,35 @@ object DailyPicker {
         return slots
     }
 
-    /** Keeps the cards chosen for [today] fixed for the whole day (reading one must not reshuffle the rest). */
-    fun forDay(state: ReadingState, library: Library, today: Long): ReadingState {
-        val keep = state.todayDay == today && state.todayIds.isNotEmpty() && state.todayIds.all { library.card(it) != null }
-        return if (keep) state else state.copy(todayDay = today, todayIds = pick(library.cardIds, today, state.read))
+    /**
+     * The cards "Today's five" is drawn from. With no preference it is the whole library. With preferred
+     * shelves it is their cards, for as long as at least [perDay] of them are still unread; after that (or when
+     * the preference matches nothing, for example after a pack was removed) the whole library is used again,
+     * so a preference can never leave the day empty or stuck on cards already read.
+     */
+    fun pool(library: Library, preferred: Set<String>, read: Set<String> = emptySet(), perDay: Int = PER_DAY): List<String> {
+        if (preferred.isEmpty()) return library.cardIds
+        val ids = library.books.filter { ReadingCategories.shelfKey(it.category) in preferred }.flatMap { b -> b.cards.map { it.id } }
+        return if (ids.count { it !in read } >= perDay) ids else library.cardIds
     }
+
+    /**
+     * Keeps the cards chosen for [today] fixed for the whole day (reading one must not reshuffle the rest, and
+     * neither must a pack that arrives during the day). A new choice is made on a new day, or when a chosen
+     * card is no longer in the library.
+     */
+    fun forDay(state: ReadingState, library: Library, today: Long, preferred: Set<String> = emptySet()): ReadingState {
+        val keep = state.todayDay == today && state.todayIds.isNotEmpty() && state.todayIds.all { library.card(it) != null }
+        return if (keep) state else state.copy(todayDay = today, todayIds = pick(pool(library, preferred, state.read), today, state.read))
+    }
+
+    /**
+     * After the reader changed which shelves they prefer: today's cards are chosen again only while none of
+     * them has been read, so a day already begun is never rearranged. Otherwise the change counts from tomorrow.
+     */
+    fun afterPreferenceChange(state: ReadingState, library: Library, today: Long, preferred: Set<String>): ReadingState =
+        if (state.todayIds.any { it in state.read }) state
+        else state.copy(todayDay = today, todayIds = pick(pool(library, preferred, state.read), today, state.read))
 
     /** SplitMix64: tiny, well mixed, and identical on every device, unlike a platform random source might be. */
     private class SplitMix(private var state: Long) {

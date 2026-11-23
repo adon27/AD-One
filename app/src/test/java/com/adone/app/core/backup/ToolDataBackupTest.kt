@@ -402,7 +402,7 @@ class ToolDataBackupTest {
 
     @Test fun theRegistryListsEveryToolStoreAndNoCache() {
         val names = ToolData.DIRS.map { it.name }
-        assertEquals(listOf("webadmin", "ittools", "nettools", "bills", "lend", "expiry", "snippets", "worklog", "clients", "runbooks"), names)
+        assertEquals(listOf("webadmin", "ittools", "nettools", "bills", "lend", "expiry", "snippets", "worklog", "clients", "runbooks", "reading_packs", "faith"), names)
         assertEquals(listOf("vault_autofill_links", "news_prefs", "smscapture_prefs", "reading_prefs"), ToolData.PREFS.map { it.name })
         assertFalse("news_cache" in names); assertFalse("weather_cache" in names)
         assertEquals(names.size, names.toSet().size)

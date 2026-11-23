@@ -1,0 +1,378 @@
+{
+ "version": 1,
+ "sets": [
+  {
+   "id": "joyful",
+   "name": {
+    "en": "Joyful Mysteries",
+    "ml": "സന്തോഷത്തിന്റെ രഹസ്യങ്ങൾ"
+   },
+   "days": [
+    1,
+    6
+   ],
+   "mysteries": [
+    {
+     "title": {
+      "en": "The Annunciation",
+      "ml": "മംഗലവാർത്ത"
+     },
+     "ref": "LUK 1:26-38",
+     "fruit": {
+      "en": "Humility",
+      "ml": "എളിമ"
+     }
+    },
+    {
+     "title": {
+      "en": "The Visitation",
+      "ml": "മറിയം എലിസബത്തിനെ സന്ദർശിക്കുന്നു"
+     },
+     "ref": "LUK 1:39-56",
+     "fruit": {
+      "en": "Love of neighbour",
+      "ml": "പരസ്നേഹം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Nativity of Jesus",
+      "ml": "ഈശോയുടെ ജനനം"
+     },
+     "ref": "LUK 2:1-20",
+     "fruit": {
+      "en": "Poverty of spirit",
+      "ml": "ആത്മീയ ദാരിദ്ര്യം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Presentation in the Temple",
+      "ml": "ഈശോയെ ദേവാലയത്തിൽ കാഴ്ചവയ്ക്കുന്നു"
+     },
+     "ref": "LUK 2:22-38",
+     "fruit": {
+      "en": "Obedience",
+      "ml": "അനുസരണം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Finding of Jesus in the Temple",
+      "ml": "ഈശോയെ ദേവാലയത്തിൽ കണ്ടെത്തുന്നു"
+     },
+     "ref": "LUK 2:41-52",
+     "fruit": {
+      "en": "Seeking Jesus in all things",
+      "ml": "എല്ലാറ്റിലും ഈശോയെ അന്വേഷിക്കൽ"
+     }
+    }
+   ]
+  },
+  {
+   "id": "luminous",
+   "name": {
+    "en": "Luminous Mysteries",
+    "ml": "പ്രകാശത്തിന്റെ രഹസ്യങ്ങൾ"
+   },
+   "days": [
+    4
+   ],
+   "mysteries": [
+    {
+     "title": {
+      "en": "The Baptism of Jesus in the Jordan",
+      "ml": "ജോർദ്ദാനിലെ ഈശോയുടെ മാമ്മോദീസാ"
+     },
+     "ref": "MAT 3:13-17",
+     "fruit": {
+      "en": "Openness to the Holy Spirit",
+      "ml": "പരിശുദ്ധാത്മാവിനോടുള്ള തുറവി"
+     }
+    },
+    {
+     "title": {
+      "en": "The Wedding at Cana",
+      "ml": "കാനായിലെ കല്യാണവിരുന്ന്"
+     },
+     "ref": "JHN 2:1-12",
+     "fruit": {
+      "en": "To Jesus through Mary",
+      "ml": "മറിയം വഴി ഈശോയിലേക്ക്"
+     }
+    },
+    {
+     "title": {
+      "en": "The Proclamation of the Kingdom of God",
+      "ml": "ദൈവരാജ്യത്തിന്റെ പ്രഘോഷണം"
+     },
+     "ref": "MRK 1:14-15",
+     "fruit": {
+      "en": "Repentance and trust in God",
+      "ml": "മാനസാന്തരവും ദൈവാശ്രയവും"
+     }
+    },
+    {
+     "title": {
+      "en": "The Transfiguration",
+      "ml": "ഈശോയുടെ രൂപാന്തരീകരണം"
+     },
+     "ref": "MAT 17:1-8",
+     "fruit": {
+      "en": "Desire for holiness",
+      "ml": "വിശുദ്ധിക്കായുള്ള ആഗ്രഹം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Institution of the Eucharist",
+      "ml": "വിശുദ്ധ കുർബാനയുടെ സ്ഥാപനം"
+     },
+     "ref": "LUK 22:14-20",
+     "fruit": {
+      "en": "Love of the Eucharist",
+      "ml": "ദിവ്യകാരുണ്യസ്നേഹം"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrowful",
+   "name": {
+    "en": "Sorrowful Mysteries",
+    "ml": "ദുഃഖത്തിന്റെ രഹസ്യങ്ങൾ"
+   },
+   "days": [
+    2,
+    5
+   ],
+   "mysteries": [
+    {
+     "title": {
+      "en": "The Agony in the Garden",
+      "ml": "ഗത്സമനിയിലെ പ്രാർത്ഥന"
+     },
+     "ref": "LUK 22:39-46",
+     "fruit": {
+      "en": "Conformity to the will of God",
+      "ml": "ദൈവഹിതത്തിനു കീഴ്വഴങ്ങൽ"
+     }
+    },
+    {
+     "title": {
+      "en": "The Scourging at the Pillar",
+      "ml": "ഈശോയെ ചമ്മട്ടികൊണ്ട് അടിക്കുന്നു"
+     },
+     "ref": "JHN 19:1",
+     "fruit": {
+      "en": "Purity",
+      "ml": "ശുദ്ധത"
+     }
+    },
+    {
+     "title": {
+      "en": "The Crowning with Thorns",
+      "ml": "ഈശോയെ മുൾമുടി ധരിപ്പിക്കുന്നു"
+     },
+     "ref": "MAT 27:27-31",
+     "fruit": {
+      "en": "Moral courage",
+      "ml": "ധാർമ്മിക ധൈര്യം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Carrying of the Cross",
+      "ml": "ഈശോ കുരിശു ചുമക്കുന്നു"
+     },
+     "ref": "LUK 23:26-32",
+     "fruit": {
+      "en": "Patience",
+      "ml": "ക്ഷമ"
+     }
+    },
+    {
+     "title": {
+      "en": "The Crucifixion and Death of Jesus",
+      "ml": "ഈശോയുടെ കുരിശുമരണം"
+     },
+     "ref": "LUK 23:33-46",
+     "fruit": {
+      "en": "Perseverance",
+      "ml": "സ്ഥിരോത്സാഹം"
+     }
+    }
+   ]
+  },
+  {
+   "id": "glorious",
+   "name": {
+    "en": "Glorious Mysteries",
+    "ml": "മഹിമയുടെ രഹസ്യങ്ങൾ"
+   },
+   "days": [
+    3,
+    7
+   ],
+   "mysteries": [
+    {
+     "title": {
+      "en": "The Resurrection",
+      "ml": "ഈശോയുടെ ഉയിർപ്പ്"
+     },
+     "ref": "MAT 28:1-10",
+     "fruit": {
+      "en": "Faith",
+      "ml": "വിശ്വാസം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Ascension",
+      "ml": "ഈശോയുടെ സ്വർഗ്ഗാരോഹണം"
+     },
+     "ref": "ACT 1:6-11",
+     "fruit": {
+      "en": "Hope",
+      "ml": "ശരണം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Descent of the Holy Spirit",
+      "ml": "പരിശുദ്ധാത്മാവിന്റെ ആഗമനം"
+     },
+     "ref": "ACT 2:1-13",
+     "fruit": {
+      "en": "Love of God",
+      "ml": "ദൈവസ്നേഹം"
+     }
+    },
+    {
+     "title": {
+      "en": "The Assumption of Mary",
+      "ml": "മാതാവിന്റെ സ്വർഗ്ഗാരോപണം"
+     },
+     "ref": "LUK 1:46-55",
+     "fruit": {
+      "en": "The grace of a holy death",
+      "ml": "നല്ല മരണത്തിന്റെ കൃപ"
+     }
+    },
+    {
+     "title": {
+      "en": "The Coronation of Mary",
+      "ml": "മാതാവിനെ സ്വർഗ്ഗരാജ്ഞിയായി മകുടം ചൂടിക്കുന്നു"
+     },
+     "ref": "REV 12:1",
+     "fruit": {
+      "en": "Trust in Mary's intercession",
+      "ml": "മാതാവിന്റെ മാദ്ധ്യസ്ഥ്യത്തിലുള്ള ആശ്രയം"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "prayer": "sign_of_cross",
+   "count": 1,
+   "label": {
+    "en": "Sign of the Cross",
+    "ml": "കുരിശടയാളം"
+   }
+  },
+  {
+   "prayer": "apostles_creed",
+   "count": 1,
+   "label": {
+    "en": "Apostles' Creed",
+    "ml": "വിശ്വാസപ്രമാണം"
+   }
+  },
+  {
+   "prayer": "our_father",
+   "count": 1,
+   "label": {
+    "en": "Our Father",
+    "ml": "സ്വർഗ്ഗസ്ഥനായ പിതാവേ"
+   }
+  },
+  {
+   "prayer": "hail_mary",
+   "count": 3,
+   "label": {
+    "en": "Hail Mary, for faith, hope and charity",
+    "ml": "നന്മ നിറഞ്ഞ മറിയമേ (വിശ്വാസം, ശരണം, സ്നേഹം)"
+   }
+  },
+  {
+   "prayer": "glory_be",
+   "count": 1,
+   "label": {
+    "en": "Glory Be",
+    "ml": "ത്രിത്വസ്തുതി"
+   }
+  },
+  {
+   "prayer": "our_father",
+   "count": 1,
+   "label": {
+    "en": "Our Father",
+    "ml": "സ്വർഗ്ഗസ്ഥനായ പിതാവേ"
+   },
+   "decade": true
+  },
+  {
+   "prayer": "hail_mary",
+   "count": 10,
+   "label": {
+    "en": "Hail Mary",
+    "ml": "നന്മ നിറഞ്ഞ മറിയമേ"
+   },
+   "decade": true
+  },
+  {
+   "prayer": "glory_be",
+   "count": 1,
+   "label": {
+    "en": "Glory Be",
+    "ml": "ത്രിത്വസ്തുതി"
+   },
+   "decade": true
+  },
+  {
+   "prayer": "fatima_prayer",
+   "count": 1,
+   "label": {
+    "en": "O my Jesus (Fatima prayer)",
+    "ml": "ഓ എന്റെ ഈശോയേ"
+   },
+   "decade": true
+  },
+  {
+   "prayer": "hail_holy_queen",
+   "count": 1,
+   "label": {
+    "en": "Hail, Holy Queen",
+    "ml": "പരിശുദ്ധ രാജ്ഞി"
+   }
+  },
+  {
+   "prayer": "rosary_closing_prayer",
+   "count": 1,
+   "label": {
+    "en": "Closing prayer",
+    "ml": "സമാപനപ്രാർത്ഥന"
+   }
+  },
+  {
+   "prayer": "sign_of_cross",
+   "count": 1,
+   "label": {
+    "en": "Sign of the Cross",
+    "ml": "കുരിശടയാളം"
+   }
+  }
+ ]
+}

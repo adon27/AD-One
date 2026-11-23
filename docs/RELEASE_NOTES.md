@@ -1,4 +1,49 @@
-# AD ONE 1.5.0 — Release Notes
+# AD ONE 1.6.0 — Release Notes
+
+Android 14 or newer, 64-bit phones. Installs over earlier versions and keeps your data.
+
+| | |
+|---|---|
+| File | `release/AD-ONE-release.apk` |
+| Version | 1.6.0 (versionCode 8) |
+| Size | 61,673,898 bytes |
+| SHA-256 | `58d6e300a2c49e0e130ed1afcdbd4802f7351f4300f4b7847c59038654243bdb` |
+| Signing certificate SHA-256 | `a0dc49c873fe69141c1f3af2a6ff49e27ed2344c274657c9736edfe7f002a948` |
+| Database schema | version 3 (unchanged) |
+| Developer | ADON DOMINIC |
+
+## What changed since 1.5.0
+
+**Faith** (Modules > Faith)
+- **Two complete Catholic Bibles, offline**: Douay-Rheims (1899) and the Catholic Public Domain Version, all 73 books, with Malayalam book names. Bookmarks, highlights with notes, copy and share, search, text size, "Bible in a year" and "Gospels in 90 days" plans.
+- **Today's readings in the Syro-Malabar calendar**, from the Commission for Liturgy's published calendar, with the passages shown in the app and buttons to read them in the ESV online (the text used at Mass in India) or open the official calendar.
+- **Prayers in English and Malayalam** (67 prayers in 12 groups) and a **guided Rosary** with the day's mysteries.
+- **Saint of the day** for every day of the year (408 saints, with Kerala and Indian saints on their days) and, where the source is well known, the saint's own words.
+- The Malayalam Bible (POC) is under copyright, so it is linked online rather than included.
+
+**Reading Corner**
+- The library grows from 70 to **300 books (1,720 idea cards)**, 230 of them new: self-help, psychology and human nature, relationships and family, money and work, health and wisdom, and Catholic faith and spiritual classics.
+- Book covers (a drawn cover by default, real covers from Open Library if you switch them on), "New" badges, sorting, preferred shelves for the daily five.
+- New books can arrive without an app update: a weekly check of the AD ONE library on GitHub (off until you choose), or add a pack from a file.
+
+**Apertus AI** (Tools > Everyday)
+- A private AI assistant built on **Apertus**, the open Swiss model, that runs **on the phone**. Download the Main model (8B, about 5 GB) and/or a Mini model (1.5B or 4B); after that, chats work offline and nothing leaves the phone.
+- An optional online mode for anyone with a provider key (Public AI, Swisscom, Infomaniak, Featherless or a custom address).
+
+**Authenticator**: each account shows a letter tile, the matching installed app's icon, or (if you switch it on) the service's own website icon.
+
+## Verification
+
+All on the Android 14 emulator. Nothing in this release has run on a physical phone.
+
+- **Unit tests**: 1,904, all passing, one skipped. One IT Toolbox regex test timed out once while the machine was compiling the AI engine (the regex tool has a safety time limit); it passed when run again.
+- **Smoke test on the debug build** (`qa/tests/v16-smoke.ps1`): Faith opens on today with readings and the saint of the day; a reading opens with Bible text; the Bible opens and John 3 shows "For God so loved the world"; prayers list the Our Father; the guided Rosary steps forward; the Reading Corner loads 300 books / 1,720 ideas with no damaged packs and lists the new packs; Apertus AI opens and lists its models; no entries in the problem journal and no fatal exception. Some checks in that script failed on timing; each was then done by hand and worked (Saints screen, reading home, authenticator shows its icon setting after unlock).
+- **Apertus on-device, for real**: the Mini 1.5B model (980,773,984 bytes) downloaded inside the emulator, passed its SHA-256 check, loaded in the native engine (llama.cpp b12653, x86_64) and answered "What is the capital of Kerala?" with "The capital of Kerala is Thiruvananthapuram." in 86 seconds including loading, on an emulator without hardware acceleration. Malayalam script streamed without broken characters, but the small model's Malayalam was wrong (asked for "good morning", it did not give സുപ്രഭാതം).
+- **The signed release** (`qa/tests/release-1.6.0.ps1`, `qa/evidence/release-1.6.0-verification.csv`): 33 of 34. Signature, version, permissions; installed over signed 1.5.0 with a record kept; self-check in order; Faith, Reading, Apertus AI, Today, Bills, Snippets, Runbooks, Vault, Finance and Authenticator open after code shrinking; Faith assets, the full reading library and the native engine survive shrinking; bills save, show in Today and in search; share sheet, tiles, widgets, passkey and autofill services registered; fault injector ignored; no fatal exception. The failed check was the About screen, which the script did not reach; checked by hand on the same install it shows "Version 1.6.0 (8)" and ADON DOMINIC (`qa/evidence/release-1.6.0-about.png`).
+
+See `docs/KNOWN_ISSUES.md`, section "Added in 1.6.0", for limits.
+
+# Earlier: AD ONE 1.5.0
 
 Android 14 or newer, 64-bit phones. Installs over earlier versions and keeps your data.
 

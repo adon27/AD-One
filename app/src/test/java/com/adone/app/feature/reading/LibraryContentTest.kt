@@ -2,6 +2,9 @@ package com.adone.app.feature.reading
 
 import com.adone.app.feature.reading.data.LibraryParser
 import com.adone.app.feature.reading.domain.Library
+import com.adone.app.feature.reading.domain.LibraryMerge
+import com.adone.app.feature.reading.domain.PackOrigin
+import com.adone.app.feature.reading.domain.PackRules
 import com.adone.app.feature.reading.domain.ReadingCategories
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -16,12 +19,17 @@ import java.io.File
 class LibraryContentTest {
 
     /** Unit tests normally run with the module as working directory; the second path covers a run from the project root. */
-    private fun assetText(): String {
-        val file = listOf("src/main/assets/reading/library.json", "app/src/main/assets/reading/library.json")
-            .map { File(it) }.firstOrNull { it.isFile }
-        assertNotNull("library.json not found from ${File("").absolutePath}", file)
-        return file!!.readText(Charsets.UTF_8)
+    private fun assetDir(): File {
+        val dir = listOf("src/main/assets/reading", "app/src/main/assets/reading").map { File(it) }.firstOrNull { File(it, "library.json").isFile }
+        assertNotNull("assets/reading not found from ${File("").absolutePath}", dir)
+        return dir!!
     }
+
+    private fun assetText(): String = File(assetDir(), "library.json").readText(Charsets.UTF_8)
+
+    /** Every bundled pack file, in the order the app reads them (by file name). */
+    private fun packFiles(): List<File> =
+        File(assetDir(), "packs").listFiles()?.filter { it.name.endsWith(".json") }?.sortedBy { it.name }.orEmpty()
 
     private fun words(text: String): Int = text.trim().split(Regex("\\s+")).count { it.isNotEmpty() }
 
@@ -76,11 +84,52 @@ class LibraryContentTest {
     }
 
     @Test fun categoriesComeFromTheFixedListAndNoneIsEmpty() {
-        assertEquals(11, ReadingCategories.all.size)
+        assertEquals(14, ReadingCategories.all.size)
         assertTrue(library.books.all { it.category in ReadingCategories.keys })
-        for (category in ReadingCategories.all) {
+        // The first eleven shelves are filled by the built-in library; faith, work and family by the packs.
+        for (category in ReadingCategories.all.take(11)) {
             assertTrue("${category.key}: ${library.inCategory(category.key).size} books", library.inCategory(category.key).size >= 5)
         }
+    }
+
+    // ── The whole bundled library: library.json and every pack ──
+
+    @Test fun everyBundledFilePassesThePackRulesWithIdsAndTitlesUniqueEverywhere() {
+        val ids = HashMap<String, String>()
+        val titles = HashMap<String, String>()
+        val base = PackRules.checkLibrary(assetText(), "library.json", ids, titles)
+        assertTrue("library.json: ${base.errors}", base.ok)
+        val files = packFiles()
+        assertTrue("bundled packs: ${files.size}", files.size >= 6)
+        val names = HashSet<String>()
+        for (file in files) {
+            val verdict = PackRules.check(file.readText(Charsets.UTF_8), file.name, ids, titles)
+            assertTrue("${file.name}: ${verdict.errors}", verdict.ok)
+            val pack = verdict.pack!!
+            assertEquals("${file.name}: pack name and file name", file.name.removeSuffix(".json"), pack.name)
+            assertTrue("${file.name}: pack name used twice", names.add(pack.name))
+        }
+    }
+
+    @Test fun theMergedLibraryHoldsEveryBookOnceAndEveryShelfHasBooks() {
+        val base = LibraryParser.parseBooks(assetText())
+        val packs = packFiles().map { LibraryParser.parsePack(it.readText(Charsets.UTF_8)) }
+        val merged = LibraryMerge.merge(base, packs, emptyList())
+        val all = Library(merged.books)
+        val raw = base.size + packs.sumOf { it.books.size }
+        assertEquals("nothing is dropped from the bundled files", raw, all.books.size)
+        assertTrue("books: ${all.books.size}", all.books.size >= 250)
+        assertEquals(all.books.size, all.books.map { it.id }.toSet().size)
+        assertEquals(all.books.size, all.books.map { PackRules.norm(it.title) }.toSet().size)
+        assertEquals(all.cards.size, all.cardIds.toSet().size)
+        assertTrue(all.books.map { it.id }.intersect(all.cardIds.toSet()).isEmpty())
+        assertTrue(merged.packs.all { it.origin == PackOrigin.BUNDLED && it.dropped == 0 && !it.superseded })
+        for (category in ReadingCategories.all) {
+            assertTrue("${category.key}: ${all.inCategory(category.key).size} books", all.inCategory(category.key).size >= 5)
+        }
+        assertTrue("no bundled book should land on More", all.inCategory(ReadingCategories.MORE.key).isEmpty())
+        // The everyday (forgiving) reader keeps exactly what the strict checker passes.
+        for (pack in packs) assertTrue(pack.books.all { b -> b.cards.size in 4..8 && b.pack == pack.name })
     }
 
     @Test fun noCardTextIsRepeated() {
@@ -112,15 +161,18 @@ class LibraryContentTest {
         val text = """{"books":[
             ${book("good", card("good1") + "," + card("good2"))},
             ${book("nocards", "")},
-            ${book("badcat", card("badcat1"), category = "cooking")},
+            ${book("badcat", card("badcat1"), category = "Cooking!")},
+            ${book("future", card("future1"), category = "cooking")},
             ${book("good", card("dupe1"))},
             ${book("mixed", card("mixed1") + "," + card("good1") + "," + card("mixed2", title = "") + "," + card("mixed3", body = "") + ",7,null")},
             {"id":"untitled","category":"mind","cards":[${card("untitled1")}]},
             {"id":"bad id","title":"x","category":"mind","cards":[${card("space1")}]}
         ]}"""
         val lib = LibraryParser.parse(text)
-        assertEquals(listOf("good", "mixed"), lib.books.map { it.id })
-        assertEquals(listOf("good1", "good2", "mixed1"), lib.cardIds)
+        // A malformed category is refused; a well-formed one this version does not know goes to the "More" shelf.
+        assertEquals(listOf("good", "future", "mixed"), lib.books.map { it.id })
+        assertEquals(listOf("good1", "good2", "future1", "mixed1"), lib.cardIds)
+        assertEquals(listOf("future"), lib.inCategory("more").map { it.id })
     }
 
     @Test fun wrongTypesReadAsEmptyNotAsACrash() {

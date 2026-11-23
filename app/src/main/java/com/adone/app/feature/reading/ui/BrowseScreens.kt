@@ -3,11 +3,13 @@ package com.adone.app.feature.reading.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -40,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.adone.app.core.ui.AdCard
 import com.adone.app.core.ui.AdColors
 import com.adone.app.core.ui.CenterMessage
+import com.adone.app.core.ui.ChipRow
 import com.adone.app.core.ui.ConfirmDialog
 import com.adone.app.core.ui.EmptyState
 import com.adone.app.core.ui.LabeledProgress
@@ -51,6 +54,7 @@ import com.adone.app.core.ui.collectState
 import com.adone.app.core.ui.enterStagger
 import com.adone.app.core.util.safelyOrNull
 import com.adone.app.feature.reading.domain.Book
+import com.adone.app.feature.reading.domain.BookSort
 import com.adone.app.feature.reading.domain.CardText
 import com.adone.app.feature.reading.domain.ReaderSets
 import com.adone.app.feature.reading.domain.ReadingCategories
@@ -60,39 +64,55 @@ import com.adone.app.feature.reading.domain.ReadingText
 private fun listPadding(padding: PaddingValues) =
     PaddingValues(start = 16.dp, end = 16.dp, top = padding.calculateTopPadding() + 8.dp, bottom = padding.calculateBottomPadding() + 32.dp)
 
-/** The books on one shelf. */
+/** The books on one shelf, in the order the reader chose. */
 @Composable
 fun ReadingCategoryScreen(vm: ReadingViewModel, categoryKey: String, onBack: () -> Unit, onBook: (String) -> Unit) {
     val state by vm.state.collectState()
-    ScreenScaffold(title = ReadingCategories.of(categoryKey)?.name ?: "Books", onBack = onBack) { padding ->
+    ScreenScaffold(title = ReadingCategories.shelf(categoryKey).name, onBack = onBack) { padding ->
         if (state.loading) { CenterMessage("Opening the library…"); return@ScreenScaffold }
         state.error?.let { CenterMessage(it); return@ScreenScaffold }
-        val books = state.library.inCategory(categoryKey)
-        if (books.isEmpty()) {
+        val library = state.library
+        val shelf = library.inCategory(categoryKey)
+        if (shelf.isEmpty()) {
             Box(Modifier.padding(padding)) { EmptyState(Icons.Filled.AutoStories, "No books here", "This shelf is empty in the library on this phone.") }
             return@ScreenScaffold
         }
+        val books = remember(shelf, state.sort, state.progress.read, library) { BookSort.sort(shelf, state.sort, state.progress.read, library.newIds) }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = listPadding(padding)) {
             item(key = "count") {
+                val fresh = shelf.count { library.isNew(it) }
                 Text(
-                    "${books.size} ${if (books.size == 1) "book" else "books"} · ${ReadingText.ideas(books.sumOf { it.cards.size })}",
+                    "${ReadingText.books(shelf.size)} · ${ReadingText.ideas(shelf.sumOf { it.cards.size })}" + if (fresh > 0) " · $fresh new" else "",
                     style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
                 )
             }
+            if (shelf.size > 1) item(key = "sort") {
+                ChipRow(BookSort.entries, state.sort, { vm.setSort(it) }, Modifier.padding(vertical = 4.dp).testTag("reading_sort")) { it.label }
+            }
             itemsIndexed(books, key = { _, book -> book.id }) { index, book ->
-                BookCard(book, ReaderSets.readIn(book, state.progress.read), Modifier.enterStagger(index)) { onBook(book.id) }
+                BookCard(
+                    book, ReaderSets.readIn(book, state.progress.read), library.isNew(book), state.realCovers,
+                    if (index < 12) Modifier.enterStagger(index) else Modifier,
+                ) { onBook(book.id) }
             }
         }
     }
 }
 
 @Composable
-private fun BookCard(book: Book, read: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
+private fun BookCard(book: Book, read: Int, isNew: Boolean, realCovers: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     AdCard(modifier.padding(vertical = 4.dp).testTag("reading_book_${book.id}"), onClick = onClick) {
-        Text(book.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Text(ReadingText.bookLine(book), style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Spacer(Modifier.height(6.dp))
-        Text(book.why, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        Row {
+            BookCover(book, realCovers, Modifier.width(64.dp))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                if (isNew) NewBadge(Modifier.padding(bottom = 4.dp))
+                Text(book.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(ReadingText.bookLine(book), style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(6.dp))
+                Text(book.why, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            }
+        }
         LabeledProgress(ReadingText.bookMeta(book), if (book.cards.isEmpty()) 0f else read / book.cards.size.toFloat(), "$read of ${book.cards.size} read")
     }
 }
@@ -111,12 +131,19 @@ fun ReadingBookScreen(vm: ReadingViewModel, bookId: String, onBack: () -> Unit, 
         LazyColumn(Modifier.fillMaxSize(), contentPadding = listPadding(padding)) {
             item(key = "about") {
                 AdCard(Modifier.enterStagger(0)) {
-                    Text(book.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
-                    Text(ReadingText.bookLine(book), style = MaterialTheme.typography.bodyMedium, color = AdColors.TextDim)
-                    Text(
-                        "${ReadingCategories.name(book.category)} · ${ReadingText.bookMeta(book)}",
-                        style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
-                    )
+                    Row {
+                        BookCover(book, state.realCovers, Modifier.width(112.dp))
+                        Spacer(Modifier.width(16.dp))
+                        Column(Modifier.weight(1f)) {
+                            if (state.library.isNew(book)) NewBadge(Modifier.padding(bottom = 4.dp))
+                            Text(book.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+                            Text(ReadingText.bookLine(book), style = MaterialTheme.typography.bodyMedium, color = AdColors.TextDim)
+                            Text(
+                                "${ReadingCategories.name(book.category)} · ${ReadingText.bookMeta(book)}",
+                                style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
+                            )
+                        }
+                    }
                     Spacer(Modifier.height(12.dp))
                     Text("Why read it", style = MaterialTheme.typography.labelLarge, color = AdColors.BlueSoft)
                     Text(book.why, style = MaterialTheme.typography.bodyLarge)
@@ -184,12 +211,19 @@ fun ReadingSearchScreen(vm: ReadingViewModel, onBack: () -> Unit, onBook: (Strin
                     }
                     else -> {
                         if (hits.books.isNotEmpty()) {
-                            item(key = "books") { SectionHeader("Books (${hits.books.size})") }
+                            item(key = "books") { SectionHeader("Books (${hits.books.size}${if (hits.moreBooks) "+" else ""})") }
                             items(hits.books, key = { "b:" + it.id }) { book ->
                                 ListRow(
                                     title = book.title, subtitle = ReadingText.bookLine(book), modifier = Modifier.testTag("reading_book_${book.id}"),
-                                    leading = { Icon(Icons.Filled.AutoStories, contentDescription = null, tint = AdColors.Blue) },
+                                    leading = { BookCover(book, state.realCovers, Modifier.width(36.dp)) },
+                                    trailing = if (library.isNew(book)) ({ NewBadge() }) else null,
                                     onClick = { onBook(book.id) },
+                                )
+                            }
+                            if (hits.moreBooks) item(key = "moreBooks") {
+                                Text(
+                                    "Showing the first ${ReadingSearch.MAX_BOOKS} books. Add a word to narrow the search.",
+                                    style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim, modifier = Modifier.padding(vertical = 8.dp),
                                 )
                             }
                         }

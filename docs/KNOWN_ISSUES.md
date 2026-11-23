@@ -220,3 +220,23 @@ Limits
 - **Restoring tool data replaces each tool's data as a whole** (it does not merge), and the app should be restarted afterwards. Backups made by 1.5.0 cannot be restored by 1.4.0 or older.
 - The new tools keep their data in the app's private files, not in the database, so they are **not part of optional sync**; they travel only in backups.
 - **Passkeys and backup**: whether passkeys work straight after restoring a backup on a new phone has not been tested.
+
+## Added in 1.6.0: limits and what is not verified
+
+Not verified
+- Nothing in 1.6.0 has run on a physical phone.
+- **Apertus AI**: only the Mini 1.5B model was run, on the emulator (it answered correctly in English; its Malayalam was poor). The Main (8B) models have not been loaded anywhere: the emulator has too little memory. The community Apertus 1.5 8B file reports the `apertus` architecture, but Apertus 1.5 upstream uses a newer architecture that this engine version (llama.cpp b12653) does not include, so it may fail to load; the 2509 8B is the fallback. Speed on the OnePlus 13s is unmeasured. The online providers were not tried (no key).
+- Not exercised beyond opening the screen: Bible search, bookmarks, highlights and reading plans; prayer favourites and the Malayalam view; the daily reading reminder; the saints calendar and favourites; reading-pack import from a file and the weekly update check; real book covers; authenticator website icons.
+
+Content to review
+- **Malayalam prayers** were written from memory; a native reader should check the traditional texts, especially the Apostles' Creed, Act of Contrition, Angelus, Hail Holy Queen, Memorare, Fatima prayer and Divine Mercy Chaplet. 31 prayers have no Malayalam text on purpose.
+- **Saints**: some dates should be confirmed against the Syro-Malabar calendar (for example Chavara on 3 January, Rani Maria on 25 February, Kunjachan on 16 October), and about 30 lesser-known saints' dates against the Roman Martyrology.
+- **Book cards** are original summaries written from the model's knowledge of each book; each writer listed the cards it was least sure of. Treat them as introductions, not as the books.
+
+Limits
+- **Daily readings** run only to 31 December 2026: the Church has not yet published the 2026-27 calendar. A newer calendar file can be added later without an app update. The readings data comes from the Commission for Liturgy's publication, whose site says "All rights reserved": fine for personal use; ask the Commission before the app is shared publicly.
+- **Psalms**: both Bibles number the Psalms the old (Vulgate) way. The app maps Hebrew-numbered references, but verse numbers inside a psalm can differ by one or two.
+- The **Malayalam Bible** is not included (copyright); the app links to the POC Bible online. The Bible text is English only.
+- **Apertus models** are 1 to 5 GB and are downloaded on Wi-Fi by default; the 8B needs a phone with 8 GB of RAM or more. Each reply re-reads the whole conversation, so long chats slow down. No image input.
+- The **public library** repository (`adon27/AD-One-Library`) holds only the book cards; the app asks before checking it.
+- **Planned, not built**: sharing one Apertus model file with the Treesa app (see `docs/TASK_LEDGER.md`).

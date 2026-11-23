@@ -95,10 +95,12 @@ import com.adone.app.core.ui.FormDialog
 import com.adone.app.core.ui.NumberInput
 import com.adone.app.core.ui.ScreenScaffold
 import com.adone.app.core.ui.SecureScreen
+import com.adone.app.core.ui.SwitchRow
 import com.adone.app.core.ui.TextInput
 import com.adone.app.core.ui.adViewModel
 import com.adone.app.core.ui.collectState
 import com.adone.app.core.ui.tagsAsIds
+import com.adone.app.feature.authenticator.data.AuthIconStore
 import com.adone.app.feature.authenticator.data.AuthenticatorRepository
 import com.adone.app.feature.authenticator.domain.OtpAlgorithm
 import com.adone.app.feature.authenticator.domain.OtpAuthUri
@@ -130,6 +132,11 @@ fun AuthenticatorScreen(onBack: () -> Unit, onOpenVault: () -> Unit) {
     var topMenu by remember { mutableStateOf(false) }
     var scanning by rememberSaveable { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
+
+    // Icons: only display choices are kept here (a switch and account ids), never anything decrypted.
+    val icons = remember { AuthIconStore.get(context) }
+    var iconsOnline by remember { mutableStateOf(icons.onlineEnabled) }
+    var letterOnlyIds by remember { mutableStateOf(icons.letterOnlyIds()) }
 
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> if (uri != null) vm.importImage(uri) }
     val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) vm.importFile(uri) }
@@ -286,6 +293,12 @@ fun AuthenticatorScreen(onBack: () -> Unit, onOpenVault: () -> Unit) {
                     },
                     onDelete = { deletingId = it },
                     onRemoveUnreadable = { confirmRemoveUnreadable = true },
+                    icons = icons, iconsOnline = iconsOnline, letterOnlyIds = letterOnlyIds,
+                    onIconsOnline = { on -> icons.onlineEnabled = on; iconsOnline = on },
+                    onLetterOnly = { id, on ->
+                        icons.setLetterOnly(id, on)
+                        letterOnlyIds = if (on) letterOnlyIds + id else letterOnlyIds - id
+                    },
                 )
             }
         }
@@ -312,7 +325,12 @@ fun AuthenticatorScreen(onBack: () -> Unit, onOpenVault: () -> Unit) {
                 text = "\"${entry.account.displayName}\" will be removed from the authenticator and its codes stop here.\n\n" +
                     "If two-factor sign-in is still switched on for it, you may lose access to this account. " +
                     "First switch two-factor off on the website, move it to another app, or make sure you have its recovery codes.",
-                onConfirm = { vm.delete(entry.id); deletingId = null },
+                onConfirm = {
+                    vm.delete(entry.id)
+                    icons.forgetAccounts(listOf(entry.id))
+                    letterOnlyIds = letterOnlyIds - entry.id
+                    deletingId = null
+                },
                 onDismiss = { deletingId = null },
             )
         }
@@ -321,7 +339,12 @@ fun AuthenticatorScreen(onBack: () -> Unit, onOpenVault: () -> Unit) {
                 title = "Remove unreadable accounts?",
                 text = "${state.unreadableIds.size} account(s) that can no longer be decrypted will be deleted.",
                 confirmLabel = "Remove",
-                onConfirm = { vm.removeUnreadable(); confirmRemoveUnreadable = false },
+                onConfirm = {
+                    icons.forgetAccounts(state.unreadableIds)
+                    letterOnlyIds = letterOnlyIds - state.unreadableIds.toSet()
+                    vm.removeUnreadable()
+                    confirmRemoveUnreadable = false
+                },
                 onDismiss = { confirmRemoveUnreadable = false },
             )
         }
@@ -432,6 +455,11 @@ private fun AccountList(
     onReveal: (String) -> Unit,
     onDelete: (String) -> Unit,
     onRemoveUnreadable: () -> Unit,
+    icons: AuthIconStore,
+    iconsOnline: Boolean,
+    letterOnlyIds: Set<String>,
+    onIconsOnline: (Boolean) -> Unit,
+    onLetterOnly: (String, Boolean) -> Unit,
 ) {
     val visible = remember(state.entries, query) { OtpValidation.filter(state.entries, query) { it.account } }
     val searching = query.isNotBlank()
@@ -499,7 +527,23 @@ private fun AccountList(
                     onMoveDown = if (!searching && index < state.entries.size - 1) ({ onMove(entry.id, 1) }) else null,
                     onReveal = { onReveal(entry.id) },
                     onDelete = { onDelete(entry.id) },
+                    icons = icons, iconsOnline = iconsOnline, letterOnly = entry.id in letterOnlyIds,
+                    onLetterOnly = { on -> onLetterOnly(entry.id, on) },
                 )
+            }
+            item(key = "icons") {
+                AdCard(Modifier.padding(top = 8.dp)) {
+                    SwitchRow(
+                        "Fetch icons from websites", iconsOnline, onIconsOnline, // test tag: switch_fetch_icons_from_websites
+                        description = "Off: icons come only from apps installed on this phone, or a letter is shown.",
+                    )
+                    Text(
+                        "AD ONE will contact each service's own website to fetch its icon; this shows those sites that you use them. " +
+                            "Only well-known services are contacted, and only while this screen is open. " +
+                            "Your account names, secret keys and codes are never sent. Switching this off deletes the fetched icons.",
+                        style = MaterialTheme.typography.bodySmall, color = AdColors.TextDim,
+                    )
+                }
             }
         }
     }
@@ -515,6 +559,10 @@ private fun AccountRow(
     onMoveDown: (() -> Unit)?,
     onReveal: () -> Unit,
     onDelete: () -> Unit,
+    icons: AuthIconStore,
+    iconsOnline: Boolean,
+    letterOnly: Boolean,
+    onLetterOnly: (Boolean) -> Unit,
 ) {
     val a = entry.account
     val counter = Totp.counter(nowSeconds, a.period)
@@ -536,6 +584,8 @@ private fun AccountRow(
         border = BorderStroke(1.dp, AdColors.Hairline),
     ) {
         Row(Modifier.heightIn(min = 72.dp).padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            AuthIcon(issuer = a.issuer, fallbackName = a.displayName, letterOnly = letterOnly, online = iconsOnline, store = icons)
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(a.displayName, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (a.issuer.isNotEmpty() && a.account.isNotEmpty()) {
@@ -570,6 +620,10 @@ private fun AccountRow(
                     if (onMoveUp != null) DropdownMenuItem(text = { Text("Move up") }, onClick = { menu = false; onMoveUp() })
                     if (onMoveDown != null) DropdownMenuItem(text = { Text("Move down") }, onClick = { menu = false; onMoveDown() })
                     DropdownMenuItem(text = { Text("Show secret / QR") }, onClick = { menu = false; onReveal() })
+                    DropdownMenuItem(
+                        text = { Text(if (letterOnly) "Use service icon" else "Use letter tile") },
+                        onClick = { menu = false; onLetterOnly(!letterOnly) },
+                    )
                     DropdownMenuItem(text = { Text("Delete", color = AdColors.Bad) }, onClick = { menu = false; onDelete() })
                 }
             }

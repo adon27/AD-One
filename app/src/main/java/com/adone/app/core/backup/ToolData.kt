@@ -60,6 +60,8 @@ object ToolData {
         Dir("worklog"),
         Dir("clients"),
         Dir("runbooks"),
+        Dir("reading_packs"),
+        Dir("faith"),
     )
 
     val PREFS: List<Prefs> = listOf(

@@ -2,7 +2,7 @@ package com.adone.app.feature.reading.domain
 
 import java.util.Locale
 
-/** A shelf of the library. The list is fixed in code; the content file refers to categories by [key]. */
+/** A shelf of the library. The known shelves are fixed in code; the content files refer to categories by [key]. */
 data class ReadingCategory(val key: String, val name: String)
 
 object ReadingCategories {
@@ -18,11 +18,28 @@ object ReadingCategories {
         ReadingCategory("people", "Communication & Relationships"),
         ReadingCategory("creativity", "Creativity & Learning"),
         ReadingCategory("future", "Technology & the Future"),
+        ReadingCategory("faith", "Faith & Spirit"),
+        ReadingCategory("work", "Work & Career"),
+        ReadingCategory("family", "Family & Relationships"),
     )
     val keys: Set<String> = all.map { it.key }.toSet()
 
+    /** Where a book goes when a newer pack uses a category this version of the app has never heard of. */
+    val MORE = ReadingCategory("more", "More")
+
+    /** Every shelf that can be shown, the catch-all last. */
+    val shelves: List<ReadingCategory> = all + MORE
+
+    /** A category key as a content file may write it: a short plain word. Anything else is not a category at all. */
+    private val KEY = Regex("[a-z0-9_]{1,24}")
+    fun wellFormed(key: String): Boolean = KEY.matches(key)
+
     fun of(key: String): ReadingCategory? = all.firstOrNull { it.key == key }
-    fun name(key: String): String = of(key)?.name ?: key
+
+    /** The shelf a category is shown on: its own when the app knows it, else "More". Never fails. */
+    fun shelf(key: String): ReadingCategory = of(key) ?: MORE
+    fun shelfKey(key: String): String = if (key in keys) key else MORE.key
+    fun name(key: String): String = shelf(key).name
 }
 
 /** One idea from a book, explained in the app's own words. [tryThis] is an optional one-line action. */
@@ -38,14 +55,20 @@ data class Book(
     val why: String,
     val minutes: Int,
     val cards: List<IdeaCard>,
+    /** Name of the pack the book came from; "" for the library that has always shipped with the app. */
+    val pack: String = "",
 )
 
-/** The whole library, immutable once loaded. Lookups are by the short ids used in the content file. */
-class Library(val books: List<Book>) {
+/**
+ * The whole library, immutable once loaded. Lookups are by the short ids used in the content files.
+ * [newIds] are the books that arrived recently (see [NewBooks]); they carry a "New" marker for a while.
+ */
+class Library(val books: List<Book>, val newIds: Set<String> = emptySet()) {
     val cards: List<IdeaCard> = books.flatMap { it.cards }
     val cardIds: List<String> = cards.map { it.id }
     private val bookById: Map<String, Book> = books.associateBy { it.id }
     private val cardById: Map<String, IdeaCard> = cards.associateBy { it.id }
+    private val byShelf: Map<String, List<Book>> = books.groupBy { ReadingCategories.shelfKey(it.category) }
 
     // Built once with the library (which is loaded off the main thread), so searching never lower-cases the text again.
     private val bookText: Map<String, String> = books.associate { it.id to fold("${it.title} ${it.author} ${ReadingCategories.name(it.category)}") }
@@ -56,10 +79,19 @@ class Library(val books: List<Book>) {
 
     val isEmpty: Boolean get() = cards.isEmpty()
 
+    /** The shelves that have at least one book, in their fixed order, "More" last. */
+    val shelves: List<ReadingCategory> = ReadingCategories.shelves.filter { byShelf[it.key]?.isNotEmpty() == true }
+
+    /** Books that arrived recently, in library order. */
+    val newBooks: List<Book> = if (newIds.isEmpty()) emptyList() else books.filter { it.id in newIds }
+
     fun book(id: String): Book? = bookById[id]
     fun card(id: String): IdeaCard? = cardById[id]
     fun bookOf(card: IdeaCard): Book? = bookById[card.bookId]
-    fun inCategory(key: String): List<Book> = books.filter { it.category == key }
+
+    /** Books on the shelf [key]; "more" gives every book whose category this version of the app does not know. */
+    fun inCategory(key: String): List<Book> = byShelf[key].orEmpty()
+    fun isNew(book: Book): Boolean = book.id in newIds
     fun searchText(book: Book): String = bookText[book.id].orEmpty()
     fun searchText(card: IdeaCard): String = cardText[card.id].orEmpty()
 
@@ -116,4 +148,6 @@ object ReadingText {
 
     fun bookLine(book: Book): String = listOf(book.author, book.year).filter { it.isNotBlank() }.joinToString(" · ")
     fun bookMeta(book: Book): String = "${ideas(book.cards.size)} · ${minutes(book.minutes)}"
+    fun books(n: Int): String = if (n == 1) "1 book" else "$n books"
+    fun packs(n: Int): String = if (n == 1) "1 pack" else "$n packs"
 }

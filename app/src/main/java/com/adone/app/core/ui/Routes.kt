@@ -3,6 +3,8 @@ package com.adone.app.core.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Today
+import androidx.compose.material.icons.filled.Church
+import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.HourglassBottom
@@ -109,6 +111,8 @@ object Routes {
     const val WORKLOG = "worklog"
     const val CLIENTS = "clients"
     const val RUNBOOKS = "runbooks"
+    const val FAITH = "faith"
+    const val AICHAT = "aichat"
 }
 
 data class ModuleInfo(val route: String, val title: String, val tagline: String, val icon: ImageVector)
@@ -121,6 +125,7 @@ val MODULES: List<ModuleInfo> = listOf(
     ModuleInfo(Routes.CALENDAR, "Calendar & Tasks", "Events and to-dos", Icons.Filled.CalendarMonth),
     ModuleInfo(Routes.KNOWLEDGE, "Knowledge", "Notes, learning, flashcards", Icons.Filled.School),
     ModuleInfo(Routes.JOURNAL, "Journal", "Daily entries and mood", Icons.Filled.EditNote),
+    ModuleInfo(Routes.FAITH, "Faith", "Bible, daily readings, prayers, Rosary, saints", Icons.Filled.Church),
     ModuleInfo(Routes.VAULT, "Vault", "Encrypted secrets", Icons.Filled.Lock),
     ModuleInfo(Routes.RELATIONSHIPS, "Relationships", "People, birthdays, contact log", Icons.Filled.People),
     ModuleInfo(Routes.VEHICLE, "Vehicles", "Fuel, service, documents", Icons.Filled.DirectionsCar),
@@ -152,6 +157,7 @@ val TOOLS: List<ToolInfo> = listOf(
     ToolInfo(Routes.NET_TOOLS, "Network Diagnostics", "Speed test, ping, DNS, Wi-Fi and more", Icons.Filled.NetworkCheck, "IT & Network"),
     ToolInfo(Routes.IT_TOOLS, "IT Toolbox", "Hashes, JSON, JWT, regex, logs, SSH and more", Icons.Filled.Terminal, "IT & Network"),
     ToolInfo(Routes.WEBADMIN, "Websites & Security", "Uptime, SSL, DNS, mail and security checks for your sites", Icons.Filled.Language, "IT & Network"),
+    ToolInfo(Routes.AICHAT, "Apertus AI", "Private AI chat that runs on your phone", Icons.Filled.SmartToy, "Everyday"),
     ToolInfo(Routes.BRIEFING, "Today", "Your day at a glance: what is due, late and expiring", Icons.Filled.Today, "Everyday"),
     ToolInfo(Routes.EXPIRY, "Expiring soon", "Insurance, licence, passport, PUC and every renewal date", Icons.Filled.HourglassBottom, "Everyday"),
     ToolInfo(Routes.SNIPPETS, "Snippets", "Text you paste often, one tap to copy", Icons.Filled.ContentPaste, "Everyday"),

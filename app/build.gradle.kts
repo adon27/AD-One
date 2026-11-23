@@ -18,6 +18,7 @@ val keystoreProps = Properties().apply {
 
 android {
     namespace = "com.adone.app"
+    ndkVersion = "28.2.13676358"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
@@ -32,6 +33,15 @@ android {
         // Native code (text recognition, camera) only for 64-bit phones and the x86_64 emulator.
         // Android 14+ phones are arm64; dropping 32-bit ABIs roughly halves the APK.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        // The on-device AI engine (llama.cpp) is built optimised even in debug builds; unoptimised it is unusably slow.
+        externalNativeBuild { cmake { arguments += listOf("-DCMAKE_BUILD_TYPE=Release") } }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "4.1.2"
+        }
     }
 
     signingConfigs {

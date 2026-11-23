@@ -1,7 +1,13 @@
 package com.adone.app.feature.reading.domain
 
 /** What a search found. [moreCards] is true when the list of ideas was cut at [ReadingSearch.MAX_CARDS]. */
-data class SearchHits(val books: List<Book> = emptyList(), val cards: List<IdeaCard> = emptyList(), val moreCards: Boolean = false) {
+data class SearchHits(
+    val books: List<Book> = emptyList(),
+    val cards: List<IdeaCard> = emptyList(),
+    val moreCards: Boolean = false,
+    /** True when the list of books was cut at [ReadingSearch.MAX_BOOKS]. */
+    val moreBooks: Boolean = false,
+) {
     val isEmpty: Boolean get() = books.isEmpty() && cards.isEmpty()
 }
 
@@ -13,6 +19,7 @@ data class SearchHits(val books: List<Book> = emptyList(), val cards: List<IdeaC
 object ReadingSearch {
     const val MIN_QUERY = 2
     const val MAX_CARDS = 60
+    const val MAX_BOOKS = 40
     private const val MAX_TERMS = 6
 
     fun terms(query: String): List<String> =
@@ -24,10 +31,13 @@ object ReadingSearch {
     fun search(library: Library, query: String): SearchHits {
         if (!isSearchable(query)) return SearchHits()
         val terms = terms(query)
-        val books = library.books.filter { b -> library.searchText(b).let { text -> terms.all { it in text } } }
+        val matchingBooks = library.books.filter { b -> library.searchText(b).let { text -> terms.all { it in text } } }
+        // A book whose title has every word comes before one found by its author or shelf.
+        val (bookTitle, bookOther) = matchingBooks.partition { b -> Library.fold(b.title).let { title -> terms.all { it in title } } }
+        val books = bookTitle + bookOther
         val matching = library.cards.filter { c -> library.searchText(c).let { text -> terms.all { it in text } } }
         val (inTitle, inBody) = matching.partition { c -> Library.fold(c.title).let { title -> terms.all { it in title } } }
         val ranked = inTitle + inBody
-        return SearchHits(books, ranked.take(MAX_CARDS), ranked.size > MAX_CARDS)
+        return SearchHits(books.take(MAX_BOOKS), ranked.take(MAX_CARDS), ranked.size > MAX_CARDS, books.size > MAX_BOOKS)
     }
 }

@@ -1,0 +1,519 @@
+{
+ "key": "drb",
+ "name": "Douay-Rheims (1899)",
+ "note": "Douay-Rheims 1899 American Edition, translated from the Latin Vulgate. Public domain. Text from eBible.org.",
+ "psalmNumbering": "vulgate",
+ "books": [
+  {
+   "code": "GEN",
+   "name": "Genesis",
+   "nameMl": "ഉല്പത്തി",
+   "testament": "OT",
+   "chapters": 50
+  },
+  {
+   "code": "EXO",
+   "name": "Exodus",
+   "nameMl": "പുറപ്പാട്",
+   "testament": "OT",
+   "chapters": 40
+  },
+  {
+   "code": "LEV",
+   "name": "Leviticus",
+   "nameMl": "ലേവ്യർ",
+   "testament": "OT",
+   "chapters": 27
+  },
+  {
+   "code": "NUM",
+   "name": "Numbers",
+   "nameMl": "സംഖ്യ",
+   "testament": "OT",
+   "chapters": 36
+  },
+  {
+   "code": "DEU",
+   "name": "Deuteronomy",
+   "nameMl": "നിയമാവർത്തനം",
+   "testament": "OT",
+   "chapters": 34
+  },
+  {
+   "code": "JOS",
+   "name": "Joshua",
+   "nameMl": "ജോഷ്വ",
+   "testament": "OT",
+   "chapters": 24
+  },
+  {
+   "code": "JDG",
+   "name": "Judges",
+   "nameMl": "ന്യായാധിപന്മാർ",
+   "testament": "OT",
+   "chapters": 21
+  },
+  {
+   "code": "RUT",
+   "name": "Ruth",
+   "nameMl": "റൂത്ത്",
+   "testament": "OT",
+   "chapters": 4
+  },
+  {
+   "code": "1SA",
+   "name": "1 Samuel",
+   "nameMl": "1 സാമുവൽ",
+   "testament": "OT",
+   "chapters": 31
+  },
+  {
+   "code": "2SA",
+   "name": "2 Samuel",
+   "nameMl": "2 സാമുവൽ",
+   "testament": "OT",
+   "chapters": 24
+  },
+  {
+   "code": "1KI",
+   "name": "1 Kings",
+   "nameMl": "1 രാജാക്കന്മാർ",
+   "testament": "OT",
+   "chapters": 22
+  },
+  {
+   "code": "2KI",
+   "name": "2 Kings",
+   "nameMl": "2 രാജാക്കന്മാർ",
+   "testament": "OT",
+   "chapters": 25
+  },
+  {
+   "code": "1CH",
+   "name": "1 Chronicles",
+   "nameMl": "1 ദിനവൃത്താന്തം",
+   "testament": "OT",
+   "chapters": 29
+  },
+  {
+   "code": "2CH",
+   "name": "2 Chronicles",
+   "nameMl": "2 ദിനവൃത്താന്തം",
+   "testament": "OT",
+   "chapters": 36
+  },
+  {
+   "code": "EZR",
+   "name": "Ezra",
+   "nameMl": "എസ്രാ",
+   "testament": "OT",
+   "chapters": 10
+  },
+  {
+   "code": "NEH",
+   "name": "Nehemiah",
+   "nameMl": "നെഹെമിയ",
+   "testament": "OT",
+   "chapters": 13
+  },
+  {
+   "code": "TOB",
+   "name": "Tobit",
+   "nameMl": "തോബിത്",
+   "testament": "OT",
+   "chapters": 14
+  },
+  {
+   "code": "JDT",
+   "name": "Judith",
+   "nameMl": "യൂദിത്ത്",
+   "testament": "OT",
+   "chapters": 16
+  },
+  {
+   "code": "EST",
+   "name": "Esther",
+   "nameMl": "എസ്തേർ",
+   "testament": "OT",
+   "chapters": 16
+  },
+  {
+   "code": "1MA",
+   "name": "1 Maccabees",
+   "nameMl": "1 മക്കബായർ",
+   "testament": "OT",
+   "chapters": 16
+  },
+  {
+   "code": "2MA",
+   "name": "2 Maccabees",
+   "nameMl": "2 മക്കബായർ",
+   "testament": "OT",
+   "chapters": 15
+  },
+  {
+   "code": "JOB",
+   "name": "Job",
+   "nameMl": "ജോബ്",
+   "testament": "OT",
+   "chapters": 42
+  },
+  {
+   "code": "PSA",
+   "name": "Psalms",
+   "nameMl": "സങ്കീർത്തനങ്ങൾ",
+   "testament": "OT",
+   "chapters": 150
+  },
+  {
+   "code": "PRO",
+   "name": "Proverbs",
+   "nameMl": "സുഭാഷിതങ്ങൾ",
+   "testament": "OT",
+   "chapters": 31
+  },
+  {
+   "code": "ECC",
+   "name": "Ecclesiastes",
+   "nameMl": "സഭാപ്രസംഗകൻ",
+   "testament": "OT",
+   "chapters": 12
+  },
+  {
+   "code": "SNG",
+   "name": "Song of Songs",
+   "nameMl": "ഉത്തമഗീതം",
+   "testament": "OT",
+   "chapters": 8
+  },
+  {
+   "code": "WIS",
+   "name": "Wisdom",
+   "nameMl": "ജ്ഞാനം",
+   "testament": "OT",
+   "chapters": 19
+  },
+  {
+   "code": "SIR",
+   "name": "Sirach",
+   "nameMl": "പ്രഭാഷകൻ",
+   "testament": "OT",
+   "chapters": 51
+  },
+  {
+   "code": "ISA",
+   "name": "Isaiah",
+   "nameMl": "ഏശയ്യാ",
+   "testament": "OT",
+   "chapters": 66
+  },
+  {
+   "code": "JER",
+   "name": "Jeremiah",
+   "nameMl": "ജറെമിയ",
+   "testament": "OT",
+   "chapters": 52
+  },
+  {
+   "code": "LAM",
+   "name": "Lamentations",
+   "nameMl": "വിലാപങ്ങൾ",
+   "testament": "OT",
+   "chapters": 5
+  },
+  {
+   "code": "BAR",
+   "name": "Baruch",
+   "nameMl": "ബാറൂക്ക്",
+   "testament": "OT",
+   "chapters": 6
+  },
+  {
+   "code": "EZK",
+   "name": "Ezekiel",
+   "nameMl": "എസെക്കിയേൽ",
+   "testament": "OT",
+   "chapters": 48
+  },
+  {
+   "code": "DAN",
+   "name": "Daniel",
+   "nameMl": "ദാനിയേൽ",
+   "testament": "OT",
+   "chapters": 14
+  },
+  {
+   "code": "HOS",
+   "name": "Hosea",
+   "nameMl": "ഹോസിയ",
+   "testament": "OT",
+   "chapters": 14
+  },
+  {
+   "code": "JOL",
+   "name": "Joel",
+   "nameMl": "ജോയേൽ",
+   "testament": "OT",
+   "chapters": 3
+  },
+  {
+   "code": "AMO",
+   "name": "Amos",
+   "nameMl": "ആമോസ്",
+   "testament": "OT",
+   "chapters": 9
+  },
+  {
+   "code": "OBA",
+   "name": "Obadiah",
+   "nameMl": "ഒബാദിയ",
+   "testament": "OT",
+   "chapters": 1
+  },
+  {
+   "code": "JON",
+   "name": "Jonah",
+   "nameMl": "യോനാ",
+   "testament": "OT",
+   "chapters": 4
+  },
+  {
+   "code": "MIC",
+   "name": "Micah",
+   "nameMl": "മിക്കാ",
+   "testament": "OT",
+   "chapters": 7
+  },
+  {
+   "code": "NAM",
+   "name": "Nahum",
+   "nameMl": "നാഹും",
+   "testament": "OT",
+   "chapters": 3
+  },
+  {
+   "code": "HAB",
+   "name": "Habakkuk",
+   "nameMl": "ഹബക്കുക്ക്",
+   "testament": "OT",
+   "chapters": 3
+  },
+  {
+   "code": "ZEP",
+   "name": "Zephaniah",
+   "nameMl": "സെഫാനിയ",
+   "testament": "OT",
+   "chapters": 3
+  },
+  {
+   "code": "HAG",
+   "name": "Haggai",
+   "nameMl": "ഹഗ്ഗായി",
+   "testament": "OT",
+   "chapters": 2
+  },
+  {
+   "code": "ZEC",
+   "name": "Zechariah",
+   "nameMl": "സഖറിയ",
+   "testament": "OT",
+   "chapters": 14
+  },
+  {
+   "code": "MAL",
+   "name": "Malachi",
+   "nameMl": "മലാക്കി",
+   "testament": "OT",
+   "chapters": 4
+  },
+  {
+   "code": "MAT",
+   "name": "Matthew",
+   "nameMl": "മത്തായി",
+   "testament": "NT",
+   "chapters": 28
+  },
+  {
+   "code": "MRK",
+   "name": "Mark",
+   "nameMl": "മർക്കോസ്",
+   "testament": "NT",
+   "chapters": 16
+  },
+  {
+   "code": "LUK",
+   "name": "Luke",
+   "nameMl": "ലൂക്കാ",
+   "testament": "NT",
+   "chapters": 24
+  },
+  {
+   "code": "JHN",
+   "name": "John",
+   "nameMl": "യോഹന്നാൻ",
+   "testament": "NT",
+   "chapters": 21
+  },
+  {
+   "code": "ACT",
+   "name": "Acts of the Apostles",
+   "nameMl": "അപ്പസ്തോലപ്രവർത്തനങ്ങൾ",
+   "testament": "NT",
+   "chapters": 28
+  },
+  {
+   "code": "ROM",
+   "name": "Romans",
+   "nameMl": "റോമാ",
+   "testament": "NT",
+   "chapters": 16
+  },
+  {
+   "code": "1CO",
+   "name": "1 Corinthians",
+   "nameMl": "1 കോറിന്തോസ്",
+   "testament": "NT",
+   "chapters": 16
+  },
+  {
+   "code": "2CO",
+   "name": "2 Corinthians",
+   "nameMl": "2 കോറിന്തോസ്",
+   "testament": "NT",
+   "chapters": 13
+  },
+  {
+   "code": "GAL",
+   "name": "Galatians",
+   "nameMl": "ഗലാത്തിയ",
+   "testament": "NT",
+   "chapters": 6
+  },
+  {
+   "code": "EPH",
+   "name": "Ephesians",
+   "nameMl": "എഫേസോസ്",
+   "testament": "NT",
+   "chapters": 6
+  },
+  {
+   "code": "PHP",
+   "name": "Philippians",
+   "nameMl": "ഫിലിപ്പി",
+   "testament": "NT",
+   "chapters": 4
+  },
+  {
+   "code": "COL",
+   "name": "Colossians",
+   "nameMl": "കൊളോസോസ്",
+   "testament": "NT",
+   "chapters": 4
+  },
+  {
+   "code": "1TH",
+   "name": "1 Thessalonians",
+   "nameMl": "1 തെസലോനിക്ക",
+   "testament": "NT",
+   "chapters": 5
+  },
+  {
+   "code": "2TH",
+   "name": "2 Thessalonians",
+   "nameMl": "2 തെസലോനിക്ക",
+   "testament": "NT",
+   "chapters": 3
+  },
+  {
+   "code": "1TI",
+   "name": "1 Timothy",
+   "nameMl": "1 തിമോത്തേയോസ്",
+   "testament": "NT",
+   "chapters": 6
+  },
+  {
+   "code": "2TI",
+   "name": "2 Timothy",
+   "nameMl": "2 തിമോത്തേയോസ്",
+   "testament": "NT",
+   "chapters": 4
+  },
+  {
+   "code": "TIT",
+   "name": "Titus",
+   "nameMl": "തീത്തോസ്",
+   "testament": "NT",
+   "chapters": 3
+  },
+  {
+   "code": "PHM",
+   "name": "Philemon",
+   "nameMl": "ഫിലെമോൻ",
+   "testament": "NT",
+   "chapters": 1
+  },
+  {
+   "code": "HEB",
+   "name": "Hebrews",
+   "nameMl": "ഹെബ്രായർ",
+   "testament": "NT",
+   "chapters": 13
+  },
+  {
+   "code": "JAS",
+   "name": "James",
+   "nameMl": "യാക്കോബ്",
+   "testament": "NT",
+   "chapters": 5
+  },
+  {
+   "code": "1PE",
+   "name": "1 Peter",
+   "nameMl": "1 പത്രോസ്",
+   "testament": "NT",
+   "chapters": 5
+  },
+  {
+   "code": "2PE",
+   "name": "2 Peter",
+   "nameMl": "2 പത്രോസ്",
+   "testament": "NT",
+   "chapters": 3
+  },
+  {
+   "code": "1JN",
+   "name": "1 John",
+   "nameMl": "1 യോഹന്നാൻ",
+   "testament": "NT",
+   "chapters": 5
+  },
+  {
+   "code": "2JN",
+   "name": "2 John",
+   "nameMl": "2 യോഹന്നാൻ",
+   "testament": "NT",
+   "chapters": 1
+  },
+  {
+   "code": "3JN",
+   "name": "3 John",
+   "nameMl": "3 യോഹന്നാൻ",
+   "testament": "NT",
+   "chapters": 1
+  },
+  {
+   "code": "JUD",
+   "name": "Jude",
+   "nameMl": "യൂദാ",
+   "testament": "NT",
+   "chapters": 1
+  },
+  {
+   "code": "REV",
+   "name": "Revelation",
+   "nameMl": "വെളിപാട്",
+   "testament": "NT",
+   "chapters": 22
+  }
+ ]
+}

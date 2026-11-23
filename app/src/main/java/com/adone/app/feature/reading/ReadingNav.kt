@@ -19,6 +19,7 @@ import com.adone.app.feature.reading.ui.ReaderScreen
 import com.adone.app.feature.reading.ui.ReadingBookScreen
 import com.adone.app.feature.reading.ui.ReadingCategoryScreen
 import com.adone.app.feature.reading.ui.ReadingHomeScreen
+import com.adone.app.feature.reading.ui.ReadingLibraryScreen
 import com.adone.app.feature.reading.ui.ReadingSavedScreen
 import com.adone.app.feature.reading.ui.ReadingSearchScreen
 import com.adone.app.feature.reading.ui.ReadingViewModel
@@ -28,6 +29,7 @@ const val READING_ROUTE = "reading"
 
 private const val SEARCH = "$READING_ROUTE/search"
 private const val SAVED = "$READING_ROUTE/saved"
+private const val LIBRARY = "$READING_ROUTE/library"
 private fun category(key: String) = "$READING_ROUTE/category/$key"
 private fun book(id: String) = "$READING_ROUTE/book/$id"
 
@@ -62,6 +64,8 @@ fun NavGraphBuilder.readingGraph(nav: NavHostController) {
                 onCategory = { open(category(it)) },
                 onSearch = { open(SEARCH) },
                 onSaved = { open(SAVED) },
+                onBook = { open(book(it)) },
+                onLibrary = { open(LIBRARY) },
             )
         }
     }
@@ -81,6 +85,9 @@ fun NavGraphBuilder.readingGraph(nav: NavHostController) {
                 onIdea = { bookId, index -> open(reader(ReaderSets.BOOK, bookId, index)) },
             )
         }
+    }
+    composable(LIBRARY) { entry ->
+        Shared(nav, entry) { vm -> ReadingLibraryScreen(vm, onBack = back) }
     }
     composable(SAVED) { entry ->
         Shared(nav, entry) { vm -> ReadingSavedScreen(vm, onBack = back, onOpen = { index -> open(reader(ReaderSets.SAVED, NO_ARG, index)) }) }
