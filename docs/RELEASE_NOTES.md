@@ -1,4 +1,71 @@
-# AD ONE 1.4.0 — Release Notes
+# AD ONE 1.5.0 — Release Notes
+
+Android 14 or newer, 64-bit phones. Installs over earlier versions and keeps your data.
+
+| | |
+|---|---|
+| File | `release/AD-ONE-release.apk` |
+| Version | 1.5.0 (versionCode 7) |
+| Size | 47,395,262 bytes |
+| SHA-256 | `19f32d639afdb920a64627e488148e45e8309d1835e3e696c848acc88add9fc0` |
+| Signing certificate SHA-256 | `a0dc49c873fe69141c1f3af2a6ff49e27ed2344c274657c9736edfe7f002a948` |
+| Database schema | version 3 (unchanged) |
+| Developer | ADON DOMINIC |
+
+## What changed since 1.4.0
+
+**Your day in one place**
+- **Today**: a morning briefing screen with events, tasks due and late, habits, bills and other dated items for the next week, what is expiring, month spend, weather and headlines. The daily notification now carries the same and opens this screen. Also the first quick action on the dashboard.
+- **Search everything**: search now also finds tools and screens by name, receipts, UPI payments, places, recordings, documents, and everything the new tools keep (bills, clients, snippets, runbooks…). Vault item titles are included only while the vault is unlocked; passwords are never searched.
+- **Home-screen widgets with live data**: Agenda, Money (month, today, next bill), Habits (with one-tap check-in) and Quick add. Add them from the launcher's widget list.
+
+**Money**
+- **Bills & Subscriptions**: recurring payments with due dates, reminders, payment history, monthly and yearly totals, and an optional Finance entry when you mark one paid.
+- **Split & Lend**: who owes you and whom you owe, part payments, a bill splitter, and a reminder message to share.
+- **Expiring soon**: insurance, licence, passport, PUC, warranties and other renewals in one list, together with vehicle documents and the domain and certificate dates of the sites you monitor.
+
+**Capture from anywhere**
+- **Save to AD ONE** in other apps' share menus: text and links become a note, task, inbox item or snippet; pictures become a receipt or document; PDFs become documents.
+- **Quick Settings tiles**: New task, New expense, New note. Add them by editing the Quick Settings panel.
+- **Snippets**: text you paste often, one tap to copy, with a "sensitive" option that hides the text on screen.
+
+**Work**
+- **Work Log**: time per client or project with a start/stop timer that keeps running when the app is closed, weekly and monthly summaries, CSV and text export.
+- **Clients & Servers**: clients with their servers, websites, services and renewal dates. Not for passwords: those stay in the Vault.
+- **Runbooks**: reusable step-by-step checklists with six starter templates, runs with ticked steps and history.
+
+**Vault**
+- **Passkeys**: AD ONE can be the phone's passkey provider; passkeys are created on the phone and kept in the vault.
+
+**Backup**
+- Backups now include the data of the tools that keep their own files (websites, IT toolbox, network tools and all the new tools above).
+- **Automatic backup** gains daily or weekly frequency, 3/7/14/30 copies, optional files, Wi-Fi-only and charging-only conditions, "Back up now", a check that each new copy can be read back before older ones are removed, and a warning when no automatic backup has succeeded for a week.
+
+## Verification
+
+All on the Android 14 emulator. Nothing in this release has run on a physical phone.
+
+- 1,753 unit tests pass (was 1,437), one skipped. The new ones cover the pure logic of every new tool: briefing text, search grouping,
+  widget rows, bill cycles and totals, balances and split rounding, expiry grouping, shared-content classification, snippets,
+  work-log time maths and export, client rules, runbook steps and templates, the backup archive with tool data, and the passkey core.
+- Smoke test on the debug build, 28 of 28 (`qa/tests/v15-smoke.ps1`, `qa/evidence/v15-smoke.csv`): every new tool opens; a bill
+  saves, appears in Today and is found by search; search offers tools by name; the work-log timer survives the app being closed;
+  shared text opens the save sheet; the quick-capture sheet cannot be opened from outside the app; tiles, widgets and the passkey
+  service are registered; nothing in the problem journal.
+- The signed release (`qa/tests/release-1.5.0.ps1`, `qa/evidence/release-1.5.0-verification.csv`): 29 of 31 on the first run. The two
+  that failed were the upgrade checks, because the script did not wait long enough for 1.4.0 to draw. Run again on their own with
+  longer waits (`qa/tests/release-1.5.0-upgrade.ps1`, `qa/evidence/release-1.5.0-upgrade.csv`) they pass 6 of 6: a record made in
+  signed 1.4.0 is still there after installing signed 1.5.0 over it. The other 29: signature, version, permissions, self-check, every
+  new tool opening after code shrinking, a bill saved and read back after a restart, Today, search, share sheet, tiles, widgets,
+  passkey and autofill services, no fatal exception.
+- Passkeys: see `docs/KNOWN_ISSUES.md`. The provider is registered and Android offers it; no passkey has been created at or used with
+  a real site.
+
+Not exercised beyond opening and unit tests: see "Added in 1.5.0" in `docs/KNOWN_ISSUES.md`.
+
+See `docs/KNOWN_ISSUES.md`, sections "Added in 1.5.0" and "Passkeys", for limits.
+
+# Earlier: AD ONE 1.4.0
 
 Android 14 or newer, 64-bit phones. Installs over earlier versions and keeps your data.
 

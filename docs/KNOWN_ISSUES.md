@@ -128,7 +128,7 @@ Other
   from the launcher's own widget list in that case. Tested with the stock Android 14 emulator launcher only.
 
 
-## Passkeys (added after 1.4.0): limits and what is not verified
+## Passkeys (1.5.0): limits and what is not verified
 
 AD ONE can be chosen as the phone's passkey provider (Android Settings > Passwords, passkeys and accounts). Passkeys are created on the phone, stored as encrypted rows of the vault, and used only after a fresh fingerprint, face or screen-lock check.
 
@@ -200,3 +200,23 @@ IT Toolbox
 
 Fixed in 1.4.0
 - Finance never created its default categories (present since 1.1.0).
+
+## Added in 1.5.0: limits and what is not verified
+
+Not verified
+- Nothing in 1.5.0 has run on a physical phone.
+- Opened and unit-tested only, not exercised on a device: the four data widgets on a real home screen (layout, sizing, the habit check-in tap, refresh after midnight); the Quick Settings tiles and the quick-capture sheet they open; sharing pictures and PDFs into AD ONE (only shared text was tried); Split & Lend, Expiring soon, Snippets and Clients beyond opening; running a runbook; work-log export; the new automatic-backup options, the read-back check and the stale-backup warning; restoring a backup that contains tool data; reminders for bills and expiry items; the richer briefing notification.
+- The 41 on-device tests and the fault-injection and shortcut scripts from 1.3.0, and the 1.4.0 smoke test, were not re-run on 1.5.0.
+
+Limits
+- **No clipboard history.** Android does not let an app read the clipboard in the background; Snippets holds only what you save.
+- **Widgets and app lock**: with the app lock on, the Agenda, Money and Habits widgets show "Open AD ONE" instead of your data.
+- **News in the briefing** appears only if Daily News was opened in the last day; the app does not download news in the background. Weather uses the last saved forecast.
+- **Search** opens the tool that owns a result, not always the exact record; totals count what was fetched (up to 200 database rows and 30 per tool).
+- **Shared receipts** are saved as a picture with a blank amount; fill in the details in Receipts. No text is read from the picture at that moment.
+- **Bills**: "Mark paid" moves one cycle forward even when several were missed. Deleting a bill leaves its Finance entries.
+- **Clients & Servers** holds no passwords or keys by design.
+- **Work log**: no notification while the timer runs; it shows on the work-log screen and in Today.
+- **Restoring tool data replaces each tool's data as a whole** (it does not merge), and the app should be restarted afterwards. Backups made by 1.5.0 cannot be restored by 1.4.0 or older.
+- The new tools keep their data in the app's private files, not in the database, so they are **not part of optional sync**; they travel only in backups.
+- **Passkeys and backup**: whether passkeys work straight after restoring a backup on a new phone has not been tested.
