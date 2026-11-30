@@ -143,7 +143,7 @@ class ModelDownloadWorker(appContext: Context, params: WorkerParameters) : Corou
         const val CHANNEL = "aichat_downloads"
         const val MAX_REDIRECTS = 5
         const val MAX_ATTEMPTS = 8
-        const val USER_AGENT = "AD-ONE/1.0 (Android)"
+        val USER_AGENT = com.adone.app.core.util.AppAgent.USER_AGENT
     }
 
     private val notificationId: Int get() = 41_000 + (inputData.getString(ModelDownloads.KEY_ID)?.hashCode()?.and(0xFFF) ?: 0)

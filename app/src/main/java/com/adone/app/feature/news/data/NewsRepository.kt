@@ -42,13 +42,13 @@ sealed interface NewsResult<out T> {
  * Minimal HTTPS GET for the news hosts, built like the Weather tool's: HTTPS only, only the hosts listed in
  * [NewsSections.HOSTS], short timeouts and a response size cap. A redirect is followed by hand, at most
  * [MAX_REDIRECTS] times, and only to another address that passes the same two checks, so a feed can never
- * send the request to plain http or to a host nobody chose. The User-Agent is a fixed, browser-like string
- * that says "Android" and nothing about this phone (the system default names the model and build).
+ * send the request to plain http or to a host nobody chose. The User-Agent names AD ONE honestly
+ * and says nothing about this phone (the system default names the model and build).
  */
 internal object NewsHttp {
     private const val MAX_BYTES = RssParser.MAX_INPUT_CHARS
     private const val MAX_REDIRECTS = 3
-    private const val USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+    private val USER_AGENT = com.adone.app.core.util.AppAgent.USER_AGENT
 
     private sealed interface Step {
         class Done(val result: NewsResult<String>) : Step

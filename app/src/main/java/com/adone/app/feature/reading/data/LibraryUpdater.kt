@@ -32,7 +32,7 @@ import kotlin.coroutines.coroutineContext
  * The answer is returned as bytes and is never executed, rendered as a page, or followed as a link.
  */
 internal object ReadingHttp {
-    private const val USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+    private val USER_AGENT = com.adone.app.core.util.AppAgent.USER_AGENT
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 20_000
 

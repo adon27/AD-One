@@ -49,7 +49,7 @@ sealed interface TestResult {
  */
 class OnlineClient {
     companion object {
-        const val USER_AGENT = "AD-ONE/1.0 (Android)"
+        val USER_AGENT = com.adone.app.core.util.AppAgent.USER_AGENT
         const val MAX_STREAM_CHARS = 400_000
         const val MAX_BODY_BYTES = 2 * 1024 * 1024
         private const val CONNECT_TIMEOUT = 15_000

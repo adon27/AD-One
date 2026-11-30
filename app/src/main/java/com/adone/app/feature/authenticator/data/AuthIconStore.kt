@@ -284,7 +284,7 @@ class AuthIconStore private constructor(private val context: Context) {
 
 /**
  * Minimal HTTPS GET for one icon, built like the News tool's: HTTPS only, short timeouts, a response size cap,
- * and a fixed browser-like User-Agent that says nothing about this phone. Redirects are followed by hand, at most
+ * and AD ONE's own User-Agent, which says nothing about this phone. Redirects are followed by hand, at most
  * [IconFetchRules.MAX_REDIRECTS] times, and only to the same site ([IconFetchRules.resolveAllowed]): a site can
  * never send the request to plain http or to another host. No cookies are sent or kept, and no third-party
  * favicon service is involved.
@@ -292,7 +292,7 @@ class AuthIconStore private constructor(private val context: Context) {
 internal object IconHttp {
     const val ACCEPT_IMAGE = "image/png, image/x-icon, image/vnd.microsoft.icon, image/webp, image/jpeg, image/gif, image/*;q=0.8"
     const val ACCEPT_HTML = "text/html"
-    private const val USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36"
+    private val USER_AGENT = com.adone.app.core.util.AppAgent.USER_AGENT
 
     sealed interface Reply {
         class Ok(val bytes: ByteArray) : Reply

@@ -39,7 +39,9 @@ Requires Android 14 or newer on a 64-bit phone (arm64-v8a). Tested on the Androi
 
 ## License
 
-AD ONE is released under the [MIT License](LICENSE). Third-party content included in the app keeps its own terms; see [NOTICE.md](NOTICE.md).
+- **Code**: [MIT License](LICENSE).
+- **Reading Corner idea cards** (`app/src/main/assets/reading/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the same as the [AD ONE Library](https://github.com/adon27/AD-One-Library).
+- **Third-party content** keeps its own terms; see [NOTICE.md](NOTICE.md). The optional Apertus model is downloaded from third-party Hugging Face repositories and is subject to the Apertus licence and acceptable-use policy.
 
 ## Developer
 
