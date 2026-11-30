@@ -37,6 +37,10 @@ Features that use the network (news, weather, website checks, model download, li
 
 Requires Android 14 or newer on a 64-bit phone (arm64-v8a). Tested on the Android 14 emulator only, not yet on a physical phone. Read [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) before relying on it.
 
+## License
+
+AD ONE is released under the [MIT License](LICENSE). Third-party content included in the app keeps its own terms; see [NOTICE.md](NOTICE.md).
+
 ## Developer
 
 ADON DOMINIC
