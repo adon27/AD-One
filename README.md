@@ -1,22 +1,42 @@
 # AD ONE
 
-An offline-first personal life manager for Android 14+: finance, health, habits, calendar, knowledge, journal, encrypted vault,
-relationships, vehicles, shopping and home, travel, a rule-based assistant, personal safety and digital wellbeing, with one dashboard.
-Kotlin, Jetpack Compose, Room. No accounts, no analytics, no AI. Pure black with electric blue.
+Offline-first all-in-one Android app: finance, health, habits, journal, encrypted vault, Faith, Reading Corner and an on-device AI assistant. No accounts, no analytics, no tracking.
 
-| | |
+[![Release](https://img.shields.io/badge/release-v1.6.0-2F81F7?style=flat-square)](https://github.com/adon27/AD-One/releases/tag/v1.6.0)
+![Android](https://img.shields.io/badge/Android-14%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
+![Room](https://img.shields.io/badge/Room-database-3DDC84?style=flat-square)
+
+## Overview
+
+AD ONE brings the everyday into one place: money, health, habits, plans, notes, faith and reading, with a single dashboard and a Today briefing. Your data stays on your phone. Pure black with electric blue.
+
+## Features
+
+| Area | What's included |
 |---|---|
-| Release | `release/AD-ONE-release.apk` — version 1.1.0, checksum in `release/AD-ONE-release.apk.sha256` |
-| Install | [docs/INSTALL.md](docs/INSTALL.md) |
-| What's in it | [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) |
-| **Read before relying on it** | [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) |
-| Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md) |
-| Testing | [docs/QA_REPORT.md](docs/QA_REPORT.md), evidence in `qa/evidence/`, scripts in `qa/tests/` |
-| Security | [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md), full findings in `docs/audit/` |
-| Defects | [docs/DEFECTS.md](docs/DEFECTS.md) |
-| Performance / compatibility | [docs/PERFORMANCE_REPORT.md](docs/PERFORMANCE_REPORT.md), [docs/COMPATIBILITY_REPORT.md](docs/COMPATIBILITY_REPORT.md) |
-| Status ledger | [docs/TASK_LEDGER.md](docs/TASK_LEDGER.md) |
+| **Finance** | Bank-SMS capture, budgets, bills and subscriptions, split and lend |
+| **Health and habits** | Health tracking and habit streaks |
+| **Planning** | Calendar and tasks, Today briefing, home-screen widgets |
+| **Notes** | Journal and knowledge notes |
+| **Vault** | Encrypted vault with password autofill, passkeys, authenticator and an ID wallet |
+| **Faith** | Two Catholic Bibles offline, Syro-Malabar daily readings, prayers in English and Malayalam, Rosary, saint of the day |
+| **Reading Corner** | 300 books and 1,720 idea cards |
+| **Assistant** | On-device AI assistant using Apertus, a Swiss open model that runs on the phone after a one-time download |
+| **IT toolbox** | Storage cleaner, network diagnostics, website monitoring and security checks, work log, clients and servers, runbooks |
+| **Also** | Daily news, encrypted backups |
 
-Tested on Android 14 emulators only. No physical device was available.
+Features that use the network (news, weather, website checks, model download, library updates) are optional: they are off by default or run only when you start them.
 
-The release signing key is **not** in this repository; it lives in `%USERPROFILE%\.adone-signing\`. Back it up.
+## Install
+
+1. Download AD ONE 1.6.0 from [Releases](https://github.com/adon27/AD-One/releases/tag/v1.6.0).
+2. Check the APK's SHA-256: `58d6e300a2c49e0e130ed1afcdbd4802f7351f4300f4b7847c59038654243bdb`
+3. Install it. Full steps: [docs/INSTALL.md](docs/INSTALL.md).
+
+Requires Android 14 or newer on a 64-bit phone (arm64-v8a). Tested on the Android 14 emulator only, not yet on a physical phone. Read [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md) before relying on it.
+
+## Developer
+
+ADON DOMINIC
