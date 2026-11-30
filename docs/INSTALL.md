@@ -62,7 +62,7 @@ Uninstalling deletes all AD ONE data on the phone. Backup files you saved elsewh
 ## Building from source
 
 Requirements are installed per-user without changing PATH: a JDK 17 in `%USERPROFILE%\.jdks` and the Android SDK in
-`%LOCALAPPDATA%\Android\Sdk` (see `docs/TASK_LEDGER.md` for exact versions). `local.properties` must contain `sdk.dir=…`.
+`%LOCALAPPDATA%\Android\Sdk` (NDK 28.2.13676358 and CMake 4.1.2 for the on-device AI engine). `local.properties` must contain `sdk.dir=…`.
 
 ```powershell
 . .\scripts\env.ps1

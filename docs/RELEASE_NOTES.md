@@ -37,10 +37,10 @@ Android 14 or newer, 64-bit phones. Installs over earlier versions and keeps you
 All on the Android 14 emulator. Nothing in this release has run on a physical phone.
 
 - **Unit tests**: 1,904, all passing, one skipped. One IT Toolbox regex test timed out once while the machine was compiling the AI engine (the regex tool has a safety time limit); it passed when run again.
-- **Smoke test on the debug build** (`qa/tests/v16-smoke.ps1`): Faith opens on today with readings and the saint of the day; a reading opens with Bible text; the Bible opens and John 3 shows "For God so loved the world"; prayers list the Our Father; the guided Rosary steps forward; the Reading Corner loads 300 books / 1,720 ideas with no damaged packs and lists the new packs; Apertus AI opens and lists its models; no entries in the problem journal and no fatal exception. Some checks in that script failed on timing; each was then done by hand and worked (Saints screen, reading home, authenticator shows its icon setting after unlock).
+- **Smoke test on the debug build**: Faith opens on today with readings and the saint of the day; a reading opens with Bible text; the Bible opens and John 3 shows "For God so loved the world"; prayers list the Our Father; the guided Rosary steps forward; the Reading Corner loads 300 books / 1,720 ideas with no damaged packs and lists the new packs; Apertus AI opens and lists its models; no entries in the problem journal and no fatal exception. Some checks in that script failed on timing; each was then done by hand and worked (Saints screen, reading home, authenticator shows its icon setting after unlock).
 - **Apertus on-device, for real**: the Mini 1.5B model (980,773,984 bytes) downloaded inside the emulator, passed its SHA-256 check, loaded in the native engine (llama.cpp b12653, x86_64) and answered "What is the capital of Kerala?" with "The capital of Kerala is Thiruvananthapuram." in 86 seconds including loading, on an emulator without hardware acceleration. Malayalam script streamed without broken characters, but the small model's Malayalam was wrong (asked for "good morning", it did not give സുപ്രഭാതം).
-- **Library updates**: the public library repository `adon27/AD-One-Library` (book cards only) is live; on the emulator, "Check now" fetched its index and reported "Your library is up to date" (`qa/evidence/v16-13-library-update-check.png`). No newer pack has been published yet, so a real download-and-install through the update path is not yet exercised.
-- **The signed release** (`qa/tests/release-1.6.0.ps1`, `qa/evidence/release-1.6.0-verification.csv`): 33 of 34. Signature, version, permissions; installed over signed 1.5.0 with a record kept; self-check in order; Faith, Reading, Apertus AI, Today, Bills, Snippets, Runbooks, Vault, Finance and Authenticator open after code shrinking; Faith assets, the full reading library and the native engine survive shrinking; bills save, show in Today and in search; share sheet, tiles, widgets, passkey and autofill services registered; fault injector ignored; no fatal exception. The failed check was the About screen, which the script did not reach; checked by hand on the same install it shows "Version 1.6.0 (8)" and ADON DOMINIC (`qa/evidence/release-1.6.0-about.png`).
+- **Library updates**: the public library repository `adon27/AD-One-Library` (book cards only) is live; on the emulator, "Check now" fetched its index and reported "Your library is up to date". No newer pack has been published yet, so a real download-and-install through the update path is not yet exercised.
+- **The signed release**: 33 of 34. Signature, version, permissions; installed over signed 1.5.0 with a record kept; self-check in order; Faith, Reading, Apertus AI, Today, Bills, Snippets, Runbooks, Vault, Finance and Authenticator open after code shrinking; Faith assets, the full reading library and the native engine survive shrinking; bills save, show in Today and in search; share sheet, tiles, widgets, passkey and autofill services registered; fault injector ignored; no fatal exception. The failed check was the About screen, which the script did not reach; checked by hand on the same install it shows "Version 1.6.0 (8)" and ADON DOMINIC.
 
 See `docs/KNOWN_ISSUES.md`, section "Added in 1.6.0", for limits.
 
@@ -94,13 +94,13 @@ All on the Android 14 emulator. Nothing in this release has run on a physical ph
 - 1,753 unit tests pass (was 1,437), one skipped. The new ones cover the pure logic of every new tool: briefing text, search grouping,
   widget rows, bill cycles and totals, balances and split rounding, expiry grouping, shared-content classification, snippets,
   work-log time maths and export, client rules, runbook steps and templates, the backup archive with tool data, and the passkey core.
-- Smoke test on the debug build, 28 of 28 (`qa/tests/v15-smoke.ps1`, `qa/evidence/v15-smoke.csv`): every new tool opens; a bill
+- Smoke test on the debug build, 28 of 28: every new tool opens; a bill
   saves, appears in Today and is found by search; search offers tools by name; the work-log timer survives the app being closed;
   shared text opens the save sheet; the quick-capture sheet cannot be opened from outside the app; tiles, widgets and the passkey
   service are registered; nothing in the problem journal.
-- The signed release (`qa/tests/release-1.5.0.ps1`, `qa/evidence/release-1.5.0-verification.csv`): 29 of 31 on the first run. The two
+- The signed release: 29 of 31 on the first run. The two
   that failed were the upgrade checks, because the script did not wait long enough for 1.4.0 to draw. Run again on their own with
-  longer waits (`qa/tests/release-1.5.0-upgrade.ps1`, `qa/evidence/release-1.5.0-upgrade.csv`) they pass 6 of 6: a record made in
+  longer waits they pass 6 of 6: a record made in
   signed 1.4.0 is still there after installing signed 1.5.0 over it. The other 29: signature, version, permissions, self-check, every
   new tool opening after code shrinking, a bill saved and read back after a restart, Today, search, share sheet, tiles, widgets,
   passkey and autofill services, no fatal exception.
@@ -152,11 +152,11 @@ Android 14 or newer, 64-bit phones. Installs over earlier versions and keeps you
   de-duplication, the reading library and daily selection, storage-cleaner safety rules on real temporary files, network
   maths and ping parsing, DNS, mail-authentication, certificate and header rules, an HTTP client against a loopback server,
   and the IT toolbox converters with known test vectors.
-- Smoke test on the debug build, 29 of 29 (`qa/tests/v14-smoke.ps1`, `qa/evidence/v14-smoke.csv`): themes and accents, About,
+- Smoke test on the debug build, 29 of 29: themes and accents, About,
   every new tool opening, reading and save-to-notes, live and offline news, no entries in the problem journal.
 - By hand on the emulator: a 10-probe ICMP ping, a standard speed test (ping, jitter, loss, data used, live graph) and a
   TLS inspection of example.com.
-- The signed release, 28 of 28 (`qa/tests/release-1.4.0.ps1`, `qa/evidence/release-1.4.0-verification.csv`): signature,
+- The signed release, 28 of 28: signature,
   version and permissions; installed over signed 1.3.0 with a record kept; self-check in order; every new tool opening after
   code shrinking; reading library, live news, ping and TLS inspection working in the release build.
 
@@ -217,14 +217,14 @@ Android 14 or newer, 64-bit phones. Installs over 1.1.0, 1.2.0 and 1.2.1 and kee
 - 852 unit tests pass (was 798), including 12 for picture QR decoding, the crash policy, journal, safety-copy rules and hostile inputs.
 - 41 on-device tests pass, 10 of them new: a damaged, truncated or missing records file is replaced by the newest good safety
   copy, a damaged newest copy is skipped, and record repairs only ever mark entries deleted.
-- Fault injection on the debug build, 44 of 44 checks (`qa/tests/resilience.ps1`, `qa/evidence/resilience.csv`): exceptions on
+- Fault injection on the debug build, 44 of 44 checks: exceptions on
   background threads, in coroutines, on the main thread, while drawing a screen, an out-of-memory error and a stack overflow;
   recover, clean restart and safe mode in that order; a fault repeating at every start reaches safe mode by itself; then a
   corrupted database, settings file, journal and guard preferences, a killed process and a deleted database file.
-- Shortcuts, 17 of 17 checks on the stock emulator launcher (`qa/evidence/shortcuts.csv`): app-icon shortcuts, pinned
+- Shortcuts, 17 of 17 checks on the stock emulator launcher: app-icon shortcuts, pinned
   shortcuts, long-press on a tile, the widget and opening screens from each. Run before the widget labels were renamed
   (Scan & Pay, Tasks, Notes, 2FA codes, Scanner, Recorder); the renamed labels were not re-checked on screen.
-- The signed release, 14 of 14 checks (`qa/evidence/release-1.3.0-verification.csv`): signature and version, installed over
+- The signed release, 14 of 14 checks: signature and version, installed over
   signed 1.2.1 with a record kept, self-check "Everything is in order", a safety copy made, shortcut intent and app-icon
   shortcuts working, and the fault injector ignored.
 - The picture QR fix was confirmed with generated codes and with the reported screenshot on the JVM, not through the phone's
@@ -321,7 +321,6 @@ one (a PDF really produced and opened, PDF tools run, authenticator codes matche
 recording, live weather). That pass found one major defect (text recognition dead in the release build). This final build adds the
 fix for it and three cosmetic fixes; on this build only receipt reading was re-run (a receipt image was read and parsed correctly)
 and the app was installed over the candidate without problems. The full tool pass was not repeated on the final build.
-Evidence: `qa/evidence/p2-*.csv`, `qa/defects-p2.md`.
 
 Not verified: anything on a physical phone — real QR scanning, receipt reading on real bills, edge detection on real paper,
 recording quality, hand-off to real UPI and maps apps, fingerprint/face. Three cosmetic fixes in this build (PDF merge size label,

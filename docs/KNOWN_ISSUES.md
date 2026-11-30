@@ -1,6 +1,6 @@
 # AD ONE — Known Issues and Limitations
 
-Honest list of what is not fixed, not built, or not verified in this release. IDs refer to `docs/DEFECTS.md` and the audit reports in `docs/audit/`.
+Honest list of what is not fixed, not built, or not verified in this release. The short IDs (for example P2-01) are internal issue references.
 
 ## Not verified
 
@@ -239,4 +239,3 @@ Limits
 - The **Malayalam Bible** is not included (copyright); the app links to the POC Bible online. The Bible text is English only.
 - **Apertus models** are 1 to 5 GB and are downloaded on Wi-Fi by default; the 8B needs a phone with 8 GB of RAM or more. Each reply re-reads the whole conversation, so long chats slow down. No image input.
 - The **public library** repository (`adon27/AD-One-Library`) holds only the book cards; the app asks before checking it.
-- **Planned, not built**: sharing one Apertus model file with the Treesa app (see `docs/TASK_LEDGER.md`).

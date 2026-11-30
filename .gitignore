@@ -11,6 +11,19 @@ keystore.properties
 captures/
 qa/tmp/
 .claude/
-qa/evidence/debug-*.png
 release/*.apk
 app/.cxx/
+
+# Internal documents and test evidence are kept out of this public repository.
+qa/evidence/
+qa/defects-*.md
+docs/audit/
+docs/ARCHITECTURE.md
+docs/DATABASE_SCHEMA.md
+docs/FEATURE_CONTRACT.md
+docs/TASK_LEDGER.md
+docs/SECURITY_AUDIT.md
+docs/QA_REPORT.md
+docs/PERFORMANCE_REPORT.md
+docs/COMPATIBILITY_REPORT.md
+docs/DEFECTS.md
