@@ -27,3 +27,7 @@ docs/QA_REPORT.md
 docs/PERFORMANCE_REPORT.md
 docs/COMPATIBILITY_REPORT.md
 docs/DEFECTS.md
+
+# Syro-Malabar readings data: source is all rights reserved; kept privately, added only to local builds.
+app/src/main/assets/faith/lectionary_sm.json
+tools/lectionary/
